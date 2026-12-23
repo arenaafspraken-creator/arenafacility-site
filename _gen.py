@@ -1,0 +1,224 @@
+import os, json, datetime
+OUT='/home/claude/site/arenafacility'
+os.makedirs(OUT+'/diensten',exist_ok=True)
+DOMAIN='https://arenafacility.nl'
+EMAIL='arena.afspraken@gmail.com'
+S=[
+("kantoorschoonmaak","Kantoorschoonmaak","Dagelijkse of wekelijkse schoonmaak van kantoren in de provincie Antwerpen. Vaste ploeg, vervanging bij ziekte, offerte op maat.",
+ ["Bureaus, vloeren en vergaderzalen","Sanitair en keukens","Voor of na de kantooruren","Vaste ploeg en één aanspreekpunt"],"kantoren, KMO's en coworkings"),
+("praktijken","Schoonmaak van praktijken","Hygiënische schoonmaak voor tandartsen, huisartsen en kinesisten, buiten de consultatie-uren.",
+ ["Wachtzalen en behandelruimtes","Sanitair met extra aandacht voor hygiëne","Buiten de consultatie-uren","Vaste planning"],"tandartsen, huisartsen, kinesisten"),
+("winkels-horeca","Schoonmaak van winkels en horeca","Een verzorgde zaak voor uw klanten: schoonmaak vroeg in de ochtend of na sluitingstijd.",
+ ["Vloeren, vitrines en toonbanken","Keukens en sanitair","Vroeg of na sluitingstijd","Eenmalig of op vaste dagen"],"winkels, showrooms, restaurants"),
+("glazenwassen","Glazenwassen en gevelreiniging","Ramen binnen en buiten, gevels en luifels, eenmalig of op een vast schema.",
+ ["Ramen binnen en buiten","Gevels en luifels","Vaste rondes of eenmalig","Ook op hoogte"],"kantoren, winkels, VME's"),
+("opleveringsschoonmaak","Bouw- en opleveringsschoonmaak","Na een verbouwing, nieuwbouw of verhuis: stof, verf- en cementresten weg, klaar om in te trekken.",
+ ["Stof en bouwresten verwijderen","Ramen, kozijnen en vloeren","Sanitair en keukens","Klaar voor oplevering"],"aannemers, projectontwikkelaars, eigenaars"),
+("zonnepanelen-reinigen","Zonnepanelen reinigen","Schone panelen leveren meer op. We reinigen zonnepanelen op bedrijfsdaken veilig en zonder agressieve middelen.",
+ ["Reiniging met zacht water","Geschikt voor grote bedrijfsdaken","Jaarlijks of eenmalig","Visuele controle van de panelen"],"bedrijfsdaken, loodsen, VME's"),
+("groenonderhoud","Groenonderhoud voor bedrijven","Gras, hagen, onkruid en bladeren rond uw gebouw, op een vast jaarschema.",
+ ["Gras maaien en kanten","Hagen snoeien","Onkruid en bladeren","Jaarcontract mogelijk"],"bedrijfsterreinen, VME's, kantoren"),
+("klein-onderhoud","Klein onderhoud","Lampen vervangen, kleine herstellingen, schilderwerk en montage door één vaste vakman.",
+ ["Kleine herstellingen","Schilderwerk binnen","Montage van meubilair","Op afroep of vast"],"kantoren, winkels, praktijken"),
+("verhuis-ontruiming","Verhuis- en ontruimingshulp","Uw kantoor verhuizen of een ruimte leegmaken, inclusief afvoer en eindschoonmaak.",
+ ["Kantoorverhuis","Ontruiming en afvoer","Eindschoonmaak","Eén planning, één prijs"],"bedrijven, vastgoedbeheerders"),
+]
+CSS='''*{box-sizing:border-box}body{margin:0;font-family:'Hanken Grotesk',system-ui,sans-serif;background:#0a2540;color:#fff;line-height:1.6}
+a{color:#8fd3ff}a:hover{color:#fff}.w{max-width:1200px;margin:0 auto;padding:0 24px}
+header .w{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:20px;padding-bottom:20px}
+.logo{display:flex;gap:10px;align-items:center;color:#fff;text-decoration:none;font-weight:800;font-size:22px}
+nav{display:flex;flex-wrap:wrap;gap:22px;align-items:center}nav a{color:#fff;text-decoration:none;padding:10px 0}
+.btn{display:inline-block;background:#ff5c8a;color:#fff!important;text-decoration:none;padding:14px 26px;border-radius:999px;font-weight:600;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn2{display:inline-block;border:2px solid #8fd3ff;color:#fff;text-decoration:none;padding:12px 24px;border-radius:999px;font-weight:600}
+.hero{padding:72px 0 88px}.hero h1{font-size:clamp(36px,6vw,60px);font-weight:300;line-height:1.08;margin:0 0 20px;max-width:820px}
+.kick{color:#8fd3ff;font-weight:600;margin:0 0 14px}.lead{font-size:19px;color:#d6e6f5;max-width:640px}
+.light{background:#fff;color:#0a2540}.light p{color:#33506b}section{padding:80px 0}h2{font-size:clamp(30px,4vw,44px);font-weight:300;line-height:1.1;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;margin-top:36px}
+.card{background:#eef6fd;border-radius:16px;padding:26px;color:#0a2540;text-decoration:none;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:21px;overflow-wrap:anywhere;hyphens:auto}.card p{margin:0;font-size:16px}.card span{margin-top:auto;font-weight:600;color:#0a5fa8}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin-top:32px}
+.steps div{border-top:3px solid #8fd3ff;padding-top:18px}.steps b{font-size:38px;color:#8fd3ff;display:block}
+ul.chk{padding-left:20px;font-size:17px}
+form{background:#fff;color:#0a2540;border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:14px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:inherit;font-weight:400;font-size:16px;padding:12px;border:1px solid #9fb4c8;border-radius:10px;min-height:44px;background:#fff;color:#0a2540}
+.two{display:flex;flex-wrap:wrap;gap:44px}.two>*{flex:1 1 380px;min-width:0}
+footer{border-top:1px solid #1d4672;padding:30px 0;color:#a9c3dd;font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+.crumb{font-size:15px;color:#a9c3dd}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}'''
+open(OUT+'/style.css','w').write(CSS)
+LOGO='<svg aria-hidden="true" width="34" height="34" viewBox="0 0 36 36"><rect x="2" y="2" width="32" height="32" rx="8" fill="none" stroke="#8fd3ff" stroke-width="3"/><path d="M10 25 L18 10 L26 25 M13 20 H23" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+def page(path,title,desc,body,root=''):
+    canon=DOMAIN+'/'+path.replace('index.html','')
+    ld=json.dumps({"@context":"https://schema.org","@type":"LocalBusiness","name":"Arena Facility","description":"Schoonmaak, glazenwassen, groenonderhoud en klein onderhoud voor bedrijven in de provincie Antwerpen.","email":EMAIL,"url":DOMAIN,"areaServed":"Provincie Antwerpen"},ensure_ascii=False)
+    h=f'''<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{canon}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{root}style.css"><link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{ld}</script></head><body>
+<header><div class="w"><a class="logo" href="{root}index.html">{LOGO}Arena Facility</a>
+<nav><a href="{root}index.html#diensten">Diensten</a><a href="{root}index.html#werkwijze">Werkwijze</a><a href="{root}index.html#regio">Regio</a><a class="btn" href="{root}index.html#offerte">Gratis offerte</a></nav></div></header>
+<main>{body}</main>
+<footer><div class="w"><span>Arena Facility (in oprichting) · <a href="mailto:{EMAIL}">{EMAIL}</a></span><span><a href="{root}privacy.html">Privacy</a> · © 2027 Arena Facility</span></div></footer>
+</body></html>'''
+    open(os.path.join(OUT,path),'w').write(h)
+def form(root, pre=''):
+    opts=''.join(f'<option{" selected" if t==pre else ""}>{t}</option>' for _,t,*_ in S)+'<option>Iets anders</option>'
+    return f'''<form action="https://formsubmit.co/{EMAIL}" method="POST">
+<input type="hidden" name="_subject" value="Nieuwe offerte-aanvraag via arenafacility.nl"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="{DOMAIN}/bedankt.html"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<label>Bedrijfsnaam<input name="bedrijf" required autocomplete="organization"></label>
+<label>Uw naam<input name="naam" required autocomplete="name"></label>
+<label>E-mailadres<input type="email" name="email" required autocomplete="email"></label>
+<label>Gemeente<input name="gemeente" required autocomplete="address-level2"></label>
+<label>Dienst<select name="dienst">{opts}</select></label>
+<label>Wat hebt u nodig?<textarea name="bericht" rows="4"></textarea></label>
+<button class="btn" type="submit">Verstuur aanvraag</button>
+<p style="margin:0;font-size:14px;color:#33506b">We antwoorden binnen één werkdag per mail. Uw gegevens gebruiken we alleen om uw aanvraag te beantwoorden.</p></form>'''
+cards=''.join(f'<a class="card" href="diensten/{s}.html"><h3>{t}</h3><p>{d}</p><span>Meer over {t.lower()} →</span></a>' for s,t,d,*_ in S)
+steps='''<div class="steps"><div><b>1</b><h3>Gratis bezoek</h3><p>We komen kort langs en bekijken samen wat u nodig hebt.</p></div><div><b>2</b><h3>Offerte op maat</h3><p>Een duidelijke vaste prijs, zonder verborgen kosten en zonder lang contract.</p></div><div><b>3</b><h3>Vaste ploeg</h3><p>Ervaren vakmensen uit ons netwerk, met vervanging als iemand ziek is.</p></div><div><b>4</b><h3>Opvolging</h3><p>We volgen de kwaliteit op. U hebt één aanspreekpunt per mail.</p></div></div>'''
+regio='''<section id="regio" style="background:#0f3157"><div class="w"><h2>Actief in de provincie Antwerpen</h2><p class="lead">Antwerpen, Borgerhout, Berchem, Deurne, Wilrijk, Mortsel, Edegem, Kontich, Mechelen, Duffel, Bonheiden, Brasschaat, Schoten en omgeving. Binnenkort ook in Nederland.</p></div></section>'''
+idx=f'''<section class="hero"><div class="w"><p class="kick">Schoonmaak, glazenwassen, groen en onderhoud voor bedrijven</p>
+<h1>Een propere werkplek, zonder dat u er omkijken naar hebt.</h1>
+<p class="lead">Wij plannen, organiseren en controleren alles wat uw gebouw schoon en in orde houdt. Eén aanspreekpunt, vaste ploegen en een offerte op maat na een gratis bezoek.</p>
+<p style="display:flex;flex-wrap:wrap;gap:14px;margin-top:30px"><a class="btn" href="#offerte">Vraag een gratis bezoek aan</a><a class="btn2" href="#diensten">Bekijk onze diensten</a></p></div></section>
+<section id="diensten" class="light"><div class="w"><h2>Alles voor uw gebouw, één aanspreekpunt</h2><p>Van dagelijkse schoonmaak tot groenonderhoud en kleine herstellingen. U kiest wat u nodig hebt, wij plannen de juiste vakmensen en volgen de kwaliteit op.</p><div class="grid">{cards}</div></div></section>
+<section id="werkwijze"><div class="w"><h2>Zo werken we</h2>{steps}</div></section>{regio}
+<section id="offerte"><div class="w two"><div><h2>Vraag een gratis bezoek aan</h2><p class="lead">Laat uw gegevens achter. We antwoorden binnen één werkdag per mail met enkele momenten voor een kort bezoek.</p><p>Liever direct mailen? <a href="mailto:{EMAIL}">{EMAIL}</a></p></div>{form('')}</div></section>'''
+page('index.html','Arena Facility – schoonmaak en facility voor bedrijven in Antwerpen','Kantoorschoonmaak, glazenwassen, bouwschoonmaak, zonnepanelen reinigen, groen- en klein onderhoud voor bedrijven in de provincie Antwerpen. Gratis bezoek en offerte op maat.',idx)
+for s,t,d,items,voor in S:
+    li=''.join(f'<li>{i}</li>' for i in items)
+    others=''.join(f'<a class="card" href="{s2}.html"><h3>{t2}</h3><span>Bekijk →</span></a>' for s2,t2,*_ in S if s2!=s)
+    b=f'''<section class="hero"><div class="w"><p class="crumb"><a href="../index.html">Home</a> › <a href="../index.html#diensten">Diensten</a> › {t}</p>
+<h1>{t} in de provincie Antwerpen</h1><p class="lead">{d}</p><p style="margin-top:28px"><a class="btn" href="#offerte">Vraag een gratis offerte</a></p></div></section>
+<section class="light"><div class="w two"><div><h2>Wat we doen</h2><ul class="chk">{li}</ul></div><div><h2>Voor wie</h2><p style="font-size:18px">Voor {voor} in Antwerpen, Mechelen en omgeving. Na een kort gratis bezoek krijgt u een vaste prijs per mail.</p></div></div></section>
+<section><div class="w"><h2>Zo werken we</h2>{steps}</div></section>
+<section id="offerte"><div class="w two"><div><h2>Offerte voor {t.lower()}</h2><p class="lead">Beschrijf kort wat u nodig hebt. We antwoorden binnen één werkdag.</p></div>{form('../',t)}</div></section>
+<section class="light"><div class="w"><h2>Andere diensten</h2><div class="grid">{others}</div></div></section>'''
+    page('diensten/'+s+'.html',f'{t} Antwerpen – Arena Facility',d+' Gratis bezoek en offerte op maat.',b,'../')
+page('bedankt.html','Bedankt – Arena Facility','Uw aanvraag is goed ontvangen.','<section class="hero"><div class="w"><h1>Bedankt, uw aanvraag is ontvangen.</h1><p class="lead">We antwoorden binnen één werkdag per mail.</p><p><a class="btn2" href="index.html">Terug naar de homepagina</a></p></div></section>')
+page('privacy.html','Privacy – Arena Facility','Hoe Arena Facility omgaat met uw gegevens.',f'<section><div class="w"><h1 style="font-weight:300">Privacy</h1><p class="lead">Als u het formulier invult, ontvangen wij uw bedrijfsnaam, naam, e-mailadres, gemeente en uw bericht. We gebruiken die gegevens alleen om uw aanvraag te beantwoorden en een offerte te maken. We verkopen of delen ze niet met derden voor reclame. Het formulier wordt verwerkt via de dienst FormSubmit, die het bericht naar onze mailbox doorstuurt. U kunt altijd vragen om uw gegevens in te zien of te laten verwijderen via <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div></section>')
+page('404.html','Pagina niet gevonden – Arena Facility','Deze pagina bestaat niet.','<section class="hero"><div class="w"><h1>Deze pagina bestaat niet.</h1><p><a class="btn2" href="/index.html">Naar de homepagina</a></p></div></section>','/')
+open(OUT+'/favicon.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><rect width="36" height="36" rx="8" fill="#0a2540"/><rect x="2" y="2" width="32" height="32" rx="8" fill="none" stroke="#8fd3ff" stroke-width="3"/><path d="M10 25 L18 10 L26 25 M13 20 H23" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+today=datetime.date(2026,12,23).isoformat()
+urls=['']+[f'diensten/{s}.html' for s,*_ in S]+['privacy.html']
+open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{DOMAIN}/{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls)+'</urlset>\n')
+open(OUT+'/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n')
+
+# ---------- SEO/GEO additions ----------
+FAQ={
+"kantoorschoonmaak":[("Hoe vaak moet een kantoor schoongemaakt worden?","Dat hangt af van het aantal medewerkers en bezoekers. Veel kantoren kiezen voor 2 tot 5 keer per week; kleine kantoren soms 1 keer per week. Na een gratis bezoek stellen we een schema op maat voor."),("Wanneer wordt er schoongemaakt?","Voor of na de kantooruren, zodat uw medewerkers niet gestoord worden.")],
+"praktijken":[("Wordt er schoongemaakt tijdens de consultaties?","Nee, we werken buiten de consultatie-uren, zodat patiënten en behandelingen niet gestoord worden.")],
+"winkels-horeca":[("Kan de schoonmaak vroeg in de ochtend?","Ja, we plannen de schoonmaak vroeg in de ochtend of na sluitingstijd.")],
+"glazenwassen":[("Hoe vaak moeten ramen gewassen worden?","Voor kantoren en winkels is elke 4 tot 8 weken gebruikelijk; voor een etalage vaker. We stellen een vaste ronde voor."),],
+"opleveringsschoonmaak":[("Wat is een opleveringsschoonmaak?","Een grondige schoonmaak na een verbouwing of nieuwbouw: stof, verf- en cementresten worden verwijderd zodat het gebouw klaar is om in gebruik te nemen.")],
+"zonnepanelen-reinigen":[("Waarom zonnepanelen laten reinigen?","Vuil, stof en bladeren op de panelen houden zonlicht tegen, waardoor ze minder stroom opwekken. Vooral platte bedrijfsdaken en daken bij wegen of landbouw vervuilen snel."),("Hoe vaak reinigen?","Meestal één keer per jaar; bij veel vervuiling vaker.")],
+"groenonderhoud":[("Bieden jullie een jaarcontract voor groenonderhoud?","Ja, met een vast schema voor maaien, snoeien en onkruid, zodat uw terrein het hele jaar verzorgd blijft.")],
+"klein-onderhoud":[("Wat valt onder klein onderhoud?","Bijvoorbeeld lampen vervangen, kleine herstellingen, schilderwerk binnen en montage van meubilair. Grote verbouwingen doen we niet.")],
+"verhuis-ontruiming":[("Doen jullie ook de eindschoonmaak na een verhuis?","Ja, verhuis of ontruiming, afvoer en eindschoonmaak kunnen in één planning en één prijs.")],
+}
+GEN=[("Werkt Arena Facility enkel voor bedrijven?","Ja, we werken voor bedrijven, praktijken, winkels, VME's en vastgoedbeheerders, niet voor particulieren."),
+("In welke regio werkt Arena Facility?","In de provincie Antwerpen: onder meer Antwerpen, Mechelen, Mortsel, Kontich, Brasschaat en Schoten."),
+("Hoe krijg ik een prijs?","Vul het formulier in of mail ons. We plannen een gratis bezoek en sturen daarna een vaste prijs per mail.")]
+CITIES=["Antwerpen","Mechelen","Mortsel","Kontich","Edegem","Wilrijk","Brasschaat","Schoten","Duffel","Lier"]
+os.makedirs(OUT+'/regio',exist_ok=True)
+def faqhtml(qs):
+    return '<section class="light"><div class="w"><h2>Veelgestelde vragen</h2>'+''.join(f'<h3 style="margin:24px 0 6px">{q}</h3><p style="margin:0;font-size:17px">{a}</p>' for q,a in qs)+'</div></section>'
+def faqld(qs):
+    return '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in qs]},ensure_ascii=False)+'</script>'
+import re
+def inject(path, qs, extra_ld=''):
+    p=os.path.join(OUT,path); h=open(p).read()
+    h=h.replace('</main>',faqhtml(qs)+'</main>').replace('</head>',faqld(qs)+extra_ld+'</head>')
+    open(p,'w').write(h)
+for s,t,*_ in S: inject('diensten/'+s+'.html', FAQ[s]+GEN[:1])
+inject('index.html', GEN)
+for c in CITIES:
+    slug=c.lower()
+    li=''.join(f'<a class="card" href="../diensten/{s}.html"><h3>{t} in {c}</h3><p>{d}</p><span>Meer info →</span></a>' for s,t,d,*_ in S)
+    b=f'''<section class="hero"><div class="w"><p class="crumb"><a href="../index.html">Home</a> › Regio › {c}</p><h1>Schoonmaak en facility voor bedrijven in {c}</h1>
+<p class="lead">Arena Facility verzorgt schoonmaak, glazenwassen, groen en klein onderhoud voor kantoren, praktijken en winkels in {c} en omgeving. Gratis bezoek, vaste prijs per mail.</p>
+<p style="margin-top:28px"><a class="btn" href="#offerte">Vraag een gratis offerte in {c}</a></p></div></section>
+<section class="light"><div class="w"><h2>Onze diensten in {c}</h2><div class="grid">{li}</div></div></section>
+<section id="offerte"><div class="w two"><div><h2>Offerte in {c}</h2><p class="lead">Beschrijf kort wat u nodig hebt. We antwoorden binnen één werkdag.</p></div>{form('../')}</div></section>'''
+    page(f'regio/{slug}.html',f'Schoonmaak bedrijven {c} – Arena Facility',f'Kantoorschoonmaak, glazenwassen, bouwschoonmaak en onderhoud voor bedrijven in {c}. Gratis bezoek en offerte op maat.',b,'../')
+    inject(f'regio/{slug}.html',[(f"Werkt Arena Facility in {c}?",f"Ja, we werken voor bedrijven in {c} en de omliggende gemeenten."),GEN[2]])
+# city links on homepage region block
+h=open(OUT+'/index.html').read()
+links=' · '.join(f'<a href="regio/{c.lower()}.html">{c}</a>' for c in CITIES)
+h=h.replace('Binnenkort ook in Nederland.</p></div></section>','Binnenkort ook in Nederland.</p><p style="font-size:17px">'+links+'</p></div></section>',1)
+open(OUT+'/index.html','w').write(h)
+# sitemap rebuild
+urls=['']+[f'diensten/{s}.html' for s,*_ in S]+[f'regio/{c.lower()}.html' for c in CITIES]+['privacy.html']
+open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{DOMAIN}/{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls)+'</urlset>\n')
+# llms.txt for AI search engines (GEO)
+open(OUT+'/llms.txt','w').write("# Arena Facility\n\n> Arena Facility (in oprichting) verzorgt schoonmaak en facilitaire diensten voor bedrijven in de provincie Antwerpen (België): kantoorschoonmaak, praktijken, winkels en horeca, glazenwassen, bouw- en opleveringsschoonmaak, zonnepanelen reinigen, groenonderhoud, klein onderhoud en verhuis- en ontruimingshulp. Alleen voor bedrijven. Gratis bezoek en vaste prijs per mail. Contact: "+EMAIL+"\n\n## Diensten\n"+''.join(f"- [{t}]({DOMAIN}/diensten/{s}.html): {d}\n" for s,t,d,*_ in S)+"\n## Regio\n"+''.join(f"- [{c}]({DOMAIN}/regio/{c.lower()}.html)\n" for c in CITIES))
+
+# ---------- Kennisbank (GEO content) + extra cities ----------
+EXTRA=["Berchem","Deurne","Hoboken","Merksem","Ekeren","Kapellen","Boom","Willebroek"]
+for c in EXTRA:
+    slug=c.lower()
+    li=''.join(f'<a class="card" href="../diensten/{s}.html"><h3>{t} in {c}</h3><p>{d}</p><span>Meer info →</span></a>' for s,t,d,*_ in S)
+    b=f'''<section class="hero"><div class="w"><p class="crumb"><a href="../index.html">Home</a> › Regio › {c}</p><h1>Schoonmaak en facility voor bedrijven in {c}</h1>
+<p class="lead">Arena Facility verzorgt schoonmaak, glazenwassen, groen en klein onderhoud voor kantoren, praktijken en winkels in {c} en omgeving. Gratis bezoek, vaste prijs per mail.</p>
+<p style="margin-top:28px"><a class="btn" href="#offerte">Vraag een gratis offerte in {c}</a></p></div></section>
+<section class="light"><div class="w"><h2>Onze diensten in {c}</h2><div class="grid">{li}</div></div></section>
+<section id="offerte"><div class="w two"><div><h2>Offerte in {c}</h2><p class="lead">Beschrijf kort wat u nodig hebt. We antwoorden binnen één werkdag.</p></div>{form('../')}</div></section>'''
+    page(f'regio/{slug}.html',f'Schoonmaak bedrijven {c} – Arena Facility',f'Kantoorschoonmaak, glazenwassen, bouwschoonmaak en onderhoud voor bedrijven in {c}. Gratis bezoek en offerte op maat.',b,'../')
+    inject(f'regio/{slug}.html',[(f"Werkt Arena Facility in {c}?",f"Ja, we werken voor bedrijven in {c} en de omliggende gemeenten."),GEN[2]])
+CITIES2=CITIES+EXTRA
+os.makedirs(OUT+'/kennisbank',exist_ok=True)
+ART=[
+("schoonmaakfirma-kiezen","Een schoonmaakfirma kiezen: 10 vragen die u vooraf stelt","Waar let u op als u een schoonmaakfirma kiest voor uw kantoor of praktijk? Tien concrete vragen om offertes te vergelijken.",
+ [("Wie is mijn vaste aanspreekpunt?","Vraag wie u contacteert bij een probleem en hoe snel die antwoordt. Eén vast aanspreekpunt voorkomt dat meldingen verloren gaan."),
+  ("Komt er altijd dezelfde ploeg?","Een vaste ploeg kent uw gebouw en werkt sneller en beter. Vraag ook hoe vervanging bij ziekte of verlof geregeld is."),
+  ("Wat staat er precies in de offerte?","Een goede offerte vermeldt welke ruimtes, welke taken, hoe vaak en op welke momenten. Vergelijk offertes op die punten, niet alleen op de prijs."),
+  ("Hoe wordt de kwaliteit gecontroleerd?","Vraag of er controles zijn en hoe u opmerkingen doorgeeft."),
+  ("Is er een lang contract?","Vraag naar de opzegtermijn. Een korte opzegtermijn geeft u zekerheid dat de firma haar best blijft doen."),
+  ("Is de firma verzekerd?","Vraag naar een verzekering burgerlijke aansprakelijkheid voor schade tijdens het werk."),
+  ("Wie levert het materiaal en de producten?","Spreek af wie schoonmaakproducten, papier en zeep levert en of dat in de prijs zit."),
+  ("Werken ze buiten de kantooruren?","Schoonmaak voor of na de werkuren stoort uw medewerkers niet."),
+  ("Kunnen extra taken erbij?","Glazenwassen, opleveringsschoonmaak of groenonderhoud bij dezelfde partner bespaart u tijd."),
+  ("Krijg ik een gratis bezoek?","Een prijs zonder bezoek is vaak onnauwkeurig. Een kort bezoek geeft een correcte vaste prijs.")]),
+("zonnepanelen-reinigen-hoe-vaak","Hoe vaak moet u zonnepanelen laten reinigen?","Vuile zonnepanelen leveren minder stroom. Hoe vaak reinigen zinvol is voor bedrijfsdaken en waar u op let.",
+ [("Waarom worden zonnepanelen vuil?","Stof, pollen, bladeren, vogeluitwerpselen en roet van verkeer of industrie blijven op de panelen liggen, vooral op vlakke daken waar regen het vuil niet wegspoelt."),
+  ("Hoe vaak reinigen?","Voor de meeste bedrijfsdaken volstaat één keer per jaar. Bij een dak naast een drukke weg, landbouw of industrie kan twee keer per jaar nodig zijn."),
+  ("Hoe ziet u dat reinigen nodig is?","Kijk in uw monitoringapp of de opbrengst lager ligt dan in dezelfde periode vorig jaar bij vergelijkbaar weer, en kijk of er zichtbare vuilranden of vlekken op de panelen zitten."),
+  ("Mag u zelf reinigen?","Op hoogte werken is gevaarlijk en agressieve middelen of harde borstels kunnen de coating beschadigen. Laat het doen door mensen met het juiste materiaal en zacht water.")]),
+("opleveringsschoonmaak-checklist","Checklist opleveringsschoonmaak na een verbouwing","Wat hoort bij een opleveringsschoonmaak na verbouwing of nieuwbouw? Een praktische checklist per ruimte.",
+ [("Stof en bouwresten","Alle stof van muren, plafonds, kozijnen, plinten en stopcontacten; cement-, verf- en kitresten van vloeren en ramen."),
+  ("Ramen en kozijnen","Ramen binnen en buiten, stickers en beschermfolie verwijderen, kozijnen en dorpels reinigen."),
+  ("Sanitair en keuken","Toiletten, lavabo's, douches, kranen en keukenkasten binnen en buiten reinigen."),
+  ("Vloeren","Stofzuigen en dweilen, eventueel met een aangepast product voor bouwstof op tegels of parket."),
+  ("Laatste controle","Samen rondlopen voor de oplevering zodat niets vergeten is.")]),
+("kantoorschoonmaak-hoe-vaak","Hoe vaak moet een kantoor schoongemaakt worden?","Dagelijks, wekelijks of iets ertussen? Zo bepaalt u het juiste schoonmaakschema voor uw kantoor.",
+ [("Het hangt af van het gebruik","Hoe meer medewerkers en bezoekers, hoe vaker sanitair, keuken en vloeren schoongemaakt moeten worden."),
+  ("Een veelgebruikt schema","Sanitair en keuken vaak dagelijks of om de dag; bureaus en vloeren 2 tot 3 keer per week; ramen elke 4 tot 8 weken."),
+  ("Klein kantoor","Een klein kantoor met weinig bezoekers heeft vaak genoeg aan één of twee beurten per week."),
+  ("Laat het nakijken","Na een kort gratis bezoek stellen we een schema op maat voor, zonder lang contract.")]),
+]
+for slug,t,d,parts in ART:
+    body=''.join(f'<h2 style="font-size:28px;margin-top:36px">{h}</h2><p style="font-size:18px">{p}</p>' for h,p in parts)
+    b=f'''<section class="hero"><div class="w"><p class="crumb"><a href="../index.html">Home</a> › <a href="index.html">Kennisbank</a> › {t}</p><h1>{t}</h1><p class="lead">{d}</p></div></section>
+<section class="light"><div class="w" style="max-width:820px">{body}<p style="margin-top:40px"><a class="btn" href="../index.html#offerte">Vraag een gratis bezoek aan</a></p></div></section>'''
+    page(f'kennisbank/{slug}.html',f'{t} – Arena Facility',d,b,'../')
+    art_ld='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Article","headline":t,"description":d,"author":{"@type":"Organization","name":"Arena Facility"},"datePublished":today},ensure_ascii=False)+'</script>'
+    inject(f'kennisbank/{slug}.html',parts[:3],art_ld)
+cards='\n'.join(f'<a class="card" href="{s}.html"><h3>{t}</h3><p>{d}</p><span>Lees meer →</span></a>' for s,t,d,_ in ART)
+page('kennisbank/index.html','Kennisbank schoonmaak en facility – Arena Facility','Praktische gidsen over kantoorschoonmaak, opleveringsschoonmaak, zonnepanelen reinigen en een schoonmaakfirma kiezen.',f'<section class="hero"><div class="w"><h1>Kennisbank</h1><p class="lead">Praktische antwoorden op vragen over schoonmaak en onderhoud van bedrijfsgebouwen.</p></div></section><section class="light"><div class="w"><div class="grid">{cards}</div></div></section>','../')
+# nav + footer link to kennisbank on all pages, home region links all cities
+import glob
+for f in glob.glob(OUT+'/**/*.html',recursive=True):
+    h=open(f).read()
+    root='../' if '/diensten/' in f or '/regio/' in f or '/kennisbank/' in f else ''
+    if 'index.html">Kennisbank</a><a class="btn"' not in h:
+        h=h.replace('">Regio</a>',f'">Regio</a><a href="{root}kennisbank/index.html">Kennisbank</a>',1)
+    open(f,'w').write(h)
+h=open(OUT+'/index.html').read()
+h=re.sub(r'<p style="font-size:17px">.*?</p></div></section>','<p style="font-size:17px">'+' · '.join(f'<a href="regio/{c.lower()}.html">{c}</a>' for c in CITIES2)+'</p></div></section>',h,count=1,flags=re.S)
+open(OUT+'/index.html','w').write(h)
+urls=['']+[f'diensten/{s}.html' for s,*_ in S]+[f'regio/{c.lower()}.html' for c in CITIES2]+['kennisbank/index.html']+[f'kennisbank/{s}.html' for s,*_ in ART]+['privacy.html']
+open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{DOMAIN}/{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls)+'</urlset>\n')
+with open(OUT+'/llms.txt','a') as fh:
+    fh.write(''.join(f"- [{c}]({DOMAIN}/regio/{c.lower()}.html)\n" for c in EXTRA)+"\n## Kennisbank\n"+''.join(f"- [{t}]({DOMAIN}/kennisbank/{s}.html): {d}\n" for s,t,d,_ in ART))
