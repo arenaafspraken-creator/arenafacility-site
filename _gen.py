@@ -174,6 +174,12 @@ LOCAL={
  "<p style=\"font-size:18px\">We werken ook in de gemeenten rond Mechelen, zoals <a href=\"duffel.html\" style=\"color:#0a5fa8\">Duffel</a>, <a href=\"willebroek.html\" style=\"color:#0a5fa8\">Willebroek</a> en <a href=\"lier.html\" style=\"color:#0a5fa8\">Lier</a>.</p>",
  [("Werken jullie ook op bedrijventerreinen in Mechelen?","Ja. Naast de schoonmaak van kantoren en sanitair kunnen we ook ramen en gevels, zonnepanelen op het dak en het groen rond uw gebouw verzorgen, in één planning."),
   ("Kan de schoonmaak van een winkel of praktijk in de Mechelse binnenstad buiten de openingsuren?","Ja, we plannen vroeg in de ochtend of na sluitingstijd, zodat klanten en patiënten niet gestoord worden.")]),
+"Lier":("Schoonmaak en onderhoud in Lier",
+ "<p style=\"font-size:18px\">In Lier werken bedrijven in heel verschillende gebouwen: winkels, horeca en praktijken in de historische binnenstad rond de Grote Markt, kantoren en dienstverleners langs de Ring en rond het station, en bedrijven met loodsen en ateliers op de bedrijventerreinen aan de rand van de stad, zoals Duwijck. Elk type pand vraagt een andere aanpak, en dat nemen we mee in de offerte.</p>"
+ "<p style=\"font-size:18px\">Veel panden in de Lierse binnenstad zijn oude huizen die tot winkel, kantoor of praktijk zijn omgebouwd: smalle trappen, verschillende verdiepingen en vaak veel glas aan de straatkant. Daar plannen we de schoonmaak vroeg in de ochtend of na sluitingstijd, en combineren we ze gerust met een vaste glazenwasronde voor etalage en ramen. Op bedrijventerreinen gaat het vaak om meer dan schoonmaak alleen: sanitair en refter, ramen en gevels, zonnepanelen op het loodsdak en het groen rond het gebouw. Dat kan bij ons in één planning, met één aanspreekpunt.</p>"
+ "<p style=\"font-size:18px\">We werken ook in de gemeenten rond Lier, zoals <a href=\"duffel.html\" style=\"color:#0a5fa8\">Duffel</a>, <a href=\"kontich.html\" style=\"color:#0a5fa8\">Kontich</a> en <a href=\"mechelen.html\" style=\"color:#0a5fa8\">Mechelen</a>.</p>",
+ [("Kunnen jullie een winkel of praktijk in de Lierse binnenstad schoonmaken buiten de openingsuren?","Ja. We plannen vroeg in de ochtend of na sluitingstijd, zodat klanten en patiënten niet gestoord worden. Ramen en etalage kunnen in dezelfde planning."),
+  ("Werken jullie ook op bedrijventerreinen in Lier?","Ja. Naast kantoor- en sanitairschoonmaak kunnen we ook ramen en gevels, zonnepanelen op het dak en het groen rond uw gebouw verzorgen, met één aanspreekpunt.")]),
 }
 def localsec(c):
     if c not in LOCAL: return ''
