@@ -64,6 +64,15 @@ SEC=[
  [("Werken jullie voor overheden?","Ja, we nemen opdrachten aan van gemeenten, scholen en andere overheden, in België en Nederland."),
   ("Hoe verloopt de opstart van een groot contract?","Met een opstartplan: kennismaking per mail, afspraken over planning en kwaliteit, en een vaste projectverantwoordelijke.")],
  '<path d="M6 18L24 8l18 10zM10 20v16M18 20v16M30 20v16M38 20v16M6 40h36"/>'),
+("keuringen-inspecties","Keuringen &amp; inspecties","Verplichte en door de verzekeraar gevraagde keuringen: elektrische installaties, zonnepanelen en magazijnstellingen, door gecertificeerde inspecteurs.",
+ "Veel keuringen komen elk jaar of om de paar jaar terug: voor de veiligheid van uw medewerkers, voor uw brandverzekering of omdat de regels het vragen. Arena Facility plant en regelt de keuring met gecertificeerde inspecteurs, u krijgt het rapport en één factuur, en wij herinneren u tijdig aan de volgende keuring.",
+ ["Inspectie van elektrische installaties volgens NEN 3140 (SCIOS Scope 8, Nederland)","Inspectie op brandrisico van elektrisch materieel (SCIOS Scope 10), vaak gevraagd door de brandverzekeraar","Inspectie van zonnestroominstallaties op bedrijfsdaken (SCIOS Scope 12)","Jaarlijkse inspectie van magazijnstellingen volgens NEN-EN 15635","Herstel van vastgestelde gebreken door erkende vakmensen","Planning en herinnering voor de volgende keuring"],
+ ["Scope 10-inspectie voor de brandverzekering van een bedrijfspand","Scope 12-inspectie van zonnepanelen op een loodsdak","Jaarlijkse keuring van de palletstellingen in een magazijn"],
+ ["Actief ondernemingsnummer (KBO of KvK)","Verzekering burgerlijke aansprakelijkheid","Voor SCIOS-inspecties: inspectiebedrijf gecertificeerd voor de juiste scope (te controleren op scios.nl)","Voor stellingkeuringen: deskundige keurmeester met ervaring volgens NEN-EN 15635"],
+ [("Is een Scope 10- of Scope 12-inspectie verplicht?","Niet door de wet, maar veel verzekeraars stellen ze verplicht in de polis voor bedrijfspanden. Kijk in uw polisvoorwaarden of vraag het ons; wij regelen de inspectie met een gecertificeerd bedrijf."),
+  ("Hoe vaak moeten magazijnstellingen gekeurd worden?","Magazijnstellingen worden minstens jaarlijks geïnspecteerd door een deskundige, volgens de norm NEN-EN 15635. Na verbouwing of verplaatsing is een nieuwe keuring nodig."),
+  ("Wie voert de keuring uit?","Altijd een gecertificeerd en onafhankelijk inspectiebedrijf. Arena Facility regelt de planning, de opvolging en het herstel van gebreken, met één aanspreekpunt en één factuur.")],
+ '<path d="M14 6h20v36H14z"/><path d="M19 16l3 3 6-6M19 30h10M19 36h7"/>'),
 ]
 NLC=["Breda","Roosendaal","Bergen op Zoom","Rotterdam","Dordrecht","Tilburg"]
 def cslug(c): return c.lower().replace(' ','-')
