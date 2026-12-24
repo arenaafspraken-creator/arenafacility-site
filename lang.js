@@ -1,0 +1,1 @@
+function setLang(l){var p=location.pathname;var u=l==='nl'?'https://arenafacility.nl'+p:'https://arenafacility-nl.translate.goog'+p+'?_x_tr_sl=nl&_x_tr_tl='+l+'&_x_tr_hl='+l;location.href=u}(function(){var m=location.search.match(/_x_tr_tl=([a-z-]+)/i);if(m){var s=document.getElementById('lang');if(s)s.value=m[1].toLowerCase()}})();
