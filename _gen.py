@@ -566,3 +566,11 @@ for s_,k_ in SIMG.items():
         h=open(fp).read(); h=h.replace('<section class="hero">','<section class="hero photo" style="--bg:url('+IMG[k_]+')">',1); open(fp,'w').write(h)
 for fp,k_ in [(OUT+'/branches/index.html','port'),(OUT+'/partner-worden.html','factory'),(OUT+'/sectoren/index.html','hero'),(OUT+'/kwaliteit.html','warehouse')]:
     h=open(fp).read(); h=h.replace('<section class="hero">','<section class="hero photo" style="--bg:url('+IMG[k_]+')">',1); open(fp,'w').write(h)
+# ---------- cache busting: version query from file hash (style.css, anim.js, consent.js, lang.js) ----------
+import hashlib as _hl
+_v={n:_hl.md5(open(OUT+'/'+n,'rb').read()).hexdigest()[:8] for n in ['style.css','anim.js','consent.js','lang.js']}
+for f in _g2.glob(OUT+'/**/*.html',recursive=True):
+    h=open(f).read()
+    for n,v in _v.items():
+        h=_re.sub(r'(href|src)="([^"]*?)'+_re.escape(n)+r'(\?v=[0-9a-f]+)?"',lambda m:m.group(1)+'="'+m.group(2)+n+'?v='+v+'"',h)
+    open(f,'w').write(h)
