@@ -1,6 +1,16 @@
 # Arena Facility
 
-> Arena Facility (in oprichting) verzorgt schoonmaak en facilitaire diensten voor bedrijven in de provincie Antwerpen (België): kantoorschoonmaak, praktijken, winkels en horeca, glazenwassen, bouw- en opleveringsschoonmaak, zonnepanelen reinigen, groenonderhoud, klein onderhoud en verhuis- en ontruimingshulp. Alleen voor bedrijven. Gratis offerte en vaste prijs per mail, zonder bezoek ter plaatse. Arena Facility neemt projecten van elke omvang aan, plant de uitvoering met zelfstandige vakmensen en stuurt één factuur. Contact: info@arenafacility.nl
+> Arena Facility (in oprichting, Antwerpen) neemt projecten aan voor bedrijven en overheden in België en Nederland, in alle sectoren waar gecontroleerde specialisten het werk kunnen uitvoeren: industrie en logistiek, energie en zonnepanelen, techniek en elektro, schoonmaak en facility, groen en buitenruimte, events en beurzen, IT en digitaal, en grote opdrachten en overheidsopdrachten. Projecten van een kleine eenmalige opdracht tot meer dan €100.000. Werkwijze: aanvraag online, vaste prijs per mail binnen één werkdag, uitvoering door gecontroleerde zelfstandige vakmensen en vakbedrijven (ondernemingsnummer, verzekering, attesten), één factuur van Arena Facility. Geen bezoek ter plaatse nodig. Alleen voor bedrijven en overheden. Contact: info@arenafacility.nl
+
+## Sectoren
+- [Industrie & logistiek](https://arenafacility.nl/sectoren/industrie-logistiek.html): Industriële reiniging, onderhoud van productieruimtes en magazijnen, inventarisaties: als project of vast contract.
+- [Energie & zonnepanelen](https://arenafacility.nl/sectoren/energie-zonnepanelen.html): Reiniging en onderhoud van zonnepanelen, laadpalen en batterijen, met erkende en verzekerde installateurs.
+- [Techniek & elektro](https://arenafacility.nl/sectoren/techniek-elektro.html): Technisch en elektromechanisch onderhoud, uitgevoerd door gecertificeerde vakbedrijven uit ons netwerk.
+- [Schoonmaak & facility](https://arenafacility.nl/sectoren/schoonmaak-facility.html): Kantoren, praktijken, winkels, ramen, opleveringen en groen: dagelijks, periodiek of eenmalig.
+- [Groen & buitenruimte](https://arenafacility.nl/sectoren/groen-buitenruimte.html): Groenonderhoud, parkings, gevels en buitenruimtes van bedrijven, VME's en overheden.
+- [Events & beurzen](https://arenafacility.nl/sectoren/events-beurzen.html): Opbouw, schoonmaak en afbouw van evenementen en beursstands als één pakket.
+- [IT & digitaal](https://arenafacility.nl/sectoren/it-digitaal.html): Websites, software, digitalisering van archieven, content en vertalingen door ervaren freelancers.
+- [Overheid & grote opdrachten](https://arenafacility.nl/sectoren/overheid-grote-opdrachten.html): Raamcontracten, meerdere locaties en overheidsopdrachten: wij stellen het juiste team samen.
 
 ## Diensten
 - [Kantoorschoonmaak](https://arenafacility.nl/diensten/kantoorschoonmaak.html): Dagelijkse of wekelijkse schoonmaak van kantoren in de provincie Antwerpen. Vaste ploeg, vervanging bij ziekte, offerte op maat.
@@ -13,7 +23,7 @@
 - [Klein onderhoud](https://arenafacility.nl/diensten/klein-onderhoud.html): Lampen vervangen, kleine herstellingen, schilderwerk en montage door één vaste vakman.
 - [Verhuis- en ontruimingshulp](https://arenafacility.nl/diensten/verhuis-ontruiming.html): Uw kantoor verhuizen of een ruimte leegmaken, inclusief afvoer en eindschoonmaak.
 
-## Regio
+## Regio België
 - [Antwerpen](https://arenafacility.nl/regio/antwerpen.html)
 - [Mechelen](https://arenafacility.nl/regio/mechelen.html)
 - [Mortsel](https://arenafacility.nl/regio/mortsel.html)
@@ -32,6 +42,14 @@
 - [Kapellen](https://arenafacility.nl/regio/kapellen.html)
 - [Boom](https://arenafacility.nl/regio/boom.html)
 - [Willebroek](https://arenafacility.nl/regio/willebroek.html)
+
+## Regio Nederland
+- [Breda](https://arenafacility.nl/regio/breda.html)
+- [Roosendaal](https://arenafacility.nl/regio/roosendaal.html)
+- [Bergen op Zoom](https://arenafacility.nl/regio/bergen-op-zoom.html)
+- [Rotterdam](https://arenafacility.nl/regio/rotterdam.html)
+- [Dordrecht](https://arenafacility.nl/regio/dordrecht.html)
+- [Tilburg](https://arenafacility.nl/regio/tilburg.html)
 
 ## Kennisbank
 - [Een schoonmaakfirma kiezen: 10 vragen die u vooraf stelt](https://arenafacility.nl/kennisbank/schoonmaakfirma-kiezen.html): Waar let u op als u een schoonmaakfirma kiest voor uw kantoor of praktijk? Tien concrete vragen om offertes te vergelijken.

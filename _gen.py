@@ -1,4 +1,6 @@
-import os, json, datetime
+import os, sys, json, datetime
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from _sec import SEC,NLC,cslug
 OUT='/home/claude/site/arenafacility'
 os.makedirs(OUT+'/diensten',exist_ok=True)
 DOMAIN='https://arenafacility.nl'
@@ -60,6 +62,10 @@ footer{border-top:1px solid #1d4672;padding:30px 0;color:#a9c3dd;font-size:15px}
 .crumb{font-size:15px;color:#a9c3dd}
 .card{transition:transform .15s,box-shadow .15s}a.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(10,37,64,.12)}
 .lang{margin-left:auto}.lang select{background:#0f3258;color:#fff;border:1px solid #8fd3ff;border-radius:8px;padding:8px 10px;font:inherit;font-size:14px;cursor:pointer}.sr{position:absolute;left:-9999px}.g4{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}@media (min-width:1100px){.g4{grid-template-columns:repeat(4,1fr)}}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;padding-top:26px;padding-bottom:26px}.stats b{display:block;font-size:24px;color:#fff;font-weight:700}.stats span{color:#b9d3ea;font-size:15px}.sec .secic{width:64px;height:64px;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(10,37,64,.08)}.big{background:linear-gradient(135deg,#0a2540 0%,#123d6b 100%)}.big h2{color:#fff}.big-l li{font-size:18px;color:#e6f1fb;margin:10px 0}.stick{display:none}@media (max-width:700px){nav{display:none}.stick{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:9;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}body{padding-bottom:76px}}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}.fgrid h4{color:#fff;margin:0 0 10px;font-size:16px}.fgrid ul{list-style:none;padding:0;margin:0 0 18px}.fgrid li{margin:6px 0}.fgrid a{color:#a9c3dd;text-decoration:none}.fgrid a:hover{color:#fff}.fgrid .logo{color:#fff;margin-bottom:10px}.fbot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid #1d4672;margin-top:20px;padding-top:18px;font-size:14px}footer .w.fgrid{display:grid}@media (max-width:900px){.fgrid{grid-template-columns:1fr 1fr}}@media (max-width:560px){.fgrid{grid-template-columns:1fr}}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.pills a{background:#0f3258;border:1px solid #2a5a8a;color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:15px}.pills a:hover{border-color:#8fd3ff}.light .pills a{background:#eef6fd;border-color:#cfe3f5;color:#0a2540}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:24px}.ex div{background:#0f3157;border:1px solid #1d4672;border-radius:14px;padding:20px;color:#e6f1fb}.ex b{display:block;color:#8fd3ff;font-size:14px;margin-bottom:6px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin:22px 0 0;padding:0;list-style:none;color:#d6e6f5;font-size:15px}.trust li::before{content:"✓ ";color:#8fd3ff;font-weight:800}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8fd3ff;outline-offset:3px}form :focus-visible{outline-color:#0a5fa8}
 .after{margin-top:28px;padding:22px 24px;border:1px solid #1d4672;border-radius:16px;background:#0f3157;max-width:520px}.after h3{margin:0 0 6px;font-size:20px}
@@ -67,25 +73,30 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .after li::before{content:counter(a);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:#8fd3ff;color:#0a2540;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}.after b{color:#fff}'''
 open(OUT+'/style.css','w').write(CSS)
 LOGO='<svg aria-hidden="true" width="34" height="34" viewBox="0 0 36 36"><rect x="2" y="2" width="32" height="32" rx="8" fill="none" stroke="#8fd3ff" stroke-width="3"/><path d="M10 25 L18 10 L26 25 M13 20 H23" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+def foot(root):
+    sec=''.join(f'<li><a href="{root}sectoren/{s}.html">{t}</a></li>' for s,t,*_ in SEC)
+    dien=''.join(f'<li><a href="{root}diensten/{s}.html">{t}</a></li>' for s,t,*_ in S[:6])
+    reg=''.join(f'<li><a href="{root}regio/{cslug(c)}.html">{c}</a></li>' for c in ["Antwerpen","Mechelen","Lier","Breda","Rotterdam","Tilburg"])
+    return f'''<footer><div class="w fgrid"><div><a class="logo" translate="no" href="{root}index.html">{LOGO}Arena Facility</a><p>Projecten in alle sectoren voor bedrijven en overheden in België en Nederland. Eén aanspreekpunt, vaste prijs, één factuur.</p><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div><div><h4>Sectoren</h4><ul>{sec}</ul></div><div><h4>Diensten</h4><ul>{dien}</ul></div><div><h4>Regio</h4><ul>{reg}</ul><h4>Info</h4><ul><li><a href="{root}kennisbank/index.html">Kennisbank</a></li><li><a href="{root}index.html#offerte">Stuur uw project</a></li><li><a href="{root}privacy.html">Privacy</a></li></ul></div></div><div class="w fbot"><span>Arena Facility (in oprichting)</span><span>© {datetime.date.today().year} Arena Facility</span></div></footer>'''
 def page(path,title,desc,body,root=''):
     canon=DOMAIN+'/'+path.replace('index.html','')
-    ld=json.dumps({"@context":"https://schema.org","@type":"LocalBusiness","name":"Arena Facility","description":"Schoonmaak, glazenwassen, groenonderhoud en klein onderhoud voor bedrijven in de provincie Antwerpen.","email":EMAIL,"url":DOMAIN,"areaServed":"Provincie Antwerpen"},ensure_ascii=False)
+    ld=json.dumps({"@context":"https://schema.org","@type":"ProfessionalService","name":"Arena Facility","description":"Arena Facility neemt projecten aan voor bedrijven en overheden in België en Nederland: industrie, energie en zonnepanelen, techniek, schoonmaak, groen, events en IT. Vaste prijs, één aanspreekpunt, één factuur.","email":EMAIL,"url":DOMAIN,"logo":DOMAIN+"/favicon.svg","image":DOMAIN+"/og.png","areaServed":[{"@type":"Country","name":"België"},{"@type":"Country","name":"Nederland"}],"knowsAbout":["Industriële reiniging","Zonnepanelen reinigen","Laadpalen","Technisch onderhoud","Kantoorschoonmaak","Glazenwassen","Groenonderhoud","Events","Websites en digitalisering"],"address":{"@type":"PostalAddress","addressLocality":"Antwerpen","addressCountry":"BE"}},ensure_ascii=False)
     h=f'''<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">
-<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{canon}">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="nl_BE"><meta property="og:site_name" content="Arena Facility"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0a2540">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}style.css"><link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{ld}</script></head><body>
 <header><div class="w"><a class="logo" translate="no" href="{root}index.html">{LOGO}Arena Facility</a>
 <div class="lang"><label for="lang" class="sr">Taal</label><select id="lang" aria-label="Taal / Language" onchange="setLang(this.value)"><option value="nl">🇳🇱 Nederlands</option><option value="fr">🇫🇷 Français</option><option value="en">🇬🇧 English</option><option value="de">🇩🇪 Deutsch</option><option value="it">🇮🇹 Italiano</option><option value="es">🇪🇸 Español</option><option value="pt">🇵🇹 Português</option><option value="pl">🇵🇱 Polski</option><option value="ro">🇷🇴 Română</option><option value="tr">🇹🇷 Türkçe</option><option value="ar">🇸🇦 العربية</option><option value="uk">🇺🇦 Українська</option></select></div>
 <script src="{root}lang.js" defer></script>
-<nav><a href="{root}index.html#sectoren">Sectoren</a><a href="{root}index.html#diensten">Diensten</a><a href="{root}index.html#werkwijze">Werkwijze</a><a href="{root}index.html#regio">Regio</a><a class="btn" href="{root}index.html#offerte">Stuur uw project</a></nav></div></header>
+<nav><a href="{root}sectoren/index.html">Sectoren</a><a href="{root}index.html#diensten">Diensten</a><a href="{root}index.html#werkwijze">Werkwijze</a><a href="{root}index.html#regio">Regio</a><a class="btn" href="{root}index.html#offerte">Stuur uw project</a></nav></div></header>
 <main>{body}</main>
-<a class="btn stick" href="{root}index.html#offerte">Stuur uw project</a><footer><div class="w"><span>Arena Facility (in oprichting) · <a href="mailto:{EMAIL}">{EMAIL}</a></span><span><a href="{root}privacy.html">Privacy</a> · © {datetime.date.today().year} Arena Facility</span></div></footer>
+<a class="btn stick" href="{root}index.html#offerte">Stuur uw project</a>{foot(root)}
 </body></html>'''
     open(os.path.join(OUT,path),'w').write(h)
 def form(root, pre=''):
-    opts=''.join(f'<option>{x}</option>' for x in ['Industrie &amp; logistiek','Energie &amp; zonnepanelen','Techniek &amp; elektro','Events &amp; beurzen','IT &amp; digitaal'])+''.join(f'<option{" selected" if t==pre else ""}>{t}</option>' for _,t,*_ in S)+'<option>Iets anders</option>'
+    opts=''.join(f'<option{" selected" if x==pre else ""}>{x}</option>' for x in [t for _,t,*_ in SEC])+''.join(f'<option{" selected" if t==pre else ""}>{t}</option>' for _,t,*_ in S)+'<option>Iets anders</option>'
     return f'''<form action="https://formsubmit.co/{FORM_EMAIL}" method="POST">
 <input type="hidden" name="_subject" value="Nieuwe offerte-aanvraag via arenafacility.nl"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table">
 <input type="hidden" name="_next" value="{DOMAIN}/bedankt.html"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
@@ -100,11 +111,14 @@ def form(root, pre=''):
 <p style="margin:0;font-size:14px;color:#33506b">We antwoorden binnen één werkdag per mail. Uw gegevens gebruiken we alleen om uw aanvraag te beantwoorden.</p></form>'''
 cards=''.join(f'<a class="card" href="diensten/{s}.html">{ico(s)}<h3>{t}</h3><p>{d}</p><span>Meer over {t.lower()} →</span></a>' for s,t,d,*_ in S)
 steps='''<div class="steps"><div><b>1</b><h3>Aanvraag online</h3><p>U beschrijft wat u nodig hebt: ruimtes, m², frequentie, eventueel enkele foto's. Alles per mail, zonder afspraak ter plaatse.</p></div><div><b>2</b><h3>Vaste prijs per mail</h3><p>Binnen één werkdag een duidelijke vaste prijs, zonder verborgen kosten en zonder lang contract.</p></div><div><b>3</b><h3>Uitvoering</h3><p>Na uw akkoord voeren ervaren, zelfstandige vakmensen uit ons netwerk het werk uit, met vervanging als iemand ziek is.</p></div><div><b>4</b><h3>Eén factuur</h3><p>U ontvangt één factuur van Arena Facility en hebt één aanspreekpunt per mail.</p></div></div>'''
-regio='''<section id="regio" style="background:#0f3157"><div class="w"><h2>Actief in België en Nederland</h2><p class="lead">Vanuit Antwerpen: de provincie Antwerpen, Mechelen en de rest van Vlaanderen en Brussel, en in Nederland West-Brabant, Zeeland en de regio Rotterdam.</p></div></section>'''
+def secico(path): return f'<div class="secic"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="#0a5fa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{path}</svg></div>'
+secgrid=''.join(f'<a class="card sec" href="sectoren/{s}.html">{secico(ic)}<h3>{t}</h3><p>{d}</p><span>Meer info →</span></a>' for s,t,d,*_,ic in SEC)
+secpills=''.join(f'<a href="../sectoren/{s2}.html">{t2}</a>' for s2,t2,*_ in SEC)
+regio='''<section id="regio" style="background:#0f3157"><div class="w"><h2>Actief in België en Nederland</h2><p class="lead">Vanuit Antwerpen: de provincie Antwerpen, Mechelen en de rest van Vlaanderen en Brussel, en in Nederland West-Brabant, Zeeland en de regio Rotterdam.</p><p style="margin:26px 0 0;font-weight:600">België</p><div class="pills">'''+''.join(f'<a href="regio/{cslug(c)}.html">{c}</a>' for c in ['Antwerpen','Mechelen','Lier','Mortsel','Kontich','Edegem','Wilrijk','Berchem','Deurne','Hoboken','Merksem','Ekeren','Brasschaat','Schoten','Kapellen','Duffel','Boom','Willebroek'])+'''</div><p style="margin:22px 0 0;font-weight:600">Nederland</p><div class="pills">'''+''.join(f'<a href="regio/{cslug(c)}.html">{c}</a>' for c in NLC)+'''</div></div></section>'''
 idx=f'''<section class="hero"><div class="w two" style="align-items:center"><div><p class="kick">Projecten voor bedrijven en overheden &middot; België en Nederland</p>
 <h1>Uw project, volledig geregeld.</h1>
 <p class="lead">Van een eenmalige opdracht tot een project van meer dan €100.000. Arena Facility neemt uw project aan in industrie, energie, techniek, schoonmaak en meer, en laat het uitvoeren door gecontroleerde, verzekerde specialisten. Eén aanspreekpunt, één vaste prijs, één factuur.</p>
-<p style="display:flex;flex-wrap:wrap;gap:14px;margin-top:30px"><a class="btn" href="#offerte">Stuur uw project</a><a class="btn2" href="#sectoren">Bekijk de sectoren</a></p></div><div><svg role="img" aria-label="Arena Facility verbindt uw project met de juiste specialisten" viewBox="0 0 480 400" style="width:100%;max-width:470px;height:auto;display:block">
+<p style="display:flex;flex-wrap:wrap;gap:14px;margin-top:30px"><a class="btn" href="#offerte">Stuur uw project</a><a class="btn2" href="sectoren/index.html">Bekijk de sectoren</a></p><ul class="trust"><li>Antwoord binnen één werkdag</li><li>Vaste prijs vooraf</li><li>Gecontroleerde, verzekerde partners</li></ul></div><div><svg role="img" aria-label="Arena Facility verbindt uw project met de juiste specialisten" viewBox="0 0 480 400" style="width:100%;max-width:470px;height:auto;display:block">
 <defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8fd3ff" stop-opacity=".35"/><stop offset="1" stop-color="#8fd3ff" stop-opacity="0"/></radialGradient></defs>
 <circle cx="240" cy="200" r="190" fill="url(#g)"/>
 <g stroke="#8fd3ff" stroke-width="2" stroke-dasharray="6 6" opacity=".7"><line x1="240" y1="200" x2="90" y2="80"/><line x1="240" y1="200" x2="390" y2="80"/><line x1="240" y1="200" x2="70" y2="230"/><line x1="240" y1="200" x2="410" y2="230"/><line x1="240" y1="200" x2="150" y2="350"/><line x1="240" y1="200" x2="330" y2="350"/></g>
@@ -117,7 +131,7 @@ idx=f'''<section class="hero"><div class="w two" style="align-items:center"><div
 <g><rect x="280" y="328" width="100" height="44" rx="22" fill="#fff"/><text x="330" y="355">IT &amp; digitaal</text></g></g>
 <circle cx="240" cy="200" r="62" fill="#ff5c8a"/><text x="240" y="194" font-family="Inter,system-ui,sans-serif" font-size="17" font-weight="700" fill="#fff" text-anchor="middle" translate="no">Arena</text><text x="240" y="216" font-family="Inter,system-ui,sans-serif" font-size="17" font-weight="700" fill="#fff" text-anchor="middle" translate="no">Facility</text></svg></div></div></section>
 <div style="background:#0f3157"><div class="w stats"><div><b>Alle sectoren</b><span>één partner voor elk project</span></div><div><b>1 werkdag</b><span>antwoord op uw aanvraag</span></div><div><b>1 factuur</b><span>van Arena Facility</span></div><div><b>BE + NL</b><span>België en Nederland</span></div></div></div>
-<section id="sectoren" class="light"><div class="w"><h2>Eén partner, elke sector</h2><p>U geeft ons de opdracht. Wij kiezen de juiste specialisten, plannen het werk en blijven verantwoordelijk voor het resultaat.</p><div class="grid g4"><div class="card sec"><div class="secic"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="#0a5fa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 40V22l10 6v-6l10 6v-6l10 6V10h6v30z"/></svg></div><h3>Industrie &amp; logistiek</h3><p>Industriële reiniging, onderhoud van productieruimtes, magazijnen en inventarisaties: als project of vast contract.</p></div><div class="card sec"><div class="secic"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="#0a5fa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="14" r="6"/><path d="M8 40l6-14h20l6 14z M14 33h20"/></svg></div><h3>Energie &amp; zonnepanelen</h3><p>Reiniging en onderhoud van zonnepanelen, laadpalen en batterijen, met erkende en verzekerde installateurs.</p></div><div class="card sec"><div class="secic"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="#0a5fa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 4L12 26h10l-4 18 16-24H24z"/></svg></div><h3>Techniek &amp; elektro</h3><p>Technisch en elektromechanisch onderhoud, uitgevoerd door gecertificeerde vakbedrijven uit ons netwerk.</p></div><div class="card sec"><div class="secic"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="#0a5fa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 40h28M14 40l4-20h12l4 20M20 20V8h8v12"/></svg></div><h3>Schoonmaak &amp; facility</h3><p>Kantoren, praktijken, winkels, ramen, opleveringen en groen: dagelijks, periodiek of eenmalig.</p></div><div class="card sec"><div class="secic"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="#0a5fa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 42V24M24 24c-8 0-12-6-12-14 8 0 12 6 12 14zm0 4c6 0 10-5 10-11-6 0-10 5-10 11z"/></svg></div><h3>Groen &amp; buitenruimte</h3><p>Groenonderhoud, parkings, gevels en buitenruimtes van bedrijven, VME's en overheden.</p></div><div class="card sec"><div class="secic"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="#0a5fa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 40V16l16-10 16 10v24zM18 40V28h12v12"/></svg></div><h3>Events &amp; beurzen</h3><p>Opbouw, schoonmaak en afbouw van evenementen en beursstands als één pakket.</p></div><div class="card sec"><div class="secic"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="#0a5fa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="10" width="36" height="24" rx="3"/><path d="M18 42h12M24 34v8"/></svg></div><h3>IT &amp; digitaal</h3><p>Websites, software, digitalisering van archieven, content en vertalingen door ervaren freelancers.</p></div><div class="card sec"><div class="secic"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="#0a5fa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L24 8l18 10zM10 20v16M18 20v16M30 20v16M38 20v16M6 40h36"/></svg></div><h3>Overheid &amp; grote opdrachten</h3><p>Raamcontracten, meerdere locaties en overheidsopdrachten: wij stellen het juiste team samen.</p></div></div></div></section>
+<section id="sectoren" class="light"><div class="w"><h2>Eén partner, elke sector</h2><p>U geeft ons de opdracht. Wij kiezen de juiste specialisten, plannen het werk en blijven verantwoordelijk voor het resultaat.</p><div class="grid g4">{secgrid}</div><p style="margin-top:26px"><a class="btn" href="sectoren/index.html">Alle sectoren bekijken</a></p></div></section>
 <section id="werkwijze"><div class="w"><h2>Zo werkt het</h2>{steps}</div></section>
 <section class="big"><div class="w two" style="align-items:center"><div><p class="kick">Grote of complexe opdracht?</p><h2>Meerdere locaties, raamcontracten of een project van zes cijfers.</h2><p class="lead">Wij stellen per project een team van gespecialiseerde vakbedrijven samen, met één projectverantwoordelijke en een vervangingsplan. U houdt overzicht via één aanspreekpunt en één factuur.</p><p style="margin-top:26px"><a class="btn" href="#offerte">Bespreek uw project per mail</a></p></div><ul class="chk big-l"><li>Vaste prijs per project of per maand</li><li>Gecontroleerde partners: KBO/KvK, verzekering, attesten</li><li>Vervanging geregeld bij ziekte of uitval</li><li>Planning buiten uw werkuren mogelijk</li><li>Rapportage en opvolging van de kwaliteit</li></ul></div></section>
 <section class="light"><div class="w"><h2>Waarom kiezen voor Arena Facility?</h2><div class="grid">
@@ -136,8 +150,8 @@ for s,t,d,items,voor in S:
     li=''.join(f'<li>{i}</li>' for i in items)
     others=''.join(f'<a class="card" href="{s2}.html"><h3>{t2}</h3><span>Bekijk →</span></a>' for s2,t2,*_ in S if s2!=s)
     b=f'''<section class="hero"><div class="w"><p class="crumb"><a href="../index.html">Home</a> › <a href="../index.html#diensten">Diensten</a> › {t}</p>
-<h1>{t} in de provincie Antwerpen</h1><p class="lead">{d}</p><p style="margin-top:28px"><a class="btn" href="#offerte">Vraag een gratis offerte</a></p></div></section>
-<section class="light"><div class="w two"><div><h2>Wat we doen</h2><ul class="chk">{li}</ul></div><div><h2>Voor wie</h2><p style="font-size:18px">Voor {voor} in Antwerpen, Mechelen en omgeving. U krijgt per mail een vaste prijs, zonder bezoek ter plaatse.</p></div></div></section>
+<h1>{t} voor bedrijven</h1><p class="lead">{d}</p><p style="margin-top:28px"><a class="btn" href="#offerte">Vraag een gratis offerte</a></p></div></section>
+<section class="light"><div class="w two"><div><h2>Wat we doen</h2><ul class="chk">{li}</ul></div><div><h2>Voor wie</h2><p style="font-size:18px">Voor {voor} in de provincie Antwerpen, de rest van Vlaanderen en in Nederland (West-Brabant en de regio Rotterdam). U krijgt per mail een vaste prijs, zonder bezoek ter plaatse.</p></div></div></section>
 <section><div class="w"><h2>Zo werken we</h2>{steps}</div></section>
 <section id="offerte"><div class="w two"><div><h2>Offerte voor {t.lower()}</h2><p class="lead">Beschrijf kort wat u nodig hebt. We antwoorden binnen één werkdag.</p></div>{form('../',t)}</div></section>
 <section class="light"><div class="w"><h2>Andere diensten</h2><div class="grid">{others}</div></div></section>'''
@@ -163,8 +177,8 @@ FAQ={
 "klein-onderhoud":[("Wat valt onder klein onderhoud?","Bijvoorbeeld lampen vervangen, kleine herstellingen, schilderwerk binnen en montage van meubilair. Grote verbouwingen doen we niet.")],
 "verhuis-ontruiming":[("Doen jullie ook de eindschoonmaak na een verhuis?","Ja, verhuis of ontruiming, afvoer en eindschoonmaak kunnen in één planning en één prijs.")],
 }
-GEN=[("Werkt Arena Facility enkel voor bedrijven?","Ja, we werken voor bedrijven, praktijken, winkels, VME's en vastgoedbeheerders, niet voor particulieren."),
-("In welke regio werkt Arena Facility?","In de provincie Antwerpen: onder meer Antwerpen, Mechelen, Mortsel, Kontich, Brasschaat en Schoten."),
+GEN=[("Werkt Arena Facility enkel voor bedrijven?","Ja, we werken voor bedrijven, overheden, praktijken, winkels, VME's en vastgoedbeheerders, niet voor particulieren."),
+("In welke regio werkt Arena Facility?","In België (vooral de provincie Antwerpen, Vlaanderen en Brussel) en in Nederland (West-Brabant, Zeeland en de regio Rotterdam)."),
 ("Hoe krijg ik een prijs?","Vul het formulier in of mail ons. We sturen binnen één werkdag een vaste prijs per mail, eventueel na een paar korte vragen.")]
 CITIES=["Antwerpen","Mechelen","Mortsel","Kontich","Edegem","Wilrijk","Brasschaat","Schoten","Duffel","Lier"]
 os.makedirs(OUT+'/regio',exist_ok=True)
@@ -178,7 +192,7 @@ def inject(path, qs, extra_ld=''):
     h=h.replace('</main>',faqhtml(qs)+'</main>').replace('</head>',faqld(qs)+extra_ld+'</head>')
     open(p,'w').write(h)
 for s,t,*_ in S: inject('diensten/'+s+'.html', FAQ[s]+GEN[:1])
-inject('index.html', GEN)
+inject('index.html', GEN+[("Welke projecten neemt Arena Facility aan?","Projecten in alle sectoren waar gecontroleerde specialisten het werk kunnen uitvoeren: industrie en logistiek, energie en zonnepanelen, techniek en elektro, schoonmaak, groen, events en IT. Van een kleine eenmalige opdracht tot projecten van meer dan €100.000."),("Voert Arena Facility het werk zelf uit?","Arena Facility neemt de opdracht aan tegen een vaste prijs, plant de uitvoering met gecontroleerde zelfstandige vakmensen en vakbedrijven en blijft uw aanspreekpunt tot het werk af is. U krijgt één factuur.")])
 # local, city-specific content (no invented facts)
 LOCAL={
 "Antwerpen":("Wat we in Antwerpen anders aanpakken",
@@ -207,12 +221,12 @@ def localsec(c):
 for c in CITIES:
     slug=c.lower()
     li=''.join(f'<a class="card" href="../diensten/{s}.html"><h3>{t} in {c}</h3><p>{d}</p><span>Meer info →</span></a>' for s,t,d,*_ in S)
-    b=f'''<section class="hero"><div class="w"><p class="crumb"><a href="../index.html">Home</a> › Regio › {c}</p><h1>Schoonmaak en facility voor bedrijven in {c}</h1>
-<p class="lead">Arena Facility verzorgt schoonmaak, glazenwassen, groen en klein onderhoud voor kantoren, praktijken en winkels in {c} en omgeving. Gratis offerte, vaste prijs per mail.</p>
-<p style="margin-top:28px"><a class="btn" href="#offerte">Vraag een gratis offerte in {c}</a></p></div></section>
+    b=f'''<section class="hero"><div class="w"><p class="crumb"><a href="../index.html">Home</a> › Regio › {c}</p><h1>Projecten en facility voor bedrijven in {c}</h1>
+<p class="lead">Arena Facility neemt projecten aan voor bedrijven en overheden in {c} en omgeving: industrie, energie en zonnepanelen, techniek, schoonmaak, groen, events en IT. Uitgevoerd door gecontroleerde specialisten, met een vaste prijs per mail en één factuur.</p>
+<p style="margin-top:28px"><a class="btn" href="#offerte">Stuur uw project in {c}</a></p><div class="pills">{secpills}</div></div></section>
 <section class="light"><div class="w"><h2>Onze diensten in {c}</h2><div class="grid">{li}</div></div></section>{localsec(c)}
 <section id="offerte"><div class="w two"><div><h2>Offerte in {c}</h2><p class="lead">Beschrijf kort wat u nodig hebt. We antwoorden binnen één werkdag.</p></div>{form('../')}</div></section>'''
-    page(f'regio/{slug}.html',f'Schoonmaak bedrijven {c} – Arena Facility',f'Kantoorschoonmaak, glazenwassen, bouwschoonmaak en onderhoud voor bedrijven in {c}. Gratis offerte per mail.',b,'../')
+    page(f'regio/{slug}.html',f'Schoonmaak, techniek en projecten voor bedrijven in {c} – Arena Facility',f'Projecten voor bedrijven in {c}: industrie, zonnepanelen, techniek, schoonmaak, glazenwassen, groen en IT. Vaste prijs per mail, één factuur.',b,'../')
     inject(f'regio/{slug}.html',[(f"Werkt Arena Facility in {c}?",f"Ja, we werken voor bedrijven in {c} en de omliggende gemeenten.")]+(LOCAL[c][2] if c in LOCAL else [])+[GEN[2]])
 # city links on homepage region block
 h=open(OUT+'/index.html').read()
@@ -230,12 +244,12 @@ EXTRA=["Berchem","Deurne","Hoboken","Merksem","Ekeren","Kapellen","Boom","Willeb
 for c in EXTRA:
     slug=c.lower()
     li=''.join(f'<a class="card" href="../diensten/{s}.html"><h3>{t} in {c}</h3><p>{d}</p><span>Meer info →</span></a>' for s,t,d,*_ in S)
-    b=f'''<section class="hero"><div class="w"><p class="crumb"><a href="../index.html">Home</a> › Regio › {c}</p><h1>Schoonmaak en facility voor bedrijven in {c}</h1>
-<p class="lead">Arena Facility verzorgt schoonmaak, glazenwassen, groen en klein onderhoud voor kantoren, praktijken en winkels in {c} en omgeving. Gratis offerte, vaste prijs per mail.</p>
-<p style="margin-top:28px"><a class="btn" href="#offerte">Vraag een gratis offerte in {c}</a></p></div></section>
+    b=f'''<section class="hero"><div class="w"><p class="crumb"><a href="../index.html">Home</a> › Regio › {c}</p><h1>Projecten en facility voor bedrijven in {c}</h1>
+<p class="lead">Arena Facility neemt projecten aan voor bedrijven en overheden in {c} en omgeving: industrie, energie en zonnepanelen, techniek, schoonmaak, groen, events en IT. Uitgevoerd door gecontroleerde specialisten, met een vaste prijs per mail en één factuur.</p>
+<p style="margin-top:28px"><a class="btn" href="#offerte">Stuur uw project in {c}</a></p><div class="pills">{secpills}</div></div></section>
 <section class="light"><div class="w"><h2>Onze diensten in {c}</h2><div class="grid">{li}</div></div></section>
 <section id="offerte"><div class="w two"><div><h2>Offerte in {c}</h2><p class="lead">Beschrijf kort wat u nodig hebt. We antwoorden binnen één werkdag.</p></div>{form('../')}</div></section>'''
-    page(f'regio/{slug}.html',f'Schoonmaak bedrijven {c} – Arena Facility',f'Kantoorschoonmaak, glazenwassen, bouwschoonmaak en onderhoud voor bedrijven in {c}. Gratis offerte per mail.',b,'../')
+    page(f'regio/{slug}.html',f'Schoonmaak, techniek en projecten voor bedrijven in {c} – Arena Facility',f'Projecten voor bedrijven in {c}: industrie, zonnepanelen, techniek, schoonmaak, glazenwassen, groen en IT. Vaste prijs per mail, één factuur.',b,'../')
     inject(f'regio/{slug}.html',[(f"Werkt Arena Facility in {c}?",f"Ja, we werken voor bedrijven in {c} en de omliggende gemeenten."),GEN[2]])
 CITIES2=CITIES+EXTRA
 os.makedirs(OUT+'/kennisbank',exist_ok=True)
@@ -300,12 +314,49 @@ for slug,t,d,parts in ART:
     inject(f'kennisbank/{slug}.html',[(h,re.sub(r'<[^>]+>','',p)) for h,p in parts[:3]],art_ld)
 cards='\n'.join(f'<a class="card" href="{s}.html"><h3>{t}</h3><p>{d}</p><span>Lees meer →</span></a>' for s,t,d,_ in ART)
 page('kennisbank/index.html','Kennisbank schoonmaak en facility – Arena Facility','Praktische gidsen over kantoorschoonmaak, glazenwassen, opleveringsschoonmaak, zonnepanelen reinigen, een kantoorverhuis plannen en een schoonmaakfirma kiezen.',f'<section class="hero"><div class="w"><h1>Kennisbank</h1><p class="lead">Praktische antwoorden op vragen over schoonmaak en onderhoud van bedrijfsgebouwen.</p></div></section><section class="light"><div class="w"><div class="grid">{cards}</div></div></section>','../')
+# ---------- Sector pages + Dutch cities ----------
+os.makedirs(OUT+'/sectoren',exist_ok=True)
+for s,t,d,intro,doen,ex,req,fq,ic in SEC:
+    tt=t.replace('&amp;','&')
+    li=''.join(f'<li>{x}</li>' for x in doen)
+    exh=''.join(f'<div><b>Voorbeeld van een opdracht</b>{x}</div>' for x in ex)
+    rq=''.join(f'<li>{x}</li>' for x in req)
+    others=''.join(f'<a class="card sec" href="{s2}.html">{secico(ic2)}<h3>{t2}</h3><span>Bekijk →</span></a>' for s2,t2,*_,ic2 in SEC if s2!=s)
+    rel=''
+    if s=='schoonmaak-facility':
+        rel='<section class="light" style="padding-top:0"><div class="w"><h2>Onze facilitaire diensten</h2><div class="grid">'+''.join(f'<a class="card" href="../diensten/{s2}.html">{ico(s2)}<h3>{t2}</h3><p>{d2}</p><span>Meer →</span></a>' for s2,t2,d2,*_ in S)+'</div></div></section>'
+    b=f'''<section class="hero"><div class="w two" style="align-items:center"><div><p class="crumb"><a href="../index.html">Home</a> › <a href="index.html">Sectoren</a> › {t}</p>
+<p class="kick">Sector · Projecten voor bedrijven in België en Nederland</p><h1>{t}</h1><p class="lead">{intro}</p>
+<p style="display:flex;flex-wrap:wrap;gap:14px;margin-top:28px"><a class="btn" href="#offerte">Stuur uw project</a><a class="btn2" href="#werkwijze">Zo werkt het</a></p><ul class="trust"><li>Vaste prijs per mail</li><li>Gecontroleerde partners</li><li>Eén factuur</li></ul></div>
+<div style="display:flex;justify-content:center"><div class="secic" style="width:200px;height:200px;border-radius:44px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 14px rgba(143,211,255,.12),0 0 0 30px rgba(143,211,255,.06)"><svg viewBox="0 0 48 48" width="110" height="110" fill="none" stroke="#0a5fa8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ic}</svg></div></div></div></section>
+<section class="light"><div class="w two"><div><h2>Wat we uitvoeren</h2><ul class="chk">{li}</ul></div><div><h2>Hoe we partners selecteren</h2><p style="font-size:17px">Elk vakbedrijf of elke zelfstandige wordt vooraf gecontroleerd. Voor deze sector vragen we minstens:</p><ul class="chk">{rq}</ul></div></div></section>{rel}
+<section><div class="w"><h2>Typische opdrachten</h2><p class="lead">Enkele voorbeelden van het soort opdrachten dat we in deze sector aannemen, als eenmalig project of vast contract.</p><div class="ex">{exh}</div></div></section>
+<section id="werkwijze" style="background:#0f3157"><div class="w"><h2>Zo werkt het</h2>{steps}</div></section>
+<section id="offerte"><div class="w two"><div><h2>Stuur uw project: {t}</h2><p class="lead">Beschrijf kort wat er moet gebeuren, hoeveel, waar en vanaf wanneer. We antwoorden binnen één werkdag per mail met een vaste prijs of een paar korte vragen.</p></div>{form('../',t)}</div></section>
+<section class="light"><div class="w"><h2>Andere sectoren</h2><div class="grid g4">{others}</div></div></section>'''
+    page(f'sectoren/{s}.html',f'{tt} – projecten voor bedrijven in België en Nederland | Arena Facility',f'{d} Vaste prijs per mail, gecontroleerde partners, één factuur. België en Nederland.',b,'../')
+    inject(f'sectoren/{s}.html',fq+[GEN[2]])
+b=f'''<section class="hero"><div class="w"><p class="crumb"><a href="../index.html">Home</a> › Sectoren</p><h1>Eén partner voor projecten in elke sector</h1><p class="lead">Arena Facility neemt uw project aan, kiest de juiste gecontroleerde specialisten en blijft verantwoordelijk voor het resultaat. Van een eenmalige opdracht tot een raamcontract van meer dan €100.000.</p><p style="margin-top:28px"><a class="btn" href="../index.html#offerte">Stuur uw project</a></p></div></section>
+<section class="light"><div class="w"><div class="grid g4">{secgrid.replace('href="sectoren/','href="')}</div></div></section>
+<section><div class="w"><h2>Zo werkt het</h2>{steps}</div></section>'''
+page('sectoren/index.html','Sectoren – industrie, energie, techniek, schoonmaak, groen, events en IT | Arena Facility','Arena Facility neemt projecten aan in industrie en logistiek, energie en zonnepanelen, techniek en elektro, schoonmaak, groen, events, IT en overheidsopdrachten in België en Nederland.',b,'../')
+for c in NLC:
+    sl=cslug(c)
+    li=''.join(f'<a class="card sec" href="../sectoren/{s}.html">{secico(ic)}<h3>{t} in {c}</h3><p>{d}</p><span>Meer info →</span></a>' for s,t,d,*_,ic in SEC)
+    b=f'''<section class="hero"><div class="w"><p class="crumb"><a href="../index.html">Home</a> › Regio › {c}</p><h1>Projecten en facility voor bedrijven in {c}</h1>
+<p class="lead">Arena Facility neemt projecten aan voor bedrijven en overheden in {c} en omgeving: industrie, energie en zonnepanelen, techniek, schoonmaak, groen, events en IT. Uitgevoerd door gecontroleerde specialisten met KvK-inschrijving en verzekering, met een vaste prijs per mail en één factuur.</p>
+<p style="margin-top:28px"><a class="btn" href="#offerte">Stuur uw project in {c}</a></p></div></section>
+<section class="light"><div class="w"><h2>Sectoren in {c}</h2><div class="grid g4">{li}</div></div></section>
+<section id="offerte"><div class="w two"><div><h2>Project in {c}</h2><p class="lead">Beschrijf kort wat u nodig hebt. We antwoorden binnen één werkdag per mail.</p></div>{form('../')}</div></section>'''
+    page(f'regio/{sl}.html',f'Projecten voor bedrijven in {c}: techniek, schoonmaak en meer – Arena Facility',f'Projecten voor bedrijven in {c}: industrie, zonnepanelen, techniek, schoonmaak, groen, events en IT. Vaste prijs per mail, één factuur.',b,'../')
+    inject(f'regio/{sl}.html',[(f"Werkt Arena Facility in {c}?",f"Ja, we nemen projecten aan voor bedrijven en overheden in {c} en de omliggende gemeenten."),("Voert Arena Facility het werk zelf uit?","Arena Facility neemt de opdracht aan tegen een vaste prijs en laat ze uitvoeren door gecontroleerde zelfstandige vakmensen en vakbedrijven. U hebt één aanspreekpunt en krijgt één factuur."),GEN[2]])
+
 # nav + footer link to kennisbank on all pages, home region links all cities
 import glob
 AFTER='<div class="after"><h3>Wat gebeurt er na uw aanvraag?</h3><ol><li><b>Binnen één werkdag antwoord</b> per mail, eventueel met een paar korte vragen.</li><li><b>Vaste prijs per mail:</b> een duidelijke offerte, vrijblijvend en zonder lang contract.</li><li><b>Uitvoering en één factuur:</b> na uw akkoord plannen wij het werk met zelfstandige vakmensen uit ons netwerk; u krijgt één factuur van Arena Facility.</li></ol></div>'
 for f in glob.glob(OUT+'/**/*.html',recursive=True):
     h=open(f).read()
-    root='../' if '/diensten/' in f or '/regio/' in f or '/kennisbank/' in f else ''
+    root='../' if '/diensten/' in f or '/regio/' in f or '/kennisbank/' in f or '/sectoren/' in f else ''
     if 'index.html">Kennisbank</a><a class="btn"' not in h:
         h=h.replace('">Regio</a>',f'">Regio</a><a href="{root}kennisbank/index.html">Kennisbank</a>',1)
     if AFTER not in h:
@@ -321,9 +372,6 @@ for f in glob.glob(OUT+'/**/*.html',recursive=True):
     elif 'id="offerte"' in h and 'stickhide' not in h:
         h=h.replace('</body>','<script id="stickhide">(function(){var s=document.querySelector(".stick"),o=document.getElementById("offerte");if(s&&o&&"IntersectionObserver"in window)new IntersectionObserver(function(e){s.style.display=e[0].isIntersecting?"none":""}).observe(o)})()</script></body>',1)
     open(f,'w').write(h)
-h=open(OUT+'/index.html').read()
-h=re.sub(r'<p style="font-size:17px">.*?</p></div></section>','<p style="font-size:17px">'+' · '.join(f'<a href="regio/{c.lower()}.html">{c}</a>' for c in CITIES2)+'</p></div></section>',h,count=1,flags=re.S)
-open(OUT+'/index.html','w').write(h)
 urls=['']+[f'diensten/{s}.html' for s,*_ in S]+[f'regio/{c.lower()}.html' for c in CITIES2]+['kennisbank/index.html']+[f'kennisbank/{s}.html' for s,*_ in ART]+['privacy.html']
 open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{DOMAIN}/{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls)+'</urlset>\n')
 with open(OUT+'/llms.txt','a') as fh:
@@ -335,3 +383,10 @@ open(OUT+'/'+INDEXNOW_KEY+'.txt','w').write(INDEXNOW_KEY)
 
 # Language selector script (Google Translate proxy, all pages)
 open(OUT+'/lang.js','w').write(r'''function setLang(l){var p=location.pathname;var u=l==='nl'?'https://arenafacility.nl'+p:'https://arenafacility-nl.translate.goog'+p+'?_x_tr_sl=nl&_x_tr_tl='+l+'&_x_tr_hl='+l;location.href=u}(function(){var m=location.search.match(/_x_tr_tl=([a-z-]+)/i);if(m){var s=document.getElementById('lang');if(s)s.value=m[1].toLowerCase()}})();''')
+
+# ---------- Final sitemap + llms.txt (multi-sector) ----------
+today='2026-12-24'
+urls=['','sectoren/index.html']+[f'sectoren/{s}.html' for s,*_ in SEC]+[f'diensten/{s}.html' for s,*_ in S]+[f'regio/{cslug(c)}.html' for c in CITIES2+NLC]+['kennisbank/index.html']+[f'kennisbank/{s}.html' for s,*_ in ART]+['privacy.html']
+open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{DOMAIN}/{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls)+'</urlset>\n')
+TXT=lambda t:t.replace('&amp;','&')
+open(OUT+'/llms.txt','w').write("# Arena Facility\n\n> Arena Facility (in oprichting, Antwerpen) neemt projecten aan voor bedrijven en overheden in België en Nederland, in alle sectoren waar gecontroleerde specialisten het werk kunnen uitvoeren: industrie en logistiek, energie en zonnepanelen, techniek en elektro, schoonmaak en facility, groen en buitenruimte, events en beurzen, IT en digitaal, en grote opdrachten en overheidsopdrachten. Projecten van een kleine eenmalige opdracht tot meer dan €100.000. Werkwijze: aanvraag online, vaste prijs per mail binnen één werkdag, uitvoering door gecontroleerde zelfstandige vakmensen en vakbedrijven (ondernemingsnummer, verzekering, attesten), één factuur van Arena Facility. Geen bezoek ter plaatse nodig. Alleen voor bedrijven en overheden. Contact: "+EMAIL+"\n\n## Sectoren\n"+''.join(f"- [{TXT(t)}]({DOMAIN}/sectoren/{s}.html): {TXT(d)}\n" for s,t,d,*_ in SEC)+"\n## Diensten\n"+''.join(f"- [{t}]({DOMAIN}/diensten/{s}.html): {d}\n" for s,t,d,*_ in S)+"\n## Regio België\n"+''.join(f"- [{c}]({DOMAIN}/regio/{cslug(c)}.html)\n" for c in CITIES2)+"\n## Regio Nederland\n"+''.join(f"- [{c}]({DOMAIN}/regio/{cslug(c)}.html)\n" for c in NLC)+"\n## Kennisbank\n"+''.join(f"- [{t}]({DOMAIN}/kennisbank/{s}.html): {d}\n" for s,t,d,_ in ART))
