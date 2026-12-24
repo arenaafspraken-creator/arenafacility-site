@@ -509,3 +509,60 @@ for f in _g.glob(OUT+'/**/*.html',recursive=True):
         h=h.replace('</body>','<script src="/consent.js" defer></script></body>',1)
         h=h.replace('<li><a href="'+('../' if any(x in f for x in ['/diensten/','/regio/','/kennisbank/','/sectoren/','/branches/']) else '')+'privacy.html">Privacy</a></li>','<li><a href="'+('../' if any(x in f for x in ['/diensten/','/regio/','/kennisbank/','/sectoren/','/branches/']) else '')+'privacy.html">Privacy</a></li><li><a href="#" onclick="afCookies();return false">Cookie-instellingen</a></li>',1)
     open(f,'w').write(h)
+
+# ---------- Visual upgrade: real photos (Unsplash licence), Ken Burns, scroll reveal, sticky header, counters ----------
+U='https://images.unsplash.com/'
+Q='?auto=format&fit=crop&w=1920&q=70'
+IMG={'hero':U+'photo-1772299121503-cd62a57e3a26'+Q,'factory':U+'photo-1598299803204-b73796f43289'+Q,'solar':U+'photo-1574360773950-133867861ae9'+Q,'glass':U+'photo-1462396240927-52058a6a84ec'+Q,'port':U+'photo-1494961104209-3c223057bd26'+Q,'warehouse':U+'photo-1772299121503-cd62a57e3a26'+Q}
+ACSS='''
+header{position:sticky;top:0;z-index:30;transition:background .3s,box-shadow .3s}header.scrolled{background:rgba(10,37,64,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.hero.photo,.band-photo{position:relative;overflow:hidden;isolation:isolate}
+.hero.photo::before,.band-photo::before{content:"";position:absolute;inset:-5%;background:var(--bg) center/cover no-repeat;z-index:-2;animation:kb 26s ease-in-out infinite alternate}
+.hero.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,37,64,.97) 0%,rgba(10,37,64,.88) 42%,rgba(10,37,64,.5) 100%);z-index:-1}
+.band-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,37,64,.95) 0%,rgba(10,37,64,.8) 55%,rgba(10,37,64,.55) 100%);z-index:-1}
+.hero.photo{padding:110px 0 120px}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.09) translate(-1.5%,-1%)}}
+.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:22px;padding:30px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.hsteps{list-style:none;padding:0;margin:0 0 22px;counter-reset:h}.hsteps li{counter-increment:h;position:relative;padding:12px 0 12px 54px;border-bottom:1px solid rgba(255,255,255,.12)}.hsteps li:last-child{border-bottom:0}
+.hsteps li::before{content:counter(h);position:absolute;left:0;top:12px;width:38px;height:38px;border-radius:12px;background:#ff5c8a;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.hsteps b{display:block;color:#fff;font-size:17px}.hsteps span{color:#b9d3ea;font-size:14px}
+.stats i{font-style:normal}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.btn{transition:transform .15s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,92,138,.35)}
+.scrollcue{position:absolute;left:50%;bottom:22px;width:26px;height:42px;border:2px solid rgba(255,255,255,.55);border-radius:14px;transform:translateX(-50%)}.scrollcue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:sc 1.8s infinite}
+@keyframes sc{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+.photo-credit{font-size:12px;color:#7f9bb8}
+@media (max-width:700px){.hero.photo{padding:70px 0 80px}.scrollcue{display:none}}
+@media (prefers-reduced-motion:reduce){.hero.photo::before,.band-photo::before,.scrollcue::after{animation:none}.rv{opacity:1;transform:none}}
+'''
+with open(OUT+'/style.css','a') as fh: fh.write(ACSS)
+open(OUT+'/anim.js','w').write("""(function(){var h=document.querySelector('header');function s(){if(h)h.classList.toggle('scrolled',window.scrollY>30)}window.addEventListener('scroll',s,{passive:true});s();
+if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var els=document.querySelectorAll('main .card, main section h2, main .steps>div, main .ex>div, main .after, main form, main .glass, main .pills');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -30px 0px'});
+els.forEach(function(el,i){var r=el.getBoundingClientRect();if(r.top<window.innerHeight*0.9)return;el.classList.add('rv');el.style.transitionDelay=((i%4)*90)+'ms';io.observe(el)});
+document.querySelectorAll('[data-count]').forEach(function(el){var t=+el.getAttribute('data-count');var o=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;o.disconnect();var st=performance.now();(function f(now){var p=Math.min(1,(now-st)/1300);el.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(st)});o.observe(el)})})();""")
+import re as _re, glob as _g2
+for f in _g2.glob(OUT+'/**/*.html',recursive=True):
+    h=open(f).read()
+    if 'anim.js' not in h:
+        h=h.replace('</body>','<script src="/anim.js" defer></script></body>',1)
+        h=h.replace('</footer>','<div class="w"><p class="photo-credit">Foto’s: Unsplash</p></div></footer>',1) if 'images.unsplash.com' in h or f.endswith('index.html') else h
+    open(f,'w').write(h)
+# homepage
+p_=OUT+'/index.html'; h=open(p_).read()
+h=h.replace('</head>','<link rel="preload" as="image" href="'+IMG['hero']+'"></head>',1)
+h=h.replace('<section class="hero"><div class="w two" style="align-items:center"><div><p class="kick">Projecten voor bedrijven','<section class="hero photo" style="--bg:url('+IMG['hero']+')"><div class="w two" style="align-items:center"><div><p class="kick">Projecten voor bedrijven',1)
+h=_re.sub(r'<div><svg role="img" aria-label="Arena Facility verbindt.*?</svg></div></div></section>','<div class="glass"><p class="kick" style="margin-bottom:6px">Zo eenvoudig werkt het</p><ol class="hsteps"><li><b>Stuur uw project</b><span>Online, in twee minuten</span></li><li><b>Vaste prijs per mail</b><span>Binnen één werkdag, zonder bezoek</span></li><li><b>Uitvoering door specialisten</b><span>Gecontroleerd en verzekerd</span></li><li><b>Eén factuur</b><span>Eén aanspreekpunt van begin tot eind</span></li></ol><a class="btn" style="display:block;text-align:center" href="#offerte">Stuur uw project</a></div></div><span class="scrollcue" aria-hidden="true"></span></section>',h,count=1,flags=_re.S)
+h=h.replace('<div><b>Alle sectoren</b><span>één partner voor elk project</span></div>','<div><b><i data-count="12">12</i> sectoren</b><span>één partner voor elk project</span></div>',1)
+h=h.replace('<section class="big">','<section class="big band-photo" style="--bg:url('+IMG['port']+')">',1)
+h=h.replace('<section style="background:#0f3157"><div class="w two" style="align-items:center"><div><p class="kick">Voor wie werken we</p>','<section class="band-photo" style="--bg:url('+IMG['factory']+')"><div class="w two" style="align-items:center"><div><p class="kick">Voor wie werken we</p>',1)
+open(p_,'w').write(h)
+# sector, branches and partner heroes with photos
+SIMG={'industrie-logistiek':'factory','energie-zonnepanelen':'solar','schoonmaak-facility':'glass','werken-op-hoogte':'glass','overheid-grote-opdrachten':'glass','keuringen-inspecties':'warehouse','techniek-elektro':'factory','winterdienst':'warehouse','wagenparkreiniging':'port','groen-buitenruimte':'glass','events-beurzen':'glass','it-digitaal':'glass'}
+for s_,k_ in SIMG.items():
+    fp=OUT+'/sectoren/'+s_+'.html'
+    if os.path.exists(fp):
+        h=open(fp).read(); h=h.replace('<section class="hero">','<section class="hero photo" style="--bg:url('+IMG[k_]+')">',1); open(fp,'w').write(h)
+for fp,k_ in [(OUT+'/branches/index.html','port'),(OUT+'/partner-worden.html','factory'),(OUT+'/sectoren/index.html','hero'),(OUT+'/kwaliteit.html','warehouse')]:
+    h=open(fp).read(); h=h.replace('<section class="hero">','<section class="hero photo" style="--bg:url('+IMG[k_]+')">',1); open(fp,'w').write(h)
