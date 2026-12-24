@@ -576,3 +576,101 @@ for f in _g2.glob(OUT+'/**/*.html',recursive=True):
     for n,v in _v.items():
         h=_re.sub(r'(href|src)="([^"]*?)'+_re.escape(n)+r'(\?v=[0-9a-f]+)?"',lambda m:m.group(1)+'="'+m.group(2)+n+'?v='+v+'"',h)
     open(f,'w').write(h)
+
+# ---------- Design 2.0 (25 Dec 2026): industrial premium look – bold display type, amber accent, photo tiles, cinematic hero, CTA band ----------
+import shutil as _sh, os as _os, re as _re2, glob as _g3, hashlib as _hl
+_fd=_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'fonts')
+_os.makedirs(OUT+'/fonts',exist_ok=True)
+for _f in _g3.glob(_fd+'/*.woff2'): _sh.copy(_f,OUT+'/fonts/')
+SIMG={'industrie-logistiek':'1598299803204-b73796f43289','energie-zonnepanelen':'1574360773950-133867861ae9','techniek-elektro':'1758101755915-462eddc23f57','schoonmaak-facility':'1781637590564-01c65dbf2039','groen-buitenruimte':'1599151893427-e09096e38d6d','events-beurzen':'1540575467063-178a50c2df87','it-digitaal':'1683322499436-f4383dd59f5a','overheid-grote-opdrachten':'1644682111529-30b66d030449','keuringen-inspecties':'1748027869634-fc2e545cfb0c','werken-op-hoogte':'1760383934256-a154111d701c','winterdienst':'1771547733567-db0d92768db6','wagenparkreiniging':'1665521032636-e8d2f6927053'}
+def _si(s,w=900,h=None): return 'https://images.unsplash.com/photo-'+SIMG[s]+'?auto=format&fit=crop&w='+str(w)+('&h='+str(h) if h else '')+'&q=70'
+DCSS='''
+@font-face{font-family:"Archivo";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/archivo-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/archivo-latin-800-normal.woff2) format("woff2")}
+:root{--ink:#07111d;--navy:#0a2540;--amber:#f5a524;--amber2:#ffbf47;--line:rgba(255,255,255,.14)}
+body{background:var(--ink)}
+h1,h2,h3,.logo,.stats b,.tile h3{font-family:"Archivo","Hanken Grotesk",system-ui,sans-serif}
+h1{font-weight:800;text-transform:uppercase;letter-spacing:-.015em;line-height:1.02;font-size:clamp(40px,6.4vw,88px);max-width:980px}
+h2{font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:1.05;font-size:clamp(30px,4vw,52px)}
+h3{font-weight:700;letter-spacing:-.005em}
+.kick{color:var(--amber);text-transform:uppercase;letter-spacing:.16em;font-size:13px;font-weight:700}
+.kick::before{content:"";display:inline-block;width:28px;height:2px;background:var(--amber);vertical-align:middle;margin-right:12px}
+.btn{background:var(--amber)!important;color:#07111d!important;border-radius:4px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;font-size:15px;padding:16px 28px}
+.btn:hover{background:var(--amber2)!important;box-shadow:0 12px 30px rgba(245,165,36,.35)}
+.btn2{border-radius:4px;border-color:rgba(255,255,255,.6);text-transform:uppercase;font-size:15px;letter-spacing:.02em;padding:14px 26px}
+.btn2:hover{background:#fff;color:#07111d!important}
+.light .btn2{border-color:#0a2540;color:#0a2540}
+nav a{text-transform:uppercase;font-size:13.5px;letter-spacing:.08em;font-weight:600}
+nav a:hover{color:var(--amber)}
+header.scrolled{background:rgba(7,17,29,.94)}
+.logo svg rect{stroke:var(--amber)}
+.hero.photo{min-height:min(92vh,980px);display:flex;align-items:center;padding:140px 0 120px}
+.hero.photo>.w{width:100%}
+.hero.photo::after{background:linear-gradient(90deg,rgba(7,17,29,.96) 0%,rgba(7,17,29,.82) 45%,rgba(7,17,29,.35) 100%),linear-gradient(0deg,rgba(7,17,29,.9) 0%,rgba(7,17,29,0) 40%)}
+.hero.home .lead{font-size:21px;max-width:680px}
+.hero .trust li::before{color:var(--amber)}
+.hstrip{position:absolute;left:0;right:0;bottom:0;border-top:1px solid var(--line);background:rgba(7,17,29,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hstrip .w{display:grid;grid-template-columns:repeat(4,1fr)}
+.hstrip div>div{padding:20px 22px;border-left:1px solid var(--line)}.hstrip div>div:first-child{border-left:0;padding-left:0}
+.hstrip b{display:block;font-family:"Archivo",sans-serif;font-size:22px;color:#fff;text-transform:uppercase}.hstrip span{color:#a9bfd6;font-size:14px}
+.light{background:#f4f6f9}
+.light h2{color:#07111d}
+.grid.g4 .tile,.tile{position:relative;overflow:hidden;min-height:340px;padding:0;border-radius:6px;background:#0a2540;color:#fff!important;justify-content:flex-end;isolation:isolate;box-shadow:0 10px 30px rgba(7,17,29,.12)}
+.tile::before{content:"";position:absolute;inset:0;background:var(--img) center/cover no-repeat;z-index:-2;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,17,29,.15) 0%,rgba(7,17,29,.55) 38%,rgba(7,17,29,.94) 72%);z-index:-1;transition:background .4s}
+.tile:hover::before{transform:scale(1.07)}.tile:hover::after{background:linear-gradient(180deg,rgba(7,17,29,.25) 0%,rgba(7,17,29,.95) 70%)}
+.tile .secic,.tile svg{display:none}
+.tile h3{color:#fff;font-size:20px;line-height:1.15;text-transform:uppercase;margin:0;padding:0 24px}
+.tile p{color:#c9d6e3;margin:0;padding:0 24px;font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tile span,.tile .more{color:var(--amber)!important;padding:0 24px 24px;font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.08em}
+.tile h3::before{content:"";display:block;width:34px;height:3px;background:var(--amber);margin-bottom:14px}
+.tile:hover{transform:translateY(-4px)}
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:620px;padding:0}
+.split .img{background:var(--img) center/cover no-repeat;min-height:420px}
+.split .txt{display:flex;flex-direction:column;justify-content:center;padding:80px clamp(24px,6vw,96px);background:#07111d}
+.split .txt p{color:#c9d6e3;font-size:18px;max-width:560px}
+.split ul.chk li{color:#fff}
+.ctaband{background:var(--amber);color:#07111d;padding:64px 0}
+.ctaband .w{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.ctaband h2{color:#07111d;margin:0;font-size:clamp(26px,3.2vw,40px);max-width:760px}
+.ctaband p{margin:8px 0 0;color:#2a1d00;font-size:17px}
+.ctaband .btn{background:#07111d!important;color:#fff!important}.ctaband .btn:hover{background:#13263c!important;box-shadow:0 12px 30px rgba(7,17,29,.35)}
+.steps b{color:var(--amber)!important}
+footer{background:#050c15}
+.fgrid h4{text-transform:uppercase;letter-spacing:.1em;font-size:13px;color:var(--amber)}
+@media (max-width:900px){.split{grid-template-columns:1fr}.split .img{min-height:300px}.hstrip{position:static}.hstrip .w{grid-template-columns:1fr 1fr}.hstrip div>div{border-left:0;padding-left:0}.hero.photo{min-height:0;padding:110px 0 0;flex-direction:column;align-items:stretch}.hero.photo>.w:first-child{padding-bottom:60px}}
+@media (max-width:560px){.hero.home .lead{font-size:18px}.kick{letter-spacing:.1em;font-size:12px}.tile{min-height:280px}.hstrip b{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.tile::before{transition:none}}
+'''
+_css=open(OUT+'/style.css').read().replace('#ff5c8a','#f5a524').replace('rgba(255,92,138','rgba(245,165,36')
+open(OUT+'/style.css','w').write(_css+DCSS)
+def _root(f):
+    d=_os.path.relpath(f,OUT).count('/'); return '../'*d
+def _tile(m,prefix):
+    slug=m.group(2)
+    if slug not in SIMG: return m.group(0)
+    return '<a class="card sec tile" style="--img:url('+_si(slug,800,600)+')" href="'+m.group(1)+slug+'.html">'
+for f in _g3.glob(OUT+'/**/*.html',recursive=True):
+    h=open(f).read(); r=_root(f)
+    h=_re2.sub(r'<a class="card sec" href="((?:\.\./)?(?:sectoren/)?)([a-z-]+)\.html">',lambda m:_tile(m,''),h)
+    if '/sectoren/' in f.replace(OUT,''):
+        s=_os.path.basename(f)[:-5]
+        if s in SIMG: h=_re2.sub(r'(<section class="hero photo" style="--bg:url\()[^)]*(\))',lambda m:m.group(1)+_si(s,1920)+m.group(2),h,count=1)
+    if not f.endswith('/index.html') or _os.path.relpath(f,OUT)!='index.html':
+        if 'class="ctaband"' not in h and '<footer' in h and not f.endswith(('bedankt.html','bedankt-partner.html','404.html')):
+            h=h.replace('<footer','<section class="ctaband"><div class="w"><div><h2>Klaar om uw project uit te besteden?</h2><p>Stuur uw aanvraag in twee minuten. U krijgt binnen één werkdag een vaste prijs per mail.</p></div><a class="btn" href="'+r+'index.html#offerte">Stuur uw project</a></div></section><footer',1)
+    open(f,'w').write(h)
+# homepage: cinematic single-column hero with key-figure strip, split section
+p_=OUT+'/index.html'; h=open(p_).read()
+h=h.replace('<section class="hero photo" style=','<section class="hero photo home" style=',1)
+h=_re2.sub(r'<div class="w two" style="align-items:center">(<div><p class="kick">Projecten voor bedrijven.*?</ul></div>)<div class="glass">.*?</div></div><span class="scrollcue" aria-hidden="true"></span></section>',
+ lambda m:'<div class="w">'+m.group(1)+'</div><div class="hstrip"><div class="w"><div><b>12 sectoren</b><span>één partner voor elk project</span></div><div><b>1 werkdag</b><span>vaste prijs per mail</span></div><div><b>1 factuur</b><span>één aanspreekpunt</span></div><div><b>BE + NL</b><span>België en Nederland</span></div></div></div></section>',h,count=1,flags=_re2.S)
+h=_re2.sub(r'<div style="background:#0f3157"><div class="w stats">(?:<div>.*?</div>)+</div></div>','',h,count=1,flags=_re2.S)
+h=_re2.sub(r'<section class="band-photo" style="--bg:url\(([^)]*)\)"><div class="w two" style="align-items:center"><div>(<p class="kick">Voor wie werken we</p>.*?)</div>(<div class="pills">.*?</div>)</div></section>',
+ lambda m:'<section class="split"><div class="img" style="--img:url('+m.group(1)+')" role="img" aria-label="Industriële installatie"></div><div class="txt">'+m.group(2)+m.group(3)+'</div></section>',h,count=1,flags=_re2.S)
+open(p_,'w').write(h)
+# cache-busting refresh after CSS change
+_v=_hl.md5(open(OUT+'/style.css','rb').read()).hexdigest()[:8]
+for f in _g3.glob(OUT+'/**/*.html',recursive=True):
+    t=open(f).read(); t2=_re2.sub(r'style\.css\?v=[0-9a-f]+','style.css?v='+_v,t)
+    if t2!=t: open(f,'w').write(t2)
