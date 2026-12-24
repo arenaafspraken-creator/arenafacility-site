@@ -15,7 +15,7 @@ nav{display:flex;flex-wrap:wrap;gap:22px;align-items:center}nav a{color:#fff;tex
 .steps div{border-top:3px solid #8fd3ff;padding-top:18px}.steps b{font-size:38px;color:#8fd3ff;display:block}
 ul.chk{padding-left:20px;font-size:17px}
 form{background:#fff;color:#0a2540;border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:14px}
-label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}.frow select{width:100%;min-width:0}@media (max-width:420px){.frow{grid-template-columns:1fr}}
 input,select,textarea{font:inherit;font-weight:400;font-size:16px;padding:12px;border:1px solid #9fb4c8;border-radius:10px;min-height:44px;background:#fff;color:#0a2540}
 .two{display:flex;flex-wrap:wrap;gap:44px}.two>*{flex:1 1 380px;min-width:0}
 footer{border-top:1px solid #1d4672;padding:30px 0;color:#a9c3dd;font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
