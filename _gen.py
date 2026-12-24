@@ -60,7 +60,11 @@ footer{border-top:1px solid #1d4672;padding:30px 0;color:#a9c3dd;font-size:15px}
 .crumb{font-size:15px;color:#a9c3dd}
 .card{transition:transform .15s,box-shadow .15s}a.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(10,37,64,.12)}
 .stick{display:none}@media (max-width:700px){nav{display:none}.stick{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:9;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}body{padding-bottom:76px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}'''
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8fd3ff;outline-offset:3px}form :focus-visible{outline-color:#0a5fa8}
+.after{margin-top:28px;padding:22px 24px;border:1px solid #1d4672;border-radius:16px;background:#0f3157;max-width:520px}.after h3{margin:0 0 6px;font-size:20px}
+.after ol{list-style:none;padding:0;margin:0;counter-reset:a}.after li{counter-increment:a;position:relative;padding-left:44px;margin:14px 0 0;color:#d6e6f5;font-size:16px}
+.after li::before{content:counter(a);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:#8fd3ff;color:#0a2540;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}.after b{color:#fff}'''
 open(OUT+'/style.css','w').write(CSS)
 LOGO='<svg aria-hidden="true" width="34" height="34" viewBox="0 0 36 36"><rect x="2" y="2" width="32" height="32" rx="8" fill="none" stroke="#8fd3ff" stroke-width="3"/><path d="M10 25 L18 10 L26 25 M13 20 H23" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 def page(path,title,desc,body,root=''):
@@ -75,7 +79,7 @@ def page(path,title,desc,body,root=''):
 <header><div class="w"><a class="logo" href="{root}index.html">{LOGO}Arena Facility</a>
 <nav><a href="{root}index.html#diensten">Diensten</a><a href="{root}index.html#werkwijze">Werkwijze</a><a href="{root}index.html#regio">Regio</a><a class="btn" href="{root}index.html#offerte">Gratis offerte</a></nav></div></header>
 <main>{body}</main>
-<a class="btn stick" href="{root}index.html#offerte">Gratis offerte aanvragen</a><footer><div class="w"><span>Arena Facility (in oprichting) · <a href="mailto:{EMAIL}">{EMAIL}</a></span><span><a href="{root}privacy.html">Privacy</a> · © 2027 Arena Facility</span></div></footer>
+<a class="btn stick" href="{root}index.html#offerte">Gratis offerte aanvragen</a><footer><div class="w"><span>Arena Facility (in oprichting) · <a href="mailto:{EMAIL}">{EMAIL}</a></span><span><a href="{root}privacy.html">Privacy</a> · © {datetime.date.today().year} Arena Facility</span></div></footer>
 </body></html>'''
     open(os.path.join(OUT,path),'w').write(h)
 def form(root, pre=''):
@@ -265,11 +269,19 @@ cards='\n'.join(f'<a class="card" href="{s}.html"><h3>{t}</h3><p>{d}</p><span>Le
 page('kennisbank/index.html','Kennisbank schoonmaak en facility – Arena Facility','Praktische gidsen over kantoorschoonmaak, opleveringsschoonmaak, zonnepanelen reinigen, een kantoorverhuis plannen en een schoonmaakfirma kiezen.',f'<section class="hero"><div class="w"><h1>Kennisbank</h1><p class="lead">Praktische antwoorden op vragen over schoonmaak en onderhoud van bedrijfsgebouwen.</p></div></section><section class="light"><div class="w"><div class="grid">{cards}</div></div></section>','../')
 # nav + footer link to kennisbank on all pages, home region links all cities
 import glob
+AFTER='<div class="after"><h3>Wat gebeurt er na uw aanvraag?</h3><ol><li><b>Binnen één werkdag antwoord</b> per mail, met enkele voorstellen voor een kort bezoek.</li><li><b>Gratis bezoek ter plaatse:</b> we bekijken samen de ruimtes, de taken en het gewenste moment.</li><li><b>Vaste prijs per mail:</b> een duidelijke offerte, vrijblijvend en zonder lang contract.</li></ol></div>'
 for f in glob.glob(OUT+'/**/*.html',recursive=True):
     h=open(f).read()
     root='../' if '/diensten/' in f or '/regio/' in f or '/kennisbank/' in f else ''
     if 'index.html">Kennisbank</a><a class="btn"' not in h:
         h=h.replace('">Regio</a>',f'">Regio</a><a href="{root}kennisbank/index.html">Kennisbank</a>',1)
+    if AFTER not in h:
+        h=h.replace('</div><form action=',AFTER+'</div><form action=',1)
+        h=h.replace('<p class="lead">We antwoorden binnen één werkdag per mail.</p><p><a class="btn2"',AFTER.replace('na uw aanvraag','nu')+'<p style="margin-top:28px"><a class="btn2"',1)
+    if f.endswith('/bedankt.html'):
+        h=re.sub(r'<a class="btn stick"[^>]*>[^<]*</a>','',h)
+    elif 'id="offerte"' in h and 'stickhide' not in h:
+        h=h.replace('</body>','<script id="stickhide">(function(){var s=document.querySelector(".stick"),o=document.getElementById("offerte");if(s&&o&&"IntersectionObserver"in window)new IntersectionObserver(function(e){s.style.display=e[0].isIntersecting?"none":""}).observe(o)})()</script></body>',1)
     open(f,'w').write(h)
 h=open(OUT+'/index.html').read()
 h=re.sub(r'<p style="font-size:17px">.*?</p></div></section>','<p style="font-size:17px">'+' · '.join(f'<a href="regio/{c.lower()}.html">{c}</a>' for c in CITIES2)+'</p></div></section>',h,count=1,flags=re.S)
