@@ -7,8 +7,8 @@ DOMAIN='https://arenafacility.nl'
 EMAIL='info@arenafacility.nl'
 FORM_EMAIL='arena.afspraken@gmail.com'
 S=[
-("kantoorschoonmaak","Kantoorschoonmaak","Dagelijkse of wekelijkse schoonmaak van kantoren in de provincie Antwerpen. Vaste ploeg, vervanging bij ziekte, offerte op maat.",
- ["Bureaus, vloeren en vergaderzalen","Sanitair en keukens","Voor of na de kantooruren","Vaste ploeg en één aanspreekpunt"],"kantoren, KMO's en coworkings"),
+("kantoorschoonmaak","Kantoorschoonmaak","Dagelijkse of wekelijkse schoonmaak van kantoren in de provincie Antwerpen. Een vaste, gecontroleerde partner volgens een vast takenpakket, vaste prijs per mail.",
+ ["Bureaus, vloeren en vergaderzalen","Sanitair en keukens","Voor of na de kantooruren","Vaste partner en één aanspreekpunt"],"kantoren, KMO's en coworkings"),
 ("praktijken","Schoonmaak van praktijken","Hygiënische schoonmaak voor tandartsen, huisartsen en kinesisten, buiten de consultatie-uren.",
  ["Wachtzalen en behandelruimtes","Sanitair met extra aandacht voor hygiëne","Buiten de consultatie-uren","Vaste planning"],"tandartsen, huisartsen, kinesisten"),
 ("winkels-horeca","Schoonmaak van winkels en horeca","Een verzorgde zaak voor uw klanten: schoonmaak vroeg in de ochtend of na sluitingstijd.",
@@ -21,11 +21,12 @@ S=[
  ["Reiniging met zacht water","Geschikt voor grote bedrijfsdaken","Jaarlijks of eenmalig","Visuele controle van de panelen"],"bedrijfsdaken, loodsen, VME's"),
 ("groenonderhoud","Groenonderhoud voor bedrijven","Gras, hagen, onkruid en bladeren rond uw gebouw, op een vast jaarschema.",
  ["Gras maaien en kanten","Hagen snoeien","Onkruid en bladeren","Jaarcontract mogelijk"],"bedrijfsterreinen, VME's, kantoren"),
-("klein-onderhoud","Klein onderhoud","Lampen vervangen, kleine herstellingen, schilderwerk en montage door één vaste vakman.",
- ["Kleine herstellingen","Schilderwerk binnen","Montage van meubilair","Op afroep of vast"],"kantoren, winkels, praktijken"),
+("klein-onderhoud","Klein onderhoud","Lampen vervangen, kleine herstellingen en montage door een gecontroleerd vakbedrijf.",
+ ["Kleine herstellingen","Kleine technische taken","Montage van meubilair","Op afroep of vast"],"kantoren, winkels, praktijken"),
 ("verhuis-ontruiming","Verhuis- en ontruimingshulp","Uw kantoor verhuizen of een ruimte leegmaken, inclusief afvoer en eindschoonmaak.",
  ["Kantoorverhuis","Ontruiming en afvoer","Eindschoonmaak","Eén planning, één prijs"],"bedrijven, vastgoedbeheerders"),
 ]
+S=[x for x in S if x[0]!='verhuis-ontruiming']
 ICON={
 "kantoorschoonmaak":'<path d="M6 30V12l12-6 12 6v18M12 30v-8h12v8" />',
 "praktijken":'<path d="M18 8v20M8 18h20" /><circle cx="18" cy="18" r="13"/>',
@@ -113,7 +114,7 @@ def form(root, pre=''):
 <button class="btn" type="submit">Verstuur aanvraag</button>
 <p style="margin:0;font-size:14px;color:#33506b">We antwoorden binnen één werkdag per mail. Uw gegevens gebruiken we alleen om uw aanvraag te beantwoorden.</p></form>'''
 cards=''.join(f'<a class="card" href="diensten/{s}.html">{ico(s)}<h3>{t}</h3><p>{d}</p><span>Meer over {t.lower()} →</span></a>' for s,t,d,*_ in S)
-steps='''<div class="steps"><div><b>1</b><h3>Aanvraag online</h3><p>U beschrijft wat u nodig hebt: ruimtes, m², frequentie, eventueel enkele foto's. Alles per mail, zonder afspraak ter plaatse.</p></div><div><b>2</b><h3>Vaste prijs per mail</h3><p>Binnen één werkdag een duidelijke vaste prijs, zonder verborgen kosten en zonder lang contract.</p></div><div><b>3</b><h3>Uitvoering</h3><p>Na uw akkoord voeren ervaren, zelfstandige vakmensen uit ons netwerk het werk uit, met vervanging als iemand ziek is.</p></div><div><b>4</b><h3>Eén factuur</h3><p>U ontvangt één factuur van Arena Facility en hebt één aanspreekpunt per mail.</p></div></div>'''
+steps='''<div class="steps"><div><b>1</b><h3>Aanvraag online</h3><p>U beschrijft wat u nodig hebt: ruimtes, m², frequentie, eventueel enkele foto's. Alles per mail, zonder afspraak ter plaatse.</p></div><div><b>2</b><h3>Vaste prijs per mail</h3><p>Binnen één werkdag een duidelijke vaste prijs, zonder verborgen kosten en zonder lang contract.</p></div><div><b>3</b><h3>Uitvoering</h3><p>Na uw akkoord voert een vaste, gecontroleerde partner uw opdracht uit volgens een vast takenpakket. Valt die uit, dan zorgen wij dat het werk toch op tijd gebeurt. Het werk wordt uitgevoerd door zelfstandige, verzekerde vakbedrijven in onderaanneming, onder hun eigen leiding.</p></div><div><b>4</b><h3>Eén factuur</h3><p>U ontvangt één factuur van Arena Facility en hebt één aanspreekpunt per mail.</p></div></div>'''
 def secico(path): return f'<div class="secic"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="#0a5fa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{path}</svg></div>'
 secgrid=''.join(f'<a class="card sec" href="sectoren/{s}.html">{secico(ic)}<h3>{t}</h3><p>{d}</p><span>Meer info →</span></a>' for s,t,d,*_,ic in SEC)
 secpills=''.join(f'<a href="../sectoren/{s2}.html">{t2}</a>' for s2,t2,*_ in SEC)
@@ -137,7 +138,7 @@ idx=f'''<section class="hero"><div class="w two" style="align-items:center"><div
 <section id="sectoren" class="light"><div class="w"><h2>Eén partner, elke sector</h2><p>U geeft ons de opdracht. Wij kiezen de juiste specialisten, plannen het werk en blijven verantwoordelijk voor het resultaat.</p><div class="grid g4">{secgrid}</div><p style="margin-top:26px"><a class="btn" href="sectoren/index.html">Alle sectoren bekijken</a></p></div></section>
 <section style="background:#0f3157"><div class="w two" style="align-items:center"><div><p class="kick">Voor wie werken we</p><h2>Uw branche, uw regels</h2><p class="lead">Industrie, logistiek, haven, overheid, retail of kantoren: elke omgeving heeft eigen veiligheidsregels en werkuren. We kiezen specialisten die uw branche kennen.</p><p style="margin-top:22px"><a class="btn2" href="branches/index.html">Bekijk de branches</a> &nbsp; <a href="kwaliteit.html">Onze 8 engagementen →</a></p></div><div class="pills"><a href="branches/index.html#industrie-chemie">Industrie &amp; chemie</a><a href="branches/index.html#logistiek-distributie">Logistiek &amp; distributie</a><a href="branches/index.html#haven-maritiem">Haven &amp; maritiem</a><a href="branches/index.html#overheid-onderwijs">Overheid &amp; onderwijs</a><a href="branches/index.html#retail-horeca">Retail &amp; horeca</a><a href="branches/index.html#kantoren-vastgoed">Kantoren &amp; vastgoed</a></div></div></section>
 <section id="werkwijze"><div class="w"><h2>Zo werkt het</h2>{steps}</div></section>
-<section class="big"><div class="w two" style="align-items:center"><div><p class="kick">Grote of complexe opdracht?</p><h2>Meerdere locaties, raamcontracten of een project van zes cijfers.</h2><p class="lead">Wij stellen per project een team van gespecialiseerde vakbedrijven samen, met één projectverantwoordelijke en een vervangingsplan. U houdt overzicht via één aanspreekpunt en één factuur.</p><p style="margin-top:26px"><a class="btn" href="#offerte">Bespreek uw project per mail</a></p></div><ul class="chk big-l"><li>Vaste prijs per project of per maand</li><li>Gecontroleerde partners: KBO/KvK, verzekering, attesten</li><li>Vervanging geregeld bij ziekte of uitval</li><li>Planning buiten uw werkuren mogelijk</li><li>Rapportage en opvolging van de kwaliteit</li></ul></div></section>
+<section class="big"><div class="w two" style="align-items:center"><div><p class="kick">Grote of complexe opdracht?</p><h2>Meerdere locaties, raamcontracten of een project van zes cijfers.</h2><p class="lead">Wij stellen per project een team van gespecialiseerde vakbedrijven samen, met één projectverantwoordelijke en een continuïteitsplan. U houdt overzicht via één aanspreekpunt en één factuur.</p><p style="margin-top:26px"><a class="btn" href="#offerte">Bespreek uw project per mail</a></p></div><ul class="chk big-l"><li>Vaste prijs per project of per maand</li><li>Gecontroleerde partners: KBO/KvK, verzekering, attesten</li><li>Continuïteit: valt een partner uit, dan neemt een andere het over</li><li>Planning buiten uw werkuren mogelijk</li><li>Rapportage en opvolging van de kwaliteit</li></ul></div></section>
 <section class="light"><div class="w"><h2>Waarom kiezen voor Arena Facility?</h2><div class="grid">
 <div class="card"><h3>Eén aanspreekpunt</h3><p>Geen tien leveranciers meer. Eén contact voor al uw projecten, snel antwoord per mail.</p></div>
 <div class="card"><h3>Vaste prijs vooraf</h3><p>Op basis van uw gegevens, foto's of plannen krijgt u een duidelijke vaste prijs. Geen verrassingen.</p></div>
@@ -178,7 +179,7 @@ FAQ={
 "opleveringsschoonmaak":[("Wat is een opleveringsschoonmaak?","Een grondige schoonmaak na een verbouwing of nieuwbouw: stof, verf- en cementresten worden verwijderd zodat het gebouw klaar is om in gebruik te nemen.")],
 "zonnepanelen-reinigen":[("Waarom zonnepanelen laten reinigen?","Vuil, stof en bladeren op de panelen houden zonlicht tegen, waardoor ze minder stroom opwekken. Vooral platte bedrijfsdaken en daken bij wegen of landbouw vervuilen snel."),("Hoe vaak reinigen?","Meestal één keer per jaar; bij veel vervuiling vaker.")],
 "groenonderhoud":[("Bieden jullie een jaarcontract voor groenonderhoud?","Ja, met een vast schema voor maaien, snoeien en onkruid, zodat uw terrein het hele jaar verzorgd blijft.")],
-"klein-onderhoud":[("Wat valt onder klein onderhoud?","Bijvoorbeeld lampen vervangen, kleine herstellingen, schilderwerk binnen en montage van meubilair. Grote verbouwingen doen we niet.")],
+"klein-onderhoud":[("Wat valt onder klein onderhoud?","Bijvoorbeeld lampen vervangen, kleine herstellingen en montage van meubilair. Schilderwerk, verbouwingen en bouwwerken doen we niet.")],
 "verhuis-ontruiming":[("Doen jullie ook de eindschoonmaak na een verhuis?","Ja, verhuis of ontruiming, afvoer en eindschoonmaak kunnen in één planning en één prijs.")],
 }
 GEN=[("Werkt Arena Facility enkel voor bedrijven?","Ja, we werken voor bedrijven, overheden, praktijken, winkels, VME's en vastgoedbeheerders, niet voor particulieren."),
@@ -207,7 +208,7 @@ LOCAL={
   ("Werken jullie ook in de Antwerpse districten?","Ja, onder meer in Berchem, Deurne, Wilrijk, Hoboken, Merksem, Ekeren en Borgerhout.")]),
 "Mechelen":("Schoonmaak en onderhoud in Mechelen",
  "<p style=\"font-size:18px\">Mechelen combineert een historische binnenstad met winkels, horeca en praktijken, kantoren rond het station en de nieuwe wijk Ragheno, en bedrijventerreinen zoals de industriezones Mechelen-Noord en Mechelen-Zuid. Elk type gebouw vraagt een andere aanpak, en dat nemen we mee in de offerte.</p>"
- "<p style=\"font-size:18px\">In de binnenstad werken we vroeg in de ochtend of na sluitingstijd, zodat winkels en praktijken klaar zijn voor de eerste klant of patiënt. Voor kantoren plannen we een vaste ploeg voor of na de kantooruren. Op bedrijventerreinen gaat het vaak om meer dan schoonmaak alleen: ramen en gevels, zonnepanelen op loodsdaken en groenonderhoud rond het gebouw. Dat kan bij ons in één planning en met één aanspreekpunt.</p>"
+ "<p style=\"font-size:18px\">In de binnenstad werken we vroeg in de ochtend of na sluitingstijd, zodat winkels en praktijken klaar zijn voor de eerste klant of patiënt. Voor kantoren plannen we de schoonmaak voor of na de kantooruren. Op bedrijventerreinen gaat het vaak om meer dan schoonmaak alleen: ramen en gevels, zonnepanelen op loodsdaken en groenonderhoud rond het gebouw. Dat kan bij ons in één planning en met één aanspreekpunt.</p>"
  "<p style=\"font-size:18px\">We werken ook in de gemeenten rond Mechelen, zoals <a href=\"duffel.html\" style=\"color:#0a5fa8\">Duffel</a>, <a href=\"willebroek.html\" style=\"color:#0a5fa8\">Willebroek</a> en <a href=\"lier.html\" style=\"color:#0a5fa8\">Lier</a>.</p>",
  [("Werken jullie ook op bedrijventerreinen in Mechelen?","Ja. Naast de schoonmaak van kantoren en sanitair kunnen we ook ramen en gevels, zonnepanelen op het dak en het groen rond uw gebouw verzorgen, in één planning."),
   ("Kan de schoonmaak van een winkel of praktijk in de Mechelse binnenstad buiten de openingsuren?","Ja, we plannen vroeg in de ochtend of na sluitingstijd, zodat klanten en patiënten niet gestoord worden.")]),
@@ -241,7 +242,7 @@ open(OUT+'/index.html','w').write(h)
 urls=['']+[f'diensten/{s}.html' for s,*_ in S]+[f'regio/{c.lower()}.html' for c in CITIES]+['privacy.html']
 open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{DOMAIN}/{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls)+'</urlset>\n')
 # llms.txt for AI search engines (GEO)
-open(OUT+'/llms.txt','w').write("# Arena Facility\n\n> Arena Facility (in oprichting) verzorgt schoonmaak en facilitaire diensten voor bedrijven in de provincie Antwerpen (België): kantoorschoonmaak, praktijken, winkels en horeca, glazenwassen, bouw- en opleveringsschoonmaak, zonnepanelen reinigen, groenonderhoud, klein onderhoud en verhuis- en ontruimingshulp. Alleen voor bedrijven. Gratis offerte en vaste prijs per mail, zonder bezoek ter plaatse. Arena Facility neemt projecten van elke omvang aan, plant de uitvoering met zelfstandige vakmensen en stuurt één factuur. Contact: "+EMAIL+"\n\n## Diensten\n"+''.join(f"- [{t}]({DOMAIN}/diensten/{s}.html): {d}\n" for s,t,d,*_ in S)+"\n## Regio\n"+''.join(f"- [{c}]({DOMAIN}/regio/{c.lower()}.html)\n" for c in CITIES))
+open(OUT+'/llms.txt','w').write("# Arena Facility\n\n> Arena Facility (in oprichting) verzorgt schoonmaak en facilitaire diensten voor bedrijven in de provincie Antwerpen (België): kantoorschoonmaak, praktijken, winkels en horeca, glazenwassen, bouw- en opleveringsschoonmaak, zonnepanelen reinigen, groenonderhoud, en klein onderhoud. Alleen voor bedrijven. Gratis offerte en vaste prijs per mail, zonder bezoek ter plaatse. Arena Facility neemt projecten van elke omvang aan, plant de uitvoering met zelfstandige vakmensen en stuurt één factuur. Contact: "+EMAIL+"\n\n## Diensten\n"+''.join(f"- [{t}]({DOMAIN}/diensten/{s}.html): {d}\n" for s,t,d,*_ in S)+"\n## Regio\n"+''.join(f"- [{c}]({DOMAIN}/regio/{c.lower()}.html)\n" for c in CITIES))
 
 # ---------- Kennisbank (GEO content) + extra cities ----------
 EXTRA=["Berchem","Deurne","Hoboken","Merksem","Ekeren","Kapellen","Boom","Willebroek"]
@@ -260,7 +261,7 @@ os.makedirs(OUT+'/kennisbank',exist_ok=True)
 ART=[
 ("schoonmaakfirma-kiezen","Een schoonmaakfirma kiezen: 10 vragen die u vooraf stelt","Waar let u op als u een schoonmaakfirma kiest voor uw kantoor of praktijk? Tien concrete vragen om offertes te vergelijken.",
  [("Wie is mijn vaste aanspreekpunt?","Vraag wie u contacteert bij een probleem en hoe snel die antwoordt. Eén vast aanspreekpunt voorkomt dat meldingen verloren gaan."),
-  ("Komt er altijd dezelfde ploeg?","Een vaste ploeg kent uw gebouw en werkt sneller en beter. Vraag ook hoe vervanging bij ziekte of verlof geregeld is."),
+  ("Komt er altijd dezelfde ploeg?","Een vaste partner kent uw gebouw en werkt sneller en beter. Vraag ook hoe de firma de continuïteit regelt als er iemand uitvalt."),
   ("Wat staat er precies in de offerte?","Een goede offerte vermeldt welke ruimtes, welke taken, hoe vaak en op welke momenten. Vergelijk offertes op die punten, niet alleen op de prijs."),
   ("Hoe wordt de kwaliteit gecontroleerd?","Vraag of er controles zijn en hoe u opmerkingen doorgeeft."),
   ("Is er een lang contract?","Vraag naar de opzegtermijn. Een korte opzegtermijn geeft u zekerheid dat de firma haar best blijft doen."),
@@ -312,6 +313,7 @@ ART=[
   ("En in België?","In België gelden deels andere regels, onder meer het AREI voor elektrische installaties. Laat ons weten wat voor gebouw en installaties u hebt, dan zoeken we uit welke keuringen voor uw site gelden."),
   ("Alles op één plek","Arena Facility plant de keuringen met gecertificeerde, onafhankelijke inspecteurs, laat vastgestelde gebreken herstellen door erkende vakmensen en herinnert u tijdig aan de volgende keuring. Eén aanspreekpunt en één factuur. Bekijk de sector <a href=\"../sectoren/keuringen-inspecties.html\" style=\"color:#0a5fa8\">keuringen en inspecties</a>.")]),
 ]
+ART=[x for x in ART if x[0]!='kantoorverhuis-plannen']
 REL={"schoonmaakfirma-kiezen":"kantoorschoonmaak","zonnepanelen-reinigen-hoe-vaak":"zonnepanelen-reinigen","opleveringsschoonmaak-checklist":"opleveringsschoonmaak","kantoorschoonmaak-hoe-vaak":"kantoorschoonmaak","kantoorverhuis-plannen":"verhuis-ontruiming","ramen-wassen-bedrijf-hoe-vaak":"glazenwassen"}
 SD={x[0]:x for x in S}
 def relbox(slug):
@@ -325,7 +327,7 @@ for slug,t,d,parts in ART:
     art_ld='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Article","headline":t,"description":d,"author":{"@type":"Organization","name":"Arena Facility"},"datePublished":{"kantoorverhuis-plannen":"2026-12-24","ramen-wassen-bedrijf-hoe-vaak":"2026-12-24","keuringen-bedrijf-scope-8-10-12-stellingen":"2026-12-24"}.get(slug,"2026-12-23")},ensure_ascii=False)+'</script>'
     inject(f'kennisbank/{slug}.html',[(h,re.sub(r'<[^>]+>','',p)) for h,p in parts[:3]],art_ld)
 cards='\n'.join(f'<a class="card" href="{s}.html"><h3>{t}</h3><p>{d}</p><span>Lees meer →</span></a>' for s,t,d,_ in ART)
-page('kennisbank/index.html','Kennisbank schoonmaak en facility – Arena Facility','Praktische gidsen over kantoorschoonmaak, glazenwassen, opleveringsschoonmaak, zonnepanelen reinigen, een kantoorverhuis plannen en een schoonmaakfirma kiezen.',f'<section class="hero"><div class="w"><h1>Kennisbank</h1><p class="lead">Praktische antwoorden op vragen over schoonmaak en onderhoud van bedrijfsgebouwen.</p></div></section><section class="light"><div class="w"><div class="grid">{cards}</div></div></section>','../')
+page('kennisbank/index.html','Kennisbank schoonmaak en facility – Arena Facility','Praktische gidsen over kantoorschoonmaak, glazenwassen, opleveringsschoonmaak, zonnepanelen reinigen, keuringen en een schoonmaakfirma kiezen.',f'<section class="hero"><div class="w"><h1>Kennisbank</h1><p class="lead">Praktische antwoorden op vragen over schoonmaak en onderhoud van bedrijfsgebouwen.</p></div></section><section class="light"><div class="w"><div class="grid">{cards}</div></div></section>','../')
 # ---------- Sector pages + Dutch cities ----------
 os.makedirs(OUT+'/sectoren',exist_ok=True)
 for s,t,d,intro,doen,ex,req,fq,ic in SEC:
