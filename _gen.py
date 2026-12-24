@@ -55,7 +55,7 @@ nav{display:flex;flex-wrap:wrap;gap:22px;align-items:center}nav a{color:#fff;tex
 .steps div{border-top:3px solid #8fd3ff;padding-top:18px}.steps b{font-size:38px;color:#8fd3ff;display:block}
 ul.chk{padding-left:20px;font-size:17px}
 form{background:#fff;color:#0a2540;border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:14px}
-label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}.frow select{width:100%;min-width:0}@media (max-width:420px){.frow{grid-template-columns:1fr}}
 input,select,textarea{font:inherit;font-weight:400;font-size:16px;padding:12px;border:1px solid #9fb4c8;border-radius:10px;min-height:44px;background:#fff;color:#0a2540}
 .two{display:flex;flex-wrap:wrap;gap:44px}.two>*{flex:1 1 380px;min-width:0}
 footer{border-top:1px solid #1d4672;padding:30px 0;color:#a9c3dd;font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
@@ -105,8 +105,10 @@ def form(root, pre=''):
 <label>E-mailadres<input type="email" name="email" required autocomplete="email"></label>
 <label>Gemeente<input name="gemeente" required autocomplete="address-level2"></label>
 <label>Sector / dienst<select name="dienst">{opts}</select></label>
+<div class="frow"><label>Soort opdracht<select name="soort"><option>Eenmalig project</option><option>Terugkerend / vast contract</option><option>Dringende opdracht</option><option>Aanbesteding / prijsvraag</option></select></label>
+<label>Gewenste start<select name="start"><option>Zo snel mogelijk</option><option>Binnen 1 maand</option><option>Binnen 1 à 3 maanden</option><option>Later dan 3 maanden</option><option>Nog niet bepaald</option></select></label></div>
 <label>Geschatte omvang<select name="omvang"><option>Nog niet bekend</option><option>Tot €5.000</option><option>€5.000 – €25.000</option><option>€25.000 – €100.000</option><option>Meer dan €100.000</option><option>Vast maandcontract</option></select></label>
-<label>Beschrijf uw project<textarea name="bericht" rows="5" placeholder="Wat moet er gebeuren, hoeveel, waar en vanaf wanneer?"></textarea></label>
+<label>Beschrijf uw project<textarea name="bericht" rows="5" placeholder="Wat moet er gebeuren, hoeveel (m², stuks, locaties) en waar? Eventuele deadline of voorwaarden (VCA, werken buiten de openingsuren)?"></textarea></label>
 <button class="btn" type="submit">Verstuur aanvraag</button>
 <p style="margin:0;font-size:14px;color:#33506b">We antwoorden binnen één werkdag per mail. Uw gegevens gebruiken we alleen om uw aanvraag te beantwoorden.</p></form>'''
 cards=''.join(f'<a class="card" href="diensten/{s}.html">{ico(s)}<h3>{t}</h3><p>{d}</p><span>Meer over {t.lower()} →</span></a>' for s,t,d,*_ in S)
