@@ -156,16 +156,35 @@ def inject(path, qs, extra_ld=''):
     open(p,'w').write(h)
 for s,t,*_ in S: inject('diensten/'+s+'.html', FAQ[s]+GEN[:1])
 inject('index.html', GEN)
+# local, city-specific content (no invented facts)
+LOCAL={
+"Antwerpen":("Wat we in Antwerpen anders aanpakken",
+ "<p style=\"font-size:18px\">Veel bedrijven in Antwerpen zitten in gedeelde kantoorgebouwen: rond Antwerpen-Centraal en de Kievitwijk, op het Eilandje, op Nieuw Zuid of langs de Leien. Daar gelden vaak vaste regels voor toegang, badges en alarm. Die spreken we vooraf met u en de gebouwbeheerder af, zodat de schoonmaak voor of na de kantooruren vlot verloopt.</p>"
+ "<p style=\"font-size:18px\">Voor winkels en horeca in de binnenstad plannen we de schoonmaak vroeg in de ochtend of na sluitingstijd, zodat uw zaak verzorgd is wanneer de eerste klant binnenkomt. Bij panden met veel glas, zoals herenhuizen die tot kantoor zijn omgebouwd of winkels met grote etalages, combineren we de schoonmaak met een vaste glazenwasronde.</p>"
+ "<p style=\"font-size:18px\">De binnenstad heeft een lage-emissiezone en weinig parkeerruimte. Daar houden wij bij de planning rekening mee, zodat het voor u geen zorg is. We werken ook in de Antwerpse districten, zoals <a href=\"berchem.html\" style=\"color:#0a5fa8\">Berchem</a>, <a href=\"deurne.html\" style=\"color:#0a5fa8\">Deurne</a>, <a href=\"wilrijk.html\" style=\"color:#0a5fa8\">Wilrijk</a>, <a href=\"hoboken.html\" style=\"color:#0a5fa8\">Hoboken</a>, <a href=\"merksem.html\" style=\"color:#0a5fa8\">Merksem</a> en <a href=\"ekeren.html\" style=\"color:#0a5fa8\">Ekeren</a>.</p>",
+ [("Kunnen jullie schoonmaken in een gedeeld kantoorgebouw met toegangscontrole?","Ja. We spreken vooraf met u en de gebouwbeheerder af hoe badges, sleutels en alarm geregeld zijn, en werken voor of na de kantooruren."),
+  ("Werken jullie ook in de Antwerpse districten?","Ja, onder meer in Berchem, Deurne, Wilrijk, Hoboken, Merksem, Ekeren en Borgerhout.")]),
+"Mechelen":("Schoonmaak en onderhoud in Mechelen",
+ "<p style=\"font-size:18px\">Mechelen combineert een historische binnenstad met winkels, horeca en praktijken, kantoren rond het station en de nieuwe wijk Ragheno, en bedrijventerreinen zoals de industriezones Mechelen-Noord en Mechelen-Zuid. Elk type gebouw vraagt een andere aanpak, en dat nemen we mee in de offerte.</p>"
+ "<p style=\"font-size:18px\">In de binnenstad werken we vroeg in de ochtend of na sluitingstijd, zodat winkels en praktijken klaar zijn voor de eerste klant of patiënt. Voor kantoren plannen we een vaste ploeg voor of na de kantooruren. Op bedrijventerreinen gaat het vaak om meer dan schoonmaak alleen: ramen en gevels, zonnepanelen op loodsdaken en groenonderhoud rond het gebouw. Dat kan bij ons in één planning en met één aanspreekpunt.</p>"
+ "<p style=\"font-size:18px\">We werken ook in de gemeenten rond Mechelen, zoals <a href=\"duffel.html\" style=\"color:#0a5fa8\">Duffel</a>, <a href=\"willebroek.html\" style=\"color:#0a5fa8\">Willebroek</a> en <a href=\"lier.html\" style=\"color:#0a5fa8\">Lier</a>.</p>",
+ [("Werken jullie ook op bedrijventerreinen in Mechelen?","Ja. Naast de schoonmaak van kantoren en sanitair kunnen we ook ramen en gevels, zonnepanelen op het dak en het groen rond uw gebouw verzorgen, in één planning."),
+  ("Kan de schoonmaak van een winkel of praktijk in de Mechelse binnenstad buiten de openingsuren?","Ja, we plannen vroeg in de ochtend of na sluitingstijd, zodat klanten en patiënten niet gestoord worden.")]),
+}
+def localsec(c):
+    if c not in LOCAL: return ''
+    h,txt,_=LOCAL[c]
+    return f'<section><div class="w" style="max-width:860px"><h2>{h}</h2>{txt.replace("color:#0a5fa8","color:#8fd3ff")}</div></section>'
 for c in CITIES:
     slug=c.lower()
     li=''.join(f'<a class="card" href="../diensten/{s}.html"><h3>{t} in {c}</h3><p>{d}</p><span>Meer info →</span></a>' for s,t,d,*_ in S)
     b=f'''<section class="hero"><div class="w"><p class="crumb"><a href="../index.html">Home</a> › Regio › {c}</p><h1>Schoonmaak en facility voor bedrijven in {c}</h1>
 <p class="lead">Arena Facility verzorgt schoonmaak, glazenwassen, groen en klein onderhoud voor kantoren, praktijken en winkels in {c} en omgeving. Gratis bezoek, vaste prijs per mail.</p>
 <p style="margin-top:28px"><a class="btn" href="#offerte">Vraag een gratis offerte in {c}</a></p></div></section>
-<section class="light"><div class="w"><h2>Onze diensten in {c}</h2><div class="grid">{li}</div></div></section>
+<section class="light"><div class="w"><h2>Onze diensten in {c}</h2><div class="grid">{li}</div></div></section>{localsec(c)}
 <section id="offerte"><div class="w two"><div><h2>Offerte in {c}</h2><p class="lead">Beschrijf kort wat u nodig hebt. We antwoorden binnen één werkdag.</p></div>{form('../')}</div></section>'''
     page(f'regio/{slug}.html',f'Schoonmaak bedrijven {c} – Arena Facility',f'Kantoorschoonmaak, glazenwassen, bouwschoonmaak en onderhoud voor bedrijven in {c}. Gratis bezoek en offerte op maat.',b,'../')
-    inject(f'regio/{slug}.html',[(f"Werkt Arena Facility in {c}?",f"Ja, we werken voor bedrijven in {c} en de omliggende gemeenten."),GEN[2]])
+    inject(f'regio/{slug}.html',[(f"Werkt Arena Facility in {c}?",f"Ja, we werken voor bedrijven in {c} en de omliggende gemeenten.")]+(LOCAL[c][2] if c in LOCAL else [])+[GEN[2]])
 # city links on homepage region block
 h=open(OUT+'/index.html').read()
 links=' · '.join(f'<a href="regio/{c.lower()}.html">{c}</a>' for c in CITIES)
