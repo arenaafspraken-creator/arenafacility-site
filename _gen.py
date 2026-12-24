@@ -290,3 +290,7 @@ urls=['']+[f'diensten/{s}.html' for s,*_ in S]+[f'regio/{c.lower()}.html' for c 
 open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{DOMAIN}/{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls)+'</urlset>\n')
 with open(OUT+'/llms.txt','a') as fh:
     fh.write(''.join(f"- [{c}]({DOMAIN}/regio/{c.lower()}.html)\n" for c in EXTRA)+"\n## Kennisbank\n"+''.join(f"- [{t}]({DOMAIN}/kennisbank/{s}.html): {d}\n" for s,t,d,_ in ART))
+
+# IndexNow key (Bing, Yandex, Seznam, Naver; used by ChatGPT/Copilot search). Do not change the key.
+INDEXNOW_KEY='522889e0879b47bbb0aa6c5e96d277e6'
+open(OUT+'/'+INDEXNOW_KEY+'.txt','w').write(INDEXNOW_KEY)
