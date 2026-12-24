@@ -655,6 +655,7 @@ for f in _g3.glob(OUT+'/**/*.html',recursive=True):
     h=_re2.sub(r'<a class="card sec" href="((?:\.\./)?(?:sectoren/)?)([a-z-]+)\.html">',lambda m:_tile(m,''),h)
     if '/sectoren/' in f.replace(OUT,''):
         s=_os.path.basename(f)[:-5]
+        h=_re2.sub(r'<div style="display:flex;justify-content:center"><div class="secic" style="width:200px;.*?</svg></div></div>','',h,count=1,flags=_re2.S)
         if s in SIMG: h=_re2.sub(r'(<section class="hero photo" style="--bg:url\()[^)]*(\))',lambda m:m.group(1)+_si(s,1920)+m.group(2),h,count=1)
     if not f.endswith('/index.html') or _os.path.relpath(f,OUT)!='index.html':
         if 'class="ctaband"' not in h and '<footer' in h and not f.endswith(('bedankt.html','bedankt-partner.html','404.html')):
