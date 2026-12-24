@@ -238,16 +238,31 @@ ART=[
   ("Een veelgebruikt schema","Sanitair en keuken vaak dagelijks of om de dag; bureaus en vloeren 2 tot 3 keer per week; ramen elke 4 tot 8 weken."),
   ("Klein kantoor","Een klein kantoor met weinig bezoekers heeft vaak genoeg aan één of twee beurten per week."),
   ("Laat het nakijken","Na een kort gratis bezoek stellen we een schema op maat voor, zonder lang contract.")]),
+("kantoorverhuis-plannen","Kantoorverhuis plannen: stappenplan voor bedrijven","Uw kantoor verhuizen zonder dagen stilstand? Een praktisch stappenplan: van planning en inventaris tot ontruiming, afvoer en eindschoonmaak van het oude pand.",
+ [("Begin op tijd","Start de voorbereiding enkele maanden vooraf, zeker als uw huurcontract een opzegtermijn of opleveringsvoorwaarden heeft. Lees in uw huurcontract in welke staat u het oude pand moet achterlaten: leeg, geschilderd, schoongemaakt? Dat bepaalt mee welke taken u moet inplannen."),
+  ("Stel één verantwoordelijke aan","Duid intern één persoon aan die de verhuis coördineert: de planning bijhoudt, de medewerkers informeert en het aanspreekpunt is voor de verhuizer, de IT-partner en de verhuurder. Zo raakt er niets tussen de plooien."),
+  ("Maak een inventaris en ruim eerst op","Loop alle ruimtes door: wat verhuist mee, wat wordt verkocht of geschonken, wat wordt afgevoerd? Oude archiefkasten, kapotte stoelen en verouderde apparatuur meeverhuizen kost tijd en ruimte. Denk ook aan papieren archief met persoonsgegevens: laat dat vernietigen volgens de GDPR in plaats van het gewoon weg te gooien."),
+  ("Plan IT en telefonie apart","Netwerk, internetaansluiting, printers en telefonie zijn vaak het kritieke pad. Vraag tijdig bij uw provider en IT-partner na hoelang de overzetting duurt, zodat uw team op de eerste werkdag in het nieuwe kantoor meteen kan werken."),
+  ("Kies het juiste moment","Veel bedrijven verhuizen op een vrijdag en in het weekend, zodat er weinig werktijd verloren gaat. Spreek met de beheerder van het oude en het nieuwe gebouw af wanneer lift, laadkade en parking gebruikt mogen worden, en vraag zo nodig bij de gemeente een parkeerverbod aan voor de verhuiswagen."),
+  ("Label alles per ruimte","Geef elke medewerker en elke ruimte een nummer of kleur en label dozen en meubels daarmee. Hang in het nieuwe kantoor een plattegrond met dezelfde nummers op. Zo zet de verhuisploeg alles meteen op de juiste plek en hoeft niemand op maandag te zoeken."),
+  ("Maak het nieuwe kantoor vooraf schoon","Laat het nieuwe pand schoonmaken voordat de meubels binnenkomen, zeker na een verbouwing of inrichting: dan zijn vloeren, ramen en sanitair veel makkelijker bereikbaar. Lees ook onze <a href=\"opleveringsschoonmaak-checklist.html\" style=\"color:#0a5fa8\">checklist opleveringsschoonmaak</a>."),
+  ("Lever het oude pand netjes op","Na de verhuis volgen de ontruiming van wat achterblijft, de afvoer en een grondige eindschoonmaak. Plan samen met de verhuurder een rondgang voor de plaatsbeschrijving bij vertrek. Een leeg en proper pand voorkomt discussies over de huurwaarborg."),
+  ("Combineer verhuis, ontruiming en schoonmaak","Door verhuis, ontruiming, afvoer en eindschoonmaak bij één partner onder te brengen, hebt u één planning en één aanspreekpunt in plaats van drie partijen die op elkaar moeten wachten. Bekijk onze <a href=\"../diensten/verhuis-ontruiming.html\" style=\"color:#0a5fa8\">verhuis- en ontruimingshulp</a>.")]),
 ]
+REL={"schoonmaakfirma-kiezen":"kantoorschoonmaak","zonnepanelen-reinigen-hoe-vaak":"zonnepanelen-reinigen","opleveringsschoonmaak-checklist":"opleveringsschoonmaak","kantoorschoonmaak-hoe-vaak":"kantoorschoonmaak","kantoorverhuis-plannen":"verhuis-ontruiming"}
+SD={x[0]:x for x in S}
+def relbox(slug):
+    s2,t2,d2,*_=SD[REL[slug]]
+    return f'<aside style="margin-top:40px;padding:22px 24px;background:#eef6fd;border-radius:16px;display:flex;gap:16px;align-items:flex-start">{ico(s2)}<div><p style="margin:0 0 4px;font-weight:600;color:#0a2540">Gerelateerde dienst: {t2}</p><p style="margin:0 0 8px">{d2}</p><a href="../diensten/{s2}.html" style="color:#0a5fa8;font-weight:600">Meer over {t2.lower()} →</a></div></aside>'
 for slug,t,d,parts in ART:
     body=''.join(f'<h2 style="font-size:28px;margin-top:36px">{h}</h2><p style="font-size:18px">{p}</p>' for h,p in parts)
     b=f'''<section class="hero"><div class="w"><p class="crumb"><a href="../index.html">Home</a> › <a href="index.html">Kennisbank</a> › {t}</p><h1>{t}</h1><p class="lead">{d}</p></div></section>
-<section class="light"><div class="w" style="max-width:820px">{body}<p style="margin-top:40px"><a class="btn" href="../index.html#offerte">Vraag een gratis bezoek aan</a></p></div></section>'''
+<section class="light"><div class="w" style="max-width:820px">{body}{relbox(slug)}<p style="margin-top:32px"><a class="btn" href="../index.html#offerte">Vraag een gratis bezoek aan</a></p></div></section>'''
     page(f'kennisbank/{slug}.html',f'{t} – Arena Facility',d,b,'../')
-    art_ld='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Article","headline":t,"description":d,"author":{"@type":"Organization","name":"Arena Facility"},"datePublished":today},ensure_ascii=False)+'</script>'
-    inject(f'kennisbank/{slug}.html',parts[:3],art_ld)
+    art_ld='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Article","headline":t,"description":d,"author":{"@type":"Organization","name":"Arena Facility"},"datePublished":{"kantoorverhuis-plannen":"2026-12-24"}.get(slug,today)},ensure_ascii=False)+'</script>'
+    inject(f'kennisbank/{slug}.html',[(h,re.sub(r'<[^>]+>','',p)) for h,p in parts[:3]],art_ld)
 cards='\n'.join(f'<a class="card" href="{s}.html"><h3>{t}</h3><p>{d}</p><span>Lees meer →</span></a>' for s,t,d,_ in ART)
-page('kennisbank/index.html','Kennisbank schoonmaak en facility – Arena Facility','Praktische gidsen over kantoorschoonmaak, opleveringsschoonmaak, zonnepanelen reinigen en een schoonmaakfirma kiezen.',f'<section class="hero"><div class="w"><h1>Kennisbank</h1><p class="lead">Praktische antwoorden op vragen over schoonmaak en onderhoud van bedrijfsgebouwen.</p></div></section><section class="light"><div class="w"><div class="grid">{cards}</div></div></section>','../')
+page('kennisbank/index.html','Kennisbank schoonmaak en facility – Arena Facility','Praktische gidsen over kantoorschoonmaak, opleveringsschoonmaak, zonnepanelen reinigen, een kantoorverhuis plannen en een schoonmaakfirma kiezen.',f'<section class="hero"><div class="w"><h1>Kennisbank</h1><p class="lead">Praktische antwoorden op vragen over schoonmaak en onderhoud van bedrijfsgebouwen.</p></div></section><section class="light"><div class="w"><div class="grid">{cards}</div></div></section>','../')
 # nav + footer link to kennisbank on all pages, home region links all cities
 import glob
 for f in glob.glob(OUT+'/**/*.html',recursive=True):
