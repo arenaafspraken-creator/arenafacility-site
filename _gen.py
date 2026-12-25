@@ -155,12 +155,12 @@ for s,t,d,items,voor in S:
     li=''.join(f'<li>{i}</li>' for i in items)
     others=''.join(f'<a class="card" href="{s2}.html"><h3>{t2}</h3><span>Bekijk →</span></a>' for s2,t2,*_ in S if s2!=s)
     b=f'''<section class="hero"><div class="w"><p class="crumb"><a href="../index.html">Home</a> › <a href="../index.html#diensten">Diensten</a> › {t}</p>
-<h1>{t} voor bedrijven</h1><p class="lead">{d}</p><p style="margin-top:28px"><a class="btn" href="#offerte">Vraag een gratis offerte</a></p></div></section>
+<h1>{t} voor bedrijven</h1><p class="lead">{d}</p><p style="margin-top:28px"><a class="btn" href="#offerte">Vaste prijs aanvragen</a></p></div></section>
 <section class="light"><div class="w two"><div><h2>Wat we doen</h2><ul class="chk">{li}</ul></div><div><h2>Voor wie</h2><p style="font-size:18px">Voor {voor} in de provincie Antwerpen, de rest van Vlaanderen en in Nederland (West-Brabant en de regio Rotterdam). U krijgt per mail een vaste prijs, zonder bezoek ter plaatse.</p></div></div></section>
 <section><div class="w"><h2>Zo werken we</h2>{steps}</div></section>
 <section id="offerte"><div class="w two"><div><h2>Offerte voor {t.lower()}</h2><p class="lead">Beschrijf kort wat u nodig hebt. We antwoorden binnen één werkdag.</p></div>{form('../',t)}</div></section>
 <section class="light"><div class="w"><h2>Andere diensten</h2><div class="grid">{others}</div></div></section>'''
-    page('diensten/'+s+'.html',f'{t} Antwerpen – Arena Facility',d+' Gratis offerte per mail.',b,'../')
+    page('diensten/'+s+'.html',f'{t} Antwerpen – Arena Facility',d+' Antwoord binnen één werkdag, vaste prijs per mail.',b,'../')
 page('bedankt.html','Bedankt – Arena Facility','Uw aanvraag is goed ontvangen.','<section class="hero"><div class="w"><h1>Bedankt, uw aanvraag is ontvangen.</h1><p class="lead">We antwoorden binnen één werkdag per mail.</p><p><a class="btn2" href="index.html">Terug naar de homepagina</a></p></div></section>')
 PRIV=f'''<section class="hero"><div class="w"><h1 style="font-size:clamp(28px,7.5vw,64px);overflow-wrap:break-word">Privacyverklaring</h1>
 <p class="lead">Hier leest u welke persoonsgegevens <span translate="no">Arena Facility</span> verwerkt, waarom, hoe lang en welke rechten u hebt. Laatst bijgewerkt: 25 december 2026.</p></div></section>
@@ -274,7 +274,7 @@ open(OUT+'/index.html','w').write(h)
 urls=['']+[f'diensten/{s}.html' for s,*_ in S]+[f'regio/{c.lower()}.html' for c in CITIES]+['privacy.html']
 open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{DOMAIN}/{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls)+'</urlset>\n')
 # llms.txt for AI search engines (GEO)
-open(OUT+'/llms.txt','w').write("# Arena Facility\n\n> Arena Facility (in oprichting) verzorgt schoonmaak en facilitaire diensten voor bedrijven in de provincie Antwerpen (België): kantoorschoonmaak, praktijken, winkels en horeca, glazenwassen, bouw- en opleveringsschoonmaak, zonnepanelen reinigen, groenonderhoud, en klein onderhoud. Alleen voor bedrijven. Gratis offerte en vaste prijs per mail, zonder bezoek ter plaatse. Arena Facility neemt projecten van elke omvang aan, plant de uitvoering met zelfstandige vakmensen en stuurt één factuur. Contact: "+EMAIL+"\n\n## Diensten\n"+''.join(f"- [{t}]({DOMAIN}/diensten/{s}.html): {d}\n" for s,t,d,*_ in S)+"\n## Regio\n"+''.join(f"- [{c}]({DOMAIN}/regio/{c.lower()}.html)\n" for c in CITIES))
+open(OUT+'/llms.txt','w').write("# Arena Facility\n\n> Arena Facility (in oprichting) verzorgt schoonmaak en facilitaire diensten voor bedrijven in de provincie Antwerpen (België): kantoorschoonmaak, praktijken, winkels en horeca, glazenwassen, bouw- en opleveringsschoonmaak, zonnepanelen reinigen, groenonderhoud, en klein onderhoud. Alleen voor bedrijven. Vaste prijs per mail, zonder bezoek ter plaatse. Arena Facility neemt projecten van elke omvang aan, plant de uitvoering met zelfstandige vakmensen en stuurt één factuur. Contact: "+EMAIL+"\n\n## Diensten\n"+''.join(f"- [{t}]({DOMAIN}/diensten/{s}.html): {d}\n" for s,t,d,*_ in S)+"\n## Regio\n"+''.join(f"- [{c}]({DOMAIN}/regio/{c.lower()}.html)\n" for c in CITIES))
 
 # ---------- Kennisbank (GEO content) + extra cities ----------
 EXTRA=["Berchem","Deurne","Hoboken","Merksem","Ekeren","Kapellen","Boom","Willebroek"]
@@ -363,7 +363,7 @@ def relbox(slug):
 for slug,t,d,parts in ART:
     body=''.join(f'<h2 style="font-size:28px;margin-top:36px">{h}</h2>'+(p if p.startswith('<ul') else f'<p style="font-size:18px">{p}</p>') for h,p in parts)
     b=f'''<section class="hero"><div class="w"><p class="crumb"><a href="../index.html">Home</a> › <a href="index.html">Kennisbank</a> › {t}</p><h1>{t}</h1><p class="lead">{d}</p></div></section>
-<section class="light"><div class="w" style="max-width:820px">{body}{relbox(slug) if slug in REL else ''}<p style="margin-top:32px"><a class="btn" href="../index.html#offerte">Vraag een gratis offerte aan</a></p></div></section>'''
+<section class="light"><div class="w" style="max-width:820px">{body}{relbox(slug) if slug in REL else ''}<p style="margin-top:32px"><a class="btn" href="../index.html#offerte">Vaste prijs aanvragen</a></p></div></section>'''
     page(f'kennisbank/{slug}.html',f'{t} – Arena Facility',d,b,'../')
     art_ld='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Article","headline":t,"description":d,"author":{"@type":"Organization","name":"Arena Facility"},"datePublished":{"kantoorverhuis-plannen":"2026-12-24","ramen-wassen-bedrijf-hoe-vaak":"2026-12-24","keuringen-bedrijf-scope-8-10-12-stellingen":"2026-12-24","sneeuw-ijzel-bedrijfspand-wie-moet-ruimen":"2026-12-25"}.get(slug,"2026-12-23")},ensure_ascii=False)+'</script>'
     inject(f'kennisbank/{slug}.html',[(h,re.sub(r'<[^>]+>','',p.replace('</li>',' ').replace('</p>',' ')).strip()) for h,p in parts[:3]],art_ld)
