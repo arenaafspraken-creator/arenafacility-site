@@ -371,6 +371,11 @@ cards='\n'.join(f'<a class="card" href="{s}.html"><h3>{t}</h3><p>{d}</p><span>Le
 page('kennisbank/index.html','Kennisbank schoonmaak en facility – Arena Facility','Praktische gidsen over kantoorschoonmaak, glazenwassen, opleveringsschoonmaak, zonnepanelen reinigen, keuringen en een schoonmaakfirma kiezen.',f'<section class="hero"><div class="w"><h1>Kennisbank</h1><p class="lead">Praktische antwoorden op vragen over schoonmaak en onderhoud van bedrijfsgebouwen.</p></div></section><section class="light"><div class="w"><div class="grid">{cards}</div></div></section>','../')
 # ---------- Sector pages + Dutch cities ----------
 os.makedirs(OUT+'/sectoren',exist_ok=True)
+# Sector-specific deep blocks (25 Dec 2026: winterdienst from Marketing landing text, brief 1)
+STITLE={'winterdienst':'Strooidienst en sneeuwruimen voor bedrijven en VME’s – Antwerpen en West-Brabant | Arena Facility'}
+SDESC={'winterdienst':'Strooien en sneeuwruimen van uw parking, toegangen, voetpad en laadkade. Vaste prijs per beurt of per seizoen. Antwoord per e-mail binnen één werkdag. Eén factuur.'}
+SLD={'winterdienst':'<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Service","name":"Winterdienst: strooien en sneeuwruimen voor bedrijven en VME’s","serviceType":"Strooidienst en sneeuwruimen","provider":{"@type":"Organization","name":"Arena Facility","url":DOMAIN,"email":EMAIL},"areaServed":[{"@type":"AdministrativeArea","name":"Provincie Antwerpen"},{"@type":"AdministrativeArea","name":"West-Brabant"}],"url":DOMAIN+"/sectoren/winterdienst.html"},ensure_ascii=False)+'</script>'}
+SX={'winterdienst':'''<section><div class="w two"><div><h2 style="font-size:clamp(24px,2.6vw,34px)">Voor wie</h2><ul class="chk"><li>Syndici en VME’s: inkom, voetpad langs het gebouw, in- en uitrit van de parkeergarage</li><li>Kantoren en bedrijven, ook op een bedrijventerrein</li><li>Winkels en handelszaken met een eigen parking</li><li>Magazijnen en bedrijven met laadkades</li></ul><h2 style="margin-top:36px;font-size:clamp(24px,2.6vw,34px)">Zo werkt de prijs</h2><p style="font-size:17px">U kiest zelf: een vaste prijs per strooibeurt of ruimbeurt, of een vaste prijs voor het seizoen, voor de periode die u kiest. Werk dat niet in de opdracht staat, voeren we alleen uit na uw schriftelijk akkoord, ook tegen een vaste prijs.</p></div><div><h2 style="font-size:clamp(24px,2.6vw,34px)">Wat we vooraf schriftelijk vastleggen</h2><ul class="chk"><li>De zones, aangeduid op een plan of foto</li><li>Wanneer er uitgevoerd wordt, bijvoorbeeld bij een gladheidswaarschuwing of vanaf een sneeuwlaag die u bepaalt</li><li>Tegen wanneer de zones klaar moeten zijn</li><li>Hoe u na elke beurt een bevestiging krijgt (datum, uur en zones)</li></ul><p style="font-size:17px">Alleen wat de uitvoerende partner vooraf schriftelijk bevestigt, komt in uw opdracht. Wie moet ruimen en wie aansprakelijk is, leest u in ons artikel <a href="../kennisbank/sneeuw-ijzel-bedrijfspand-wie-moet-ruimen.html" style="color:#f5a524">sneeuw en ijzel aan uw bedrijfspand</a>.</p><h2 style="margin-top:36px;font-size:clamp(24px,2.6vw,34px)">Wie het werk uitvoert</h2><p style="font-size:17px">Het werk wordt uitgevoerd door zelfstandige vakbedrijven in onderaanneming, onder hun eigen leiding. Wij controleren hen vooraf op ondernemingsnummer, verzekering en attesten. Arena Facility plant, volgt op en blijft uw enige aanspreekpunt.</p></div></div></section>'''}
 for s,t,d,intro,doen,ex,req,fq,ic in SEC:
     tt=t.replace('&amp;','&')
     li=''.join(f'<li>{x}</li>' for x in doen)
@@ -384,13 +389,13 @@ for s,t,d,intro,doen,ex,req,fq,ic in SEC:
 <p class="kick">Sector · Projecten voor bedrijven in België en Nederland</p><h1>{t}</h1><p class="lead">{intro}</p>
 <p style="display:flex;flex-wrap:wrap;gap:14px;margin-top:28px"><a class="btn" href="#offerte">Stuur uw project</a><a class="btn2" href="#werkwijze">Zo werkt het</a></p><ul class="trust"><li>Vaste prijs per mail</li><li>Gecontroleerde partners</li><li>Eén factuur</li></ul></div>
 <div style="display:flex;justify-content:center"><div class="secic" style="width:200px;height:200px;border-radius:44px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 14px rgba(143,211,255,.12),0 0 0 30px rgba(143,211,255,.06)"><svg viewBox="0 0 48 48" width="110" height="110" fill="none" stroke="#0a5fa8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ic}</svg></div></div></div></section>
-<section class="light"><div class="w two"><div><h2>Wat we uitvoeren</h2><ul class="chk">{li}</ul></div><div><h2>Hoe we partners selecteren</h2><p style="font-size:17px">Elk vakbedrijf of elke zelfstandige wordt vooraf gecontroleerd. Voor deze sector vragen we minstens:</p><ul class="chk">{rq}</ul></div></div></section>{rel}
+<section class="light"><div class="w two"><div><h2>Wat we uitvoeren</h2><ul class="chk">{li}</ul></div><div><h2>Hoe we partners selecteren</h2><p style="font-size:17px">Elk vakbedrijf of elke zelfstandige wordt vooraf gecontroleerd. Voor deze sector vragen we minstens:</p><ul class="chk">{rq}</ul></div></div></section>{rel}{SX.get(s,'')}
 <section><div class="w"><h2>Typische opdrachten</h2><p class="lead">Enkele voorbeelden van het soort opdrachten dat we in deze sector aannemen, als eenmalig project of vast contract.</p><div class="ex">{exh}</div></div></section>
 <section id="werkwijze" style="background:#0f3157"><div class="w"><h2>Zo werkt het</h2>{steps}</div></section>
 <section id="offerte"><div class="w two"><div><h2>Stuur uw project: {t}</h2><p class="lead">Beschrijf kort wat er moet gebeuren, hoeveel, waar en vanaf wanneer. We antwoorden binnen één werkdag per mail met een vaste prijs of een paar korte vragen.</p></div>{form('../',t)}</div></section>
 <section class="light"><div class="w"><h2>Andere sectoren</h2><div class="grid g4">{others}</div></div></section>'''
-    page(f'sectoren/{s}.html',f'{tt} – projecten voor bedrijven in België en Nederland | Arena Facility',f'{d} Vaste prijs per mail, gecontroleerde partners, één factuur. België en Nederland.',b,'../')
-    inject(f'sectoren/{s}.html',fq+[GEN[2]])
+    page(f'sectoren/{s}.html',STITLE.get(s,f'{tt} – projecten voor bedrijven in België en Nederland | Arena Facility'),SDESC.get(s,f'{d} Vaste prijs per mail, gecontroleerde partners, één factuur. België en Nederland.'),b,'../')
+    inject(f'sectoren/{s}.html',fq+[GEN[2]],SLD.get(s,''))
 b=f'''<section class="hero"><div class="w"><p class="crumb"><a href="../index.html">Home</a> › Sectoren</p><h1>Eén partner voor projecten in elke sector</h1><p class="lead">Arena Facility neemt uw project aan, kiest het juiste vakbedrijf, controleert het vooraf en blijft verantwoordelijk voor het resultaat. Voor een gerichte interventie, een terugkerend onderhoudscontract of een meerjarig raamcontract.</p><p style="margin-top:28px"><a class="btn" href="../index.html#offerte">Stuur uw project</a></p></div></section>
 <section class="light"><div class="w"><div class="grid g3">{secgrid.replace('href="sectoren/','href="')}</div></div></section>
 <section><div class="w"><h2>Zo werkt het</h2>{steps}</div></section>'''
@@ -722,4 +727,10 @@ open(p_,'w').write(h)
 _v=_hl.md5(open(OUT+'/style.css','rb').read()).hexdigest()[:8]
 for f in _g3.glob(OUT+'/**/*.html',recursive=True):
     t=open(f).read(); t2=_re2.sub(r'style\.css\?v=[0-9a-f]+','style.css?v='+_v,t)
+    if t2!=t: open(f,'w').write(t2)
+
+# ---------- Visible e-mail readable for crawlers and AI tools: Cloudflare email_off around mailto links on home and kwaliteit (25 Dec 2026) ----------
+for f in [OUT+'/index.html',OUT+'/kwaliteit.html']:
+    t=open(f).read()
+    t2=_re2.sub(r'(?<!<!--email_off-->)(<a [^>]*href="mailto:[^"]*"[^>]*>.*?</a>)',r'<!--email_off-->\1<!--/email_off-->',t)
     if t2!=t: open(f,'w').write(t2)
