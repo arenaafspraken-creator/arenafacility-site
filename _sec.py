@@ -99,7 +99,7 @@ SEC=[
  "Een proper wagenpark is het rijdende visitekaartje van uw bedrijf. Arena Facility regelt de reiniging van uw bedrijfswagens, bestelwagens, vrachtwagens en machines, op vaste momenten en waar mogelijk op uw eigen terrein, zodat uw voertuigen niet stilstaan.",
  ["Interieur- en exterieurreiniging van bedrijfswagens","Bestelwagens, vrachtwagens en opleggers","Reiniging van heftrucks en machines","Op uw eigen terrein, met mobiele reinigingsploegen","Vaste rondes per week of per maand"],
  ["Maandelijkse reiniging van een vloot bestelwagens","Interieurreiniging van leasewagens bij inlevering","Reiniging van heftrucks in een magazijn"],
- ["Actief ondernemingsnummer (KBO of KvK)","Verzekering burgerlijke aansprakelijkheid","Eigen mobiel materiaal en milieuvriendelijke producten","Afspraken over wateropvang waar nodig"],
+ ["Actief ondernemingsnummer (KBO of KvK)","Verzekering burgerlijke aansprakelijkheid","Eigen mobiel materiaal en reinigingsmiddelen die voldoen aan de milieuregels","Afspraken over wateropvang waar nodig"],
  [("Kan de reiniging op ons eigen terrein?","Ja, met mobiele ploegen, zodat uw voertuigen niet naar een wasstraat moeten. We spreken vooraf af waar dat kan."),
   ("Doen jullie ook leasewagens bij inlevering?","Ja, een grondige interieurreiniging vóór inlevering kan schade- of reinigingskosten bij de leasemaatschappij helpen vermijden.")],
  '<path d="M4 30V18h22v12M26 22h10l6 6v2H26M10 34a3 3 0 1 0 0-.1M34 34a3 3 0 1 0 0-.1M4 30h40"/>'),
