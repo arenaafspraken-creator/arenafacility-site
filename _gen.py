@@ -79,7 +79,7 @@ def foot(root):
     sec=''.join(f'<li><a href="{root}sectoren/{s}.html">{t}</a></li>' for s,t,*_ in SEC)
     dien=''.join(f'<li><a href="{root}diensten/{s}.html">{t}</a></li>' for s,t,*_ in S[:6])
     reg=''.join(f'<li><a href="{root}regio/{cslug(c)}.html">{c}</a></li>' for c in ["Antwerpen","Mechelen","Lier","Breda","Rotterdam","Tilburg"])
-    return f'''<footer><div class="w fgrid"><div><a class="logo" translate="no" href="{root}index.html">{LOGO}Arena Facility</a><p>Projecten in alle sectoren voor bedrijven en overheden in België en Nederland. Eén aanspreekpunt, vaste prijs, één factuur.</p><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div><div><h4>Sectoren</h4><ul>{sec}</ul></div><div><h4>Diensten</h4><ul>{dien}</ul></div><div><h4>Regio</h4><ul>{reg}</ul><h4>Info</h4><ul><li><a href="{root}branches/index.html">Branches</a></li><li><a href="{root}kwaliteit.html">Kwaliteit &amp; MVO</a></li><li><a href="{root}partner-worden.html">Partner worden</a></li><li><a href="{root}meldpunt.html">Meldpunt klanten</a></li><li><a href="{root}kennisbank/index.html">Kennisbank</a></li><li><a href="{root}index.html#offerte">Stuur uw project</a></li><li><a href="{root}privacy.html">Privacy</a></li></ul></div></div><div class="w fbot"><span>Arena Facility (in oprichting)</span><span>© {datetime.date.today().year} Arena Facility</span></div></footer>'''
+    return f'''<footer><div class="w fgrid"><div><a class="logo" translate="no" href="{root}index.html">{LOGO}Arena Facility</a><p>Projecten in alle sectoren voor bedrijven en overheden in België en Nederland. Eén aanspreekpunt, vaste prijs, één factuur.</p><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div><div><h4>Sectoren</h4><ul>{sec}</ul></div><div><h4>Diensten</h4><ul>{dien}</ul></div><div><h4>Regio</h4><ul>{reg}</ul><h4>Info</h4><ul><li><a href="{root}branches/index.html">Branches</a></li><li><a href="{root}kwaliteit.html">Kwaliteit &amp; MVO</a></li><li><a href="{root}partner-worden.html">Partner worden</a></li><li><a href="{root}meldpunt.html">Meldpunt klanten</a></li><li><a href="{root}kennisbank/index.html">Kennisbank</a></li><li><a href="{root}tools/index.html">Gratis hulpmiddelen</a></li><li><a href="{root}index.html#offerte">Stuur uw project</a></li><li><a href="{root}privacy.html">Privacy</a></li></ul></div></div><div class="w fbot"><span>Arena Facility (in oprichting)</span><span>© {datetime.date.today().year} Arena Facility</span></div></footer>'''
 def page(path,title,desc,body,root=''):
     canon=DOMAIN+'/'+path.replace('index.html','')
     ld=json.dumps({"@context":"https://schema.org","@type":"ProfessionalService","name":"Arena Facility","description":"Arena Facility neemt projecten aan voor bedrijven en overheden in België en Nederland: industrie, energie en zonnepanelen, techniek, schoonmaak, groen, events en IT. Vaste prijs, één aanspreekpunt, één factuur.","email":EMAIL,"url":DOMAIN,"logo":DOMAIN+"/favicon.svg","image":DOMAIN+"/og.png","areaServed":[{"@type":"Country","name":"België"},{"@type":"Country","name":"Nederland"}],"knowsAbout":["Industriële reiniging","Zonnepanelen reinigen","Laadpalen","Technisch onderhoud","Kantoorschoonmaak","Glazenwassen","Groenonderhoud","Events","Websites en digitalisering"],"address":{"@type":"PostalAddress","addressLocality":"Antwerpen","addressCountry":"BE"}},ensure_ascii=False)
@@ -542,7 +542,7 @@ import glob
 AFTER='<div class="after"><h3>Wat gebeurt er na uw aanvraag?</h3><ol><li><b>Binnen één werkdag antwoord</b> per mail, eventueel met een paar korte vragen.</li><li><b>Vaste prijs per mail:</b> een duidelijke offerte, vrijblijvend en zonder lang contract. Meerwerk alleen na uw schriftelijke akkoord.</li><li><b>Uitvoering en één factuur:</b> na uw akkoord plannen wij het werk met een zelfstandig vakbedrijf dat wij vooraf controleren; u krijgt één factuur van Arena Facility.</li></ol></div>'
 for f in glob.glob(OUT+'/**/*.html',recursive=True):
     h=open(f).read()
-    root='../' if '/diensten/' in f or '/regio/' in f or '/kennisbank/' in f or '/sectoren/' in f or '/branches/' in f else ''
+    root='../' if '/diensten/' in f or '/regio/' in f or '/kennisbank/' in f or '/sectoren/' in f or '/branches/' in f or '/tools/' in f else ''
     if 'index.html">Kennisbank</a><a class="btn"' not in h:
         h=h.replace('">Regio</a>',f'">Regio</a><a href="{root}kennisbank/index.html">Kennisbank</a>',1)
     if AFTER not in h:
@@ -575,9 +575,13 @@ open(OUT+'/'+INDEXNOW_KEY+'.txt','w').write(INDEXNOW_KEY)
 # Language selector script (Google Translate proxy, all pages)
 open(OUT+'/lang.js','w').write(r'''function setLang(l){var p=location.pathname;var u=l==='nl'?'https://arenafacility.nl'+p:'https://arenafacility-nl.translate.goog'+p+'?_x_tr_sl=nl&_x_tr_tl='+l+'&_x_tr_hl='+l;location.href=u}(function(){var m=location.search.match(/_x_tr_tl=([a-z-]+)/i);if(m){var s=document.getElementById('lang');if(s)s.value=m[1].toLowerCase()}})();''')
 
+# ---------- Free tools (/tools/), see _tools.py ----------
+import _tools
+TOOLP=_tools.build(OUT,DOMAIN,page,inject,ART)
+
 # ---------- Final sitemap + llms.txt (multi-sector) ----------
 today='2026-12-24'
-urls=['','sectoren/index.html','branches/index.html','partner-worden.html','kwaliteit.html','meldpunt.html']+[f'sectoren/{s}.html' for s,*_ in SEC]+[f'diensten/{s}.html' for s,*_ in S]+[f'regio/{cslug(c)}.html' for c in CITIES2+NLC]+['kennisbank/index.html']+[f'kennisbank/{s}.html' for s,*_ in ART]+['privacy.html']
+urls=['','sectoren/index.html','branches/index.html','partner-worden.html','kwaliteit.html','meldpunt.html']+[f'sectoren/{s}.html' for s,*_ in SEC]+[f'diensten/{s}.html' for s,*_ in S]+[f'regio/{cslug(c)}.html' for c in CITIES2+NLC]+['kennisbank/index.html']+[f'kennisbank/{s}.html' for s,*_ in ART]+TOOLP+['privacy.html']
 open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{DOMAIN}/{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls)+'</urlset>\n')
 TXT=lambda t:t.replace('&amp;','&')
 open(OUT+'/llms.txt','w').write("# Arena Facility\n\n> Arena Facility (in oprichting, Antwerpen) neemt projecten aan voor bedrijven en overheden in België en Nederland, in alle sectoren waar gecontroleerde specialisten het werk kunnen uitvoeren: industrie en logistiek, energie en zonnepanelen, techniek en elektro, keuringen en inspecties (NEN 3140, SCIOS Scope 8/10/12, magazijnstellingen NEN-EN 15635), werken op hoogte (touwtechniek, hoogwerker), winterdienst (strooien, sneeuwruiming), wagenpark- en voertuigreiniging, schoonmaak en facility, groen en buitenruimte, events en beurzen, IT en digitaal, en grote opdrachten en overheidsopdrachten. Opdrachten van elke omvang: gerichte interventies, terugkerende onderhoudscontracten en grote meerjarige projecten. Werkwijze: aanvraag online, vaste prijs per mail binnen één werkdag, uitvoering door zelfstandige vakbedrijven die wij vooraf controleren (ondernemingsnummer, verzekering, attesten), één factuur van Arena Facility. Geen bezoek ter plaatse nodig. Alleen voor bedrijven en overheden. Contact: "+EMAIL+"\n\n## Pagina's\n- [Branches]("+DOMAIN+"/branches/index.html)\n- [Partner worden]("+DOMAIN+"/partner-worden.html): zelfstandigen en vakbedrijven melden zich aan als partner\n- [Kwaliteit en MVO]("+DOMAIN+"/kwaliteit.html)\n- [Meldpunt klanten]("+DOMAIN+"/meldpunt.html)\n\n## Sectoren\n"+''.join(f"- [{TXT(t)}]({DOMAIN}/sectoren/{s}.html): {TXT(d)}\n" for s,t,d,*_ in SEC)+"\n## Diensten\n"+''.join(f"- [{t}]({DOMAIN}/diensten/{s}.html): {d}\n" for s,t,d,*_ in S)+"\n## Regio België\n"+''.join(f"- [{c}]({DOMAIN}/regio/{cslug(c)}.html)\n" for c in CITIES2)+"\n## Regio Nederland\n"+''.join(f"- [{c}]({DOMAIN}/regio/{cslug(c)}.html)\n" for c in NLC)+"\n## Kennisbank\n"+''.join(f"- [{t}]({DOMAIN}/kennisbank/{s}.html): {d}\n" for s,t,d,_ in ART))
@@ -599,7 +603,7 @@ for f in _g.glob(OUT+'/**/*.html',recursive=True):
     h=open(f).read()
     if 'consent.js' not in h:
         h=h.replace('</body>','<script src="/consent.js" defer></script></body>',1)
-        h=h.replace('<li><a href="'+('../' if any(x in f for x in ['/diensten/','/regio/','/kennisbank/','/sectoren/','/branches/']) else '')+'privacy.html">Privacy</a></li>','<li><a href="'+('../' if any(x in f for x in ['/diensten/','/regio/','/kennisbank/','/sectoren/','/branches/']) else '')+'privacy.html">Privacy</a></li><li><a href="'+('../' if any(x in f for x in ['/diensten/','/regio/','/kennisbank/','/sectoren/','/branches/']) else '')+'privacy.html#cookies" onclick="afCookies();return false">Cookie-instellingen</a></li>',1)
+        h=h.replace('<li><a href="'+('../' if any(x in f for x in ['/diensten/','/regio/','/kennisbank/','/sectoren/','/branches/','/tools/']) else '')+'privacy.html">Privacy</a></li>','<li><a href="'+('../' if any(x in f for x in ['/diensten/','/regio/','/kennisbank/','/sectoren/','/branches/','/tools/']) else '')+'privacy.html">Privacy</a></li><li><a href="'+('../' if any(x in f for x in ['/diensten/','/regio/','/kennisbank/','/sectoren/','/branches/','/tools/']) else '')+'privacy.html#cookies" onclick="afCookies();return false">Cookie-instellingen</a></li>',1)
     open(f,'w').write(h)
 
 # ---------- Visual upgrade: real photos (Unsplash licence), Ken Burns, scroll reveal, sticky header, counters ----------
@@ -772,6 +776,7 @@ for f in [OUT+'/index.html',OUT+'/kwaliteit.html']:
     t2=_re2.sub(r'(?<!<!--email_off-->)(<a [^>]*href="mailto:[^"]*"[^>]*>.*?</a>)',r'<!--email_off-->\1<!--/email_off-->',t)
     if t2!=t: open(f,'w').write(t2)
 
+open(OUT+'/llms.txt','a').write(_tools.llms(DOMAIN))
 # ---------- CLEAN URLS + SEARCH TITLES (26 Dec 2026). KEEP THIS BLOCK LAST ----------
 # Cloudflare Pages serves /x.html as /x (redirect). Canonical, og:url, JSON-LD, internal links, sitemap and llms.txt
 # must therefore use the address without .html, otherwise Google gets two contradicting addresses per page.
