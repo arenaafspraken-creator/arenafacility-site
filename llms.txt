@@ -3,68 +3,68 @@
 > Arena Facility (in oprichting, Antwerpen) neemt projecten aan voor bedrijven en overheden in België en Nederland, in alle sectoren waar gecontroleerde specialisten het werk kunnen uitvoeren: industrie en logistiek, energie en zonnepanelen, techniek en elektro, keuringen en inspecties (NEN 3140, SCIOS Scope 8/10/12, magazijnstellingen NEN-EN 15635), werken op hoogte (touwtechniek, hoogwerker), winterdienst (strooien, sneeuwruiming), wagenpark- en voertuigreiniging, schoonmaak en facility, groen en buitenruimte, events en beurzen, IT en digitaal, en grote opdrachten en overheidsopdrachten. Opdrachten van elke omvang: gerichte interventies, terugkerende onderhoudscontracten en grote meerjarige projecten. Werkwijze: aanvraag online, vaste prijs per mail binnen één werkdag, uitvoering door zelfstandige vakbedrijven die wij vooraf controleren (ondernemingsnummer, verzekering, attesten), één factuur van Arena Facility. Geen bezoek ter plaatse nodig. Alleen voor bedrijven en overheden. Contact: info@arenafacility.nl
 
 ## Pagina's
-- [Branches](https://arenafacility.nl/branches/index.html)
-- [Partner worden](https://arenafacility.nl/partner-worden.html): zelfstandigen en vakbedrijven melden zich aan als partner
-- [Kwaliteit en MVO](https://arenafacility.nl/kwaliteit.html)
-- [Meldpunt klanten](https://arenafacility.nl/meldpunt.html)
+- [Branches](https://arenafacility.nl/branches/)
+- [Partner worden](https://arenafacility.nl/partner-worden): zelfstandigen en vakbedrijven melden zich aan als partner
+- [Kwaliteit en MVO](https://arenafacility.nl/kwaliteit)
+- [Meldpunt klanten](https://arenafacility.nl/meldpunt)
 
 ## Sectoren
-- [Industrie & logistiek](https://arenafacility.nl/sectoren/industrie-logistiek.html): Industriële reiniging, onderhoud van productieruimtes en magazijnen, inventarisaties: als project of vast contract.
-- [Energie & zonnepanelen](https://arenafacility.nl/sectoren/energie-zonnepanelen.html): Reiniging en onderhoud van zonnepanelen, laadpalen en batterijen, door zelfstandige vakbedrijven met de vereiste erkenning, die wij vooraf controleren.
-- [Techniek & elektro](https://arenafacility.nl/sectoren/techniek-elektro.html): Technisch en elektromechanisch onderhoud, uitgevoerd door vakbedrijven met de certificaten die uw installatie vereist.
-- [Schoonmaak & facility](https://arenafacility.nl/sectoren/schoonmaak-facility.html): Kantoren, praktijken, winkels, ramen, opleveringen en groen: dagelijks, periodiek of eenmalig.
-- [Groen & buitenruimte](https://arenafacility.nl/sectoren/groen-buitenruimte.html): Groenonderhoud, parkings, gevels en buitenruimtes van bedrijven, VME's en overheden.
-- [Events & beurzen](https://arenafacility.nl/sectoren/events-beurzen.html): Opbouw, schoonmaak en afbouw van evenementen en beursstands als één pakket.
-- [IT & digitaal](https://arenafacility.nl/sectoren/it-digitaal.html): Websites, software, digitalisering van archieven, content en vertalingen door ervaren freelancers.
-- [Overheid & grote opdrachten](https://arenafacility.nl/sectoren/overheid-grote-opdrachten.html): Raamcontracten, meerdere locaties en overheidsopdrachten: wij stellen het juiste team samen.
-- [Keuringen & inspecties](https://arenafacility.nl/sectoren/keuringen-inspecties.html): Verplichte en door de verzekeraar gevraagde keuringen: elektrische installaties, zonnepanelen en magazijnstellingen, door een onafhankelijk keuringsbedrijf.
-- [Werken op hoogte](https://arenafacility.nl/sectoren/werken-op-hoogte.html): Gevels, daken, torens, silo's en moeilijk bereikbare plaatsen: reiniging, inspectie en onderhoud met touwtechniek of hoogwerker.
-- [Winterdienst & strooien](https://arenafacility.nl/sectoren/winterdienst.html): Strooien en sneeuwruimen van parkings, toegangen, voetpaden en laadkades van bedrijven en VME’s: vaste prijs per beurt of per seizoen.
-- [Wagenpark- & voertuigreiniging](https://arenafacility.nl/sectoren/wagenparkreiniging.html): Reiniging van bedrijfswagens, bestelwagens, vrachtwagens en machines, ook op uw eigen terrein.
+- [Industrie & logistiek](https://arenafacility.nl/sectoren/industrie-logistiek): Industriële reiniging, onderhoud van productieruimtes en magazijnen, inventarisaties: als project of vast contract.
+- [Energie & zonnepanelen](https://arenafacility.nl/sectoren/energie-zonnepanelen): Reiniging en onderhoud van zonnepanelen, laadpalen en batterijen, door zelfstandige vakbedrijven met de vereiste erkenning, die wij vooraf controleren.
+- [Techniek & elektro](https://arenafacility.nl/sectoren/techniek-elektro): Technisch en elektromechanisch onderhoud, uitgevoerd door vakbedrijven met de certificaten die uw installatie vereist.
+- [Schoonmaak & facility](https://arenafacility.nl/sectoren/schoonmaak-facility): Kantoren, praktijken, winkels, ramen, opleveringen en groen: dagelijks, periodiek of eenmalig.
+- [Groen & buitenruimte](https://arenafacility.nl/sectoren/groen-buitenruimte): Groenonderhoud, parkings, gevels en buitenruimtes van bedrijven, VME's en overheden.
+- [Events & beurzen](https://arenafacility.nl/sectoren/events-beurzen): Opbouw, schoonmaak en afbouw van evenementen en beursstands als één pakket.
+- [IT & digitaal](https://arenafacility.nl/sectoren/it-digitaal): Websites, software, digitalisering van archieven, content en vertalingen door ervaren freelancers.
+- [Overheid & grote opdrachten](https://arenafacility.nl/sectoren/overheid-grote-opdrachten): Raamcontracten, meerdere locaties en overheidsopdrachten: wij stellen het juiste team samen.
+- [Keuringen & inspecties](https://arenafacility.nl/sectoren/keuringen-inspecties): Verplichte en door de verzekeraar gevraagde keuringen: elektrische installaties, zonnepanelen en magazijnstellingen, door een onafhankelijk keuringsbedrijf.
+- [Werken op hoogte](https://arenafacility.nl/sectoren/werken-op-hoogte): Gevels, daken, torens, silo's en moeilijk bereikbare plaatsen: reiniging, inspectie en onderhoud met touwtechniek of hoogwerker.
+- [Winterdienst & strooien](https://arenafacility.nl/sectoren/winterdienst): Strooien en sneeuwruimen van parkings, toegangen, voetpaden en laadkades van bedrijven en VME’s: vaste prijs per beurt of per seizoen.
+- [Wagenpark- & voertuigreiniging](https://arenafacility.nl/sectoren/wagenparkreiniging): Reiniging van bedrijfswagens, bestelwagens, vrachtwagens en machines, ook op uw eigen terrein.
 
 ## Diensten
-- [Kantoorschoonmaak](https://arenafacility.nl/diensten/kantoorschoonmaak.html): Dagelijkse of wekelijkse schoonmaak van kantoren in de provincie Antwerpen. Een vaste, gecontroleerde partner volgens een vast takenpakket, vaste prijs per mail.
-- [Schoonmaak van praktijken](https://arenafacility.nl/diensten/praktijken.html): Hygiënische schoonmaak voor tandartsen, huisartsen en kinesisten, buiten de consultatie-uren.
-- [Schoonmaak van winkels en horeca](https://arenafacility.nl/diensten/winkels-horeca.html): Een verzorgde zaak voor uw klanten: schoonmaak vroeg in de ochtend of na sluitingstijd.
-- [Glazenwassen en gevelreiniging](https://arenafacility.nl/diensten/glazenwassen.html): Ramen binnen en buiten, gevels en luifels, eenmalig of op een vast schema.
-- [Bouw- en opleveringsschoonmaak](https://arenafacility.nl/diensten/opleveringsschoonmaak.html): Na een verbouwing, nieuwbouw of verhuis: stof, verf- en cementresten weg, klaar om in te trekken.
-- [Zonnepanelen reinigen](https://arenafacility.nl/diensten/zonnepanelen-reinigen.html): Schone panelen leveren meer op. We reinigen zonnepanelen op bedrijfsdaken veilig en zonder agressieve middelen.
-- [Groenonderhoud voor bedrijven](https://arenafacility.nl/diensten/groenonderhoud.html): Gras, hagen, onkruid en bladeren rond uw gebouw, op een vast jaarschema.
-- [Klein onderhoud](https://arenafacility.nl/diensten/klein-onderhoud.html): Lampen vervangen, kleine herstellingen en montage door een gecontroleerd vakbedrijf.
+- [Kantoorschoonmaak](https://arenafacility.nl/diensten/kantoorschoonmaak): Dagelijkse of wekelijkse schoonmaak van kantoren in de provincie Antwerpen. Een vaste, gecontroleerde partner volgens een vast takenpakket, vaste prijs per mail.
+- [Schoonmaak van praktijken](https://arenafacility.nl/diensten/praktijken): Hygiënische schoonmaak voor tandartsen, huisartsen en kinesisten, buiten de consultatie-uren.
+- [Schoonmaak van winkels en horeca](https://arenafacility.nl/diensten/winkels-horeca): Een verzorgde zaak voor uw klanten: schoonmaak vroeg in de ochtend of na sluitingstijd.
+- [Glazenwassen en gevelreiniging](https://arenafacility.nl/diensten/glazenwassen): Ramen binnen en buiten, gevels en luifels, eenmalig of op een vast schema.
+- [Bouw- en opleveringsschoonmaak](https://arenafacility.nl/diensten/opleveringsschoonmaak): Na een verbouwing, nieuwbouw of verhuis: stof, verf- en cementresten weg, klaar om in te trekken.
+- [Zonnepanelen reinigen](https://arenafacility.nl/diensten/zonnepanelen-reinigen): Schone panelen leveren meer op. We reinigen zonnepanelen op bedrijfsdaken veilig en zonder agressieve middelen.
+- [Groenonderhoud voor bedrijven](https://arenafacility.nl/diensten/groenonderhoud): Gras, hagen, onkruid en bladeren rond uw gebouw, op een vast jaarschema.
+- [Klein onderhoud](https://arenafacility.nl/diensten/klein-onderhoud): Lampen vervangen, kleine herstellingen en montage door een gecontroleerd vakbedrijf.
 
 ## Regio België
-- [Antwerpen](https://arenafacility.nl/regio/antwerpen.html)
-- [Mechelen](https://arenafacility.nl/regio/mechelen.html)
-- [Mortsel](https://arenafacility.nl/regio/mortsel.html)
-- [Kontich](https://arenafacility.nl/regio/kontich.html)
-- [Edegem](https://arenafacility.nl/regio/edegem.html)
-- [Wilrijk](https://arenafacility.nl/regio/wilrijk.html)
-- [Brasschaat](https://arenafacility.nl/regio/brasschaat.html)
-- [Schoten](https://arenafacility.nl/regio/schoten.html)
-- [Duffel](https://arenafacility.nl/regio/duffel.html)
-- [Lier](https://arenafacility.nl/regio/lier.html)
-- [Berchem](https://arenafacility.nl/regio/berchem.html)
-- [Deurne](https://arenafacility.nl/regio/deurne.html)
-- [Hoboken](https://arenafacility.nl/regio/hoboken.html)
-- [Merksem](https://arenafacility.nl/regio/merksem.html)
-- [Ekeren](https://arenafacility.nl/regio/ekeren.html)
-- [Kapellen](https://arenafacility.nl/regio/kapellen.html)
-- [Boom](https://arenafacility.nl/regio/boom.html)
-- [Willebroek](https://arenafacility.nl/regio/willebroek.html)
+- [Antwerpen](https://arenafacility.nl/regio/antwerpen)
+- [Mechelen](https://arenafacility.nl/regio/mechelen)
+- [Mortsel](https://arenafacility.nl/regio/mortsel)
+- [Kontich](https://arenafacility.nl/regio/kontich)
+- [Edegem](https://arenafacility.nl/regio/edegem)
+- [Wilrijk](https://arenafacility.nl/regio/wilrijk)
+- [Brasschaat](https://arenafacility.nl/regio/brasschaat)
+- [Schoten](https://arenafacility.nl/regio/schoten)
+- [Duffel](https://arenafacility.nl/regio/duffel)
+- [Lier](https://arenafacility.nl/regio/lier)
+- [Berchem](https://arenafacility.nl/regio/berchem)
+- [Deurne](https://arenafacility.nl/regio/deurne)
+- [Hoboken](https://arenafacility.nl/regio/hoboken)
+- [Merksem](https://arenafacility.nl/regio/merksem)
+- [Ekeren](https://arenafacility.nl/regio/ekeren)
+- [Kapellen](https://arenafacility.nl/regio/kapellen)
+- [Boom](https://arenafacility.nl/regio/boom)
+- [Willebroek](https://arenafacility.nl/regio/willebroek)
 
 ## Regio Nederland
-- [Breda](https://arenafacility.nl/regio/breda.html)
-- [Roosendaal](https://arenafacility.nl/regio/roosendaal.html)
-- [Bergen op Zoom](https://arenafacility.nl/regio/bergen-op-zoom.html)
-- [Rotterdam](https://arenafacility.nl/regio/rotterdam.html)
-- [Dordrecht](https://arenafacility.nl/regio/dordrecht.html)
-- [Tilburg](https://arenafacility.nl/regio/tilburg.html)
+- [Breda](https://arenafacility.nl/regio/breda)
+- [Roosendaal](https://arenafacility.nl/regio/roosendaal)
+- [Bergen op Zoom](https://arenafacility.nl/regio/bergen-op-zoom)
+- [Rotterdam](https://arenafacility.nl/regio/rotterdam)
+- [Dordrecht](https://arenafacility.nl/regio/dordrecht)
+- [Tilburg](https://arenafacility.nl/regio/tilburg)
 
 ## Kennisbank
-- [Een schoonmaakfirma kiezen: 10 vragen die u vooraf stelt](https://arenafacility.nl/kennisbank/schoonmaakfirma-kiezen.html): Waar let u op als u een schoonmaakfirma kiest voor uw kantoor of praktijk? Tien concrete vragen om offertes te vergelijken.
-- [Hoe vaak moet u zonnepanelen laten reinigen?](https://arenafacility.nl/kennisbank/zonnepanelen-reinigen-hoe-vaak.html): Vuile zonnepanelen leveren minder stroom. Hoe vaak reinigen zinvol is voor bedrijfsdaken en waar u op let.
-- [Checklist opleveringsschoonmaak na een verbouwing](https://arenafacility.nl/kennisbank/opleveringsschoonmaak-checklist.html): Wat hoort bij een opleveringsschoonmaak na verbouwing of nieuwbouw? Een praktische checklist per ruimte.
-- [Hoe vaak moet een kantoor schoongemaakt worden?](https://arenafacility.nl/kennisbank/kantoorschoonmaak-hoe-vaak.html): Dagelijks, wekelijks of iets ertussen? Zo bepaalt u het juiste schoonmaakschema voor uw kantoor.
-- [Hoe vaak laat u de ramen van uw bedrijf wassen?](https://arenafacility.nl/kennisbank/ramen-wassen-bedrijf-hoe-vaak.html): Elke week, elke maand of een paar keer per jaar? Zo bepaalt u hoe vaak de ramen van uw kantoor, winkel, praktijk of loods gewassen moeten worden, en waar u op let.
-- [Welke keuringen heeft uw bedrijf nodig? Scope 8, 10, 12 en stellingkeuring](https://arenafacility.nl/kennisbank/keuringen-bedrijf-scope-8-10-12-stellingen.html): Elektrische installatie, brandverzekering, zonnepanelen op het dak, palletstellingen in het magazijn: een overzicht van de keuringen die bedrijven vaak moeten laten doen, en hoe vaak.
-- [Sneeuw en ijzel aan uw bedrijfspand: wie moet ruimen en wie is aansprakelijk?](https://arenafacility.nl/kennisbank/sneeuw-ijzel-bedrijfspand-wie-moet-ruimen.html): Sneeuw of ijzel aan uw bedrijfspand of appartementsgebouw? Wie in Antwerpen en in Nederland moet ruimen, wie aansprakelijk is en wat u vastlegt.
+- [Een schoonmaakfirma kiezen: 10 vragen die u vooraf stelt](https://arenafacility.nl/kennisbank/schoonmaakfirma-kiezen): Waar let u op als u een schoonmaakfirma kiest voor uw kantoor of praktijk? Tien concrete vragen om offertes te vergelijken.
+- [Hoe vaak moet u zonnepanelen laten reinigen?](https://arenafacility.nl/kennisbank/zonnepanelen-reinigen-hoe-vaak): Vuile zonnepanelen leveren minder stroom. Hoe vaak reinigen zinvol is voor bedrijfsdaken en waar u op let.
+- [Checklist opleveringsschoonmaak na een verbouwing](https://arenafacility.nl/kennisbank/opleveringsschoonmaak-checklist): Wat hoort bij een opleveringsschoonmaak na verbouwing of nieuwbouw? Een praktische checklist per ruimte.
+- [Hoe vaak moet een kantoor schoongemaakt worden?](https://arenafacility.nl/kennisbank/kantoorschoonmaak-hoe-vaak): Dagelijks, wekelijks of iets ertussen? Zo bepaalt u het juiste schoonmaakschema voor uw kantoor.
+- [Hoe vaak laat u de ramen van uw bedrijf wassen?](https://arenafacility.nl/kennisbank/ramen-wassen-bedrijf-hoe-vaak): Elke week, elke maand of een paar keer per jaar? Zo bepaalt u hoe vaak de ramen van uw kantoor, winkel, praktijk of loods gewassen moeten worden, en waar u op let.
+- [Welke keuringen heeft uw bedrijf nodig? Scope 8, 10, 12 en stellingkeuring](https://arenafacility.nl/kennisbank/keuringen-bedrijf-scope-8-10-12-stellingen): Elektrische installatie, brandverzekering, zonnepanelen op het dak, palletstellingen in het magazijn: een overzicht van de keuringen die bedrijven vaak moeten laten doen, en hoe vaak.
+- [Sneeuw en ijzel aan uw bedrijfspand: wie moet ruimen en wie is aansprakelijk?](https://arenafacility.nl/kennisbank/sneeuw-ijzel-bedrijfspand-wie-moet-ruimen): Sneeuw of ijzel aan uw bedrijfspand of appartementsgebouw? Wie in Antwerpen en in Nederland moet ruimen, wie aansprakelijk is en wat u vastlegt.

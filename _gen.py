@@ -774,3 +774,63 @@ for f in [OUT+'/index.html',OUT+'/kwaliteit.html']:
     t=open(f).read()
     t2=_re2.sub(r'(?<!<!--email_off-->)(<a [^>]*href="mailto:[^"]*"[^>]*>.*?</a>)',r'<!--email_off-->\1<!--/email_off-->',t)
     if t2!=t: open(f,'w').write(t2)
+
+# ---------- CLEAN URLS + SEARCH TITLES (26 Dec 2026). KEEP THIS BLOCK LAST ----------
+# Cloudflare Pages serves /x.html as /x (redirect). Canonical, og:url, JSON-LD, internal links, sitemap and llms.txt
+# must therefore use the address without .html, otherwise Google gets two contradicting addresses per page.
+import posixpath as _pp
+def _clean(p):
+    p=_re2.sub(r'(^|/)index\.html$',r'\1',p)
+    return _re2.sub(r'\.html$','',p)
+_T={'index.html':'Facilitair onderhoud, techniek en schoonmaak | Arena Facility',
+'sectoren/index.html':'Diensten per sector voor bedrijven | Arena Facility',
+'branches/index.html':'Facilitaire diensten per branche | Arena Facility',
+'partner-worden.html':'Opdrachten voor zzp’ers en vakbedrijven | Arena Facility',
+'sectoren/keuringen-inspecties.html':'Keuringen voor bedrijven: NEN 3140, AREI, Scope 10',
+'sectoren/winterdienst.html':'Strooidienst en sneeuwruimen voor bedrijven | Arena Facility',
+'sectoren/wagenparkreiniging.html':'Wagenpark reinigen op locatie voor bedrijven',
+'sectoren/overheid-grote-opdrachten.html':'Overheidsopdrachten en grote projecten | Arena Facility',
+'sectoren/energie-zonnepanelen.html':'Zonnepanelen onderhoud en reiniging voor bedrijven',
+'sectoren/schoonmaak-facility.html':'Bedrijfsschoonmaak en facility | Arena Facility',
+'sectoren/industrie-logistiek.html':'Industrieel onderhoud en reiniging | Arena Facility',
+'sectoren/groen-buitenruimte.html':'Groenonderhoud voor bedrijven | Arena Facility',
+'sectoren/techniek-elektro.html':'Technisch onderhoud voor bedrijven | Arena Facility',
+'sectoren/werken-op-hoogte.html':'Werken op hoogte: touwtechniek en hoogwerker',
+'sectoren/events-beurzen.html':'Opbouw, afbouw en schoonmaak bij events en beurzen',
+'sectoren/it-digitaal.html':'IT-projecten voor bedrijven | Arena Facility',
+'kennisbank/sneeuw-ijzel-bedrijfspand-wie-moet-ruimen.html':'Sneeuw en ijzel bij uw bedrijf: wie moet ruimen?',
+'kennisbank/keuringen-bedrijf-scope-8-10-12-stellingen.html':'Welke keuringen heeft uw bedrijf nodig?',
+'kennisbank/schoonmaakfirma-kiezen.html':'Schoonmaakfirma kiezen: 10 vragen vooraf',
+'kennisbank/opleveringsschoonmaak-checklist.html':'Checklist opleveringsschoonmaak na verbouwing',
+'kennisbank/kantoorschoonmaak-hoe-vaak.html':'Hoe vaak moet een kantoor schoongemaakt worden?',
+'kennisbank/ramen-wassen-bedrijf-hoe-vaak.html':'Hoe vaak ramen wassen bij een bedrijf?',
+'kennisbank/zonnepanelen-reinigen-hoe-vaak.html':'Hoe vaak zonnepanelen reinigen?'}
+_NLC={'breda','roosendaal','bergen-op-zoom','rotterdam','dordrecht','tilburg'}
+for f in _g3.glob(OUT+'/**/*.html',recursive=True):
+    rel=_os.path.relpath(f,OUT).replace(_os.sep,'/'); d=_pp.dirname(rel); t=open(f).read()
+    def _href(m):
+        u=m.group(2)
+        if _re2.match(r'(?:[a-z]+:|//|#)',u): return m.group(0)
+        path,sep,rest=_re2.match(r'([^#?]*)([#?]?)(.*)$',u,_re2.S).groups()
+        if not path.endswith('.html'): return m.group(0)
+        full=path if path.startswith('/') else '/'+_pp.normpath(_pp.join(d,path))
+        c=_clean(full) or '/'
+        if c.rstrip('/')==('/'+_clean(rel)).rstrip('/') and sep=='#': return m.group(1)+sep+rest+m.group(3)
+        return m.group(1)+c+sep+rest+m.group(3)
+    t=_re2.sub(r'(<a\b[^>]*?\bhref=")([^"]*)(")',_href,t)
+    t=_re2.sub(_re2.escape(DOMAIN)+r'(/[^"\'\s<>#?]*?)\.html',lambda m:DOMAIN+(_clean(m.group(1)+'.html') or '/') if 'bedankt' not in m.group(1) else m.group(0),t)
+    ti=_T.get(rel)
+    if rel.startswith('regio/'):
+        cm=_re2.search(r'voor bedrijven in ([^<:–]+?)(?: – |:)',_re2.search(r'<title>(.*?)</title>',t).group(1))
+        if cm: ti=('Technisch onderhoud & schoonmaak ' if _pp.basename(rel)[:-5] in _NLC else 'Bedrijfsschoonmaak & onderhoud ')+cm.group(1)+' | Arena Facility'
+        if ti and len(ti)>62: ti=ti.replace(' | Arena Facility','')
+        if ti: ti=ti.replace('&','&amp;')
+    if ti:
+        t=_re2.sub(r'<title>.*?</title>',lambda m:'<title>'+ti+'</title>',t,count=1,flags=_re2.S)
+        t=_re2.sub(r'(<meta property="og:title" content=")[^"]*',lambda m:m.group(1)+ti,t)
+    open(f,'w').write(t)
+for n in ('sitemap.xml','llms.txt'):
+    t=open(OUT+'/'+n).read()
+    t=_re2.sub(_re2.escape(DOMAIN)+r'(/[^"\'\s<>#?)]*?)\.html',lambda m:DOMAIN+_clean(m.group(1)+'.html'),t)
+    if n=='sitemap.xml': t=t.replace('<lastmod>2026-12-24<','<lastmod>2026-12-26<')
+    open(OUT+'/'+n,'w').write(t)
