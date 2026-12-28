@@ -15,11 +15,11 @@
 - [Schoonmaak & facility](https://arenafacility.nl/sectoren/schoonmaak-facility): Kantoren, praktijken, winkels, ramen, opleveringen en groen: dagelijks, periodiek of eenmalig.
 - [Groen & buitenruimte](https://arenafacility.nl/sectoren/groen-buitenruimte): Groenonderhoud, parkings, gevels en buitenruimtes van bedrijven, VME's en overheden.
 - [Events & beurzen](https://arenafacility.nl/sectoren/events-beurzen): Opbouw, schoonmaak en afbouw van evenementen en beursstands als één pakket.
-- [IT & digitaal](https://arenafacility.nl/sectoren/it-digitaal): Websites, software, digitalisering van archieven, content en vertalingen door ervaren freelancers.
-- [Overheid & grote opdrachten](https://arenafacility.nl/sectoren/overheid-grote-opdrachten): Raamcontracten, meerdere locaties en overheidsopdrachten: wij stellen het juiste team samen.
-- [Keuringen & inspecties](https://arenafacility.nl/sectoren/keuringen-inspecties): Verplichte en door de verzekeraar gevraagde keuringen: elektrische installaties, zonnepanelen en magazijnstellingen, door een onafhankelijk keuringsbedrijf.
+- [IT & digitaal](https://arenafacility.nl/sectoren/it-digitaal): Websites, software, digitalisering van archieven, content en vertalingen door zelfstandige vakbedrijven of freelancers die wij vooraf controleren, tegen een vaste prijs per opgeleverd resultaat.
+- [Overheid & grote opdrachten](https://arenafacility.nl/sectoren/overheid-grote-opdrachten): Raamcontracten, meerdere locaties en overheidsopdrachten: wij kiezen per opdracht de gespecialiseerde vakbedrijven.
+- [Keuringen & inspecties](https://arenafacility.nl/sectoren/keuringen-inspecties): Verplichte en door de verzekeraar gevraagde keuringen: elektrische installaties, zonnepanelen en magazijnstellingen, door een keuringsbedrijf.
 - [Werken op hoogte](https://arenafacility.nl/sectoren/werken-op-hoogte): Gevels, daken, torens, silo's en moeilijk bereikbare plaatsen: reiniging, inspectie en onderhoud met touwtechniek of hoogwerker.
-- [Winterdienst & strooien](https://arenafacility.nl/sectoren/winterdienst): Strooien en sneeuwruimen van parkings, toegangen, voetpaden en laadkades van bedrijven en VME’s: vaste prijs per beurt of per seizoen.
+- [Winterdienst & strooien](https://arenafacility.nl/sectoren/winterdienst): Strooien en sneeuwruimen van parkings, toegangen, voetpaden en laadkades van bedrijven en VME’s: vaste prijs per beurt.
 - [Wagenpark- & voertuigreiniging](https://arenafacility.nl/sectoren/wagenparkreiniging): Reiniging van bedrijfswagens, bestelwagens, vrachtwagens en machines, ook op uw eigen terrein.
 
 ## Diensten
