@@ -25,7 +25,7 @@ SEC=[
   ("Wie is verantwoordelijk voor het werk?","Arena Facility neemt de opdracht aan tegen een vaste prijs en volgt ze op tot het resultaat in orde is; het werk wordt uitgevoerd door een gecertificeerd vakbedrijf.")],
  '<path d="M26 4L12 26h10l-4 18 16-24H24z"/>'),
 ("schoonmaak-facility","Schoonmaak &amp; facility","Kantoren, praktijken, winkels, ramen, opleveringen en groen: dagelijks, periodiek of eenmalig.",
- "Een proper gebouw is het visitekaartje van uw bedrijf. Arena Facility verzorgt dagelijkse kantoorschoonmaak, glazenwassen, opleveringsschoonmaak en klein onderhoud, uitgevoerd door een vaste, gecontroleerde partner volgens een vast takenpakket.",
+ "Een proper gebouw is het visitekaartje van uw bedrijf. Arena Facility verzorgt dagelijkse kantoorschoonmaak, glazenwassen, opleveringsschoonmaak en klein onderhoud, uitgevoerd door een vaste partner die wij vooraf controleren, volgens een vast takenpakket.",
  ["Dagelijkse of wekelijkse kantoorschoonmaak","Schoonmaak van praktijken, winkels en horeca","Glazenwassen en gevelreiniging","Bouw- en opleveringsschoonmaak","Klein technisch onderhoud (lampen, kleine herstellingen, montage)"],
  ["Vast schoonmaakcontract voor een kantoor van 500 m²","Opleveringsschoonmaak na een verbouwing","Glazenwasronde elke 6 weken voor meerdere vestigingen"],
  ["Actief ondernemingsnummer (KBO of KvK)","Verzekering burgerlijke aansprakelijkheid","Ervaring in professionele schoonmaak","Eigen continuïteitsregeling bij uitval, onder eigen leiding"],
