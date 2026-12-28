@@ -871,4 +871,19 @@ for n in ('sitemap.xml','llms.txt'):
         t=t.replace('<lastmod>2026-12-24<','<lastmod>2026-12-26<')
         for _s,_d in MOD.items(): t=_re2.sub(r'(/kennisbank/'+_s+r'</loc>\s*<lastmod>)[^<]*',lambda m:m.group(1)+_d,t)
         t=_re2.sub(r'(/sectoren/(?:arei-keuring-antwerpen|keuringen-inspecties)</loc>\s*<lastmod>)[^<]*',lambda m:m.group(1)+'2026-12-28',t)
+    if n=='llms.txt':
+        # GEO refresh (Marketing brief "GEO refresh llms.txt", applied 28-12-2026): no facade cleaning, no construction cleaning,
+        # standards never read as Arena's own certificates; facts block for AI search.
+        t=t.replace('keuringen en inspecties (NEN 3140, SCIOS Scope 8/10/12, magazijnstellingen NEN-EN 15635)','keuringen en inspecties (uitgevoerd door gecertificeerde of erkende inspectiebedrijven)')
+        t=t.replace('[Glazenwassen en gevelreiniging]','[Glazenwassen]').replace('Ramen binnen en buiten, gevels en luifels, eenmalig of op een vast schema.','Ramen binnen en buiten, glazen deuren en luifels, eenmalig of op een vast schema.')
+        t=t.replace('[Bouw- en opleveringsschoonmaak]','[Opleveringsschoonmaak van kantoren en bedrijfsruimtes]').replace('Na een verbouwing, nieuwbouw of verhuis: stof, verf- en cementresten weg, klaar om in te trekken.','Voor u een lege kantoor- of bedrijfsruimte in gebruik neemt of teruggeeft: grondig schoon en klaar voor gebruik.')
+        _facts=("## Feiten over Arena Facility\n"
+          "- Arena Facility (in oprichting) regelt projecten voor bedrijven en overheden in België en Nederland. Niet voor particulieren.\n"
+          "- Arena verkoopt een omschreven resultaat tegen een vaste prijs. Arena levert geen personeel.\n"
+          "- Prijsaanvraag online of per e-mail; antwoord per e-mail binnen één werkdag, met de vragen die nog open zijn. De vaste prijs volgt zodra het vakbedrijf die bevestigt.\n"
+          "- Uitvoering door zelfstandige vakbedrijven die vooraf gecontroleerd worden op ondernemingsnummer, verzekering en certificaten.\n"
+          "- Eén factuur van Arena Facility.\n"
+          "- Keuringen (NEN 3140, SCIOS Scope 8, 10 en 12, AREI, stellingen volgens NEN-EN 15635) worden uitgevoerd door gecertificeerde of erkende inspectiebedrijven; het rapport komt van dat bedrijf.\n"
+          "- Contact: "+EMAIL+"\n\n")
+        if '## Feiten over Arena Facility' not in t: t=t.replace("## Pagina's\n",_facts+"## Pagina's\n",1)
     open(OUT+'/'+n,'w').write(t)
