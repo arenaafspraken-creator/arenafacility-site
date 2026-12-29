@@ -933,3 +933,21 @@ for n in ('sitemap.xml','llms.txt'):
           "- Contact: "+EMAIL+"\n\n")
         if '## Feiten over Arena Facility' not in t: t=t.replace("## Pagina's\n",_facts+"## Pagina's\n",1)
     open(OUT+'/'+n,'w').write(t)
+# BreadcrumbList JSON-LD from the visible crumb on every page (plan point 535, 29-12-2026).
+# Middle crumbs without a page of their own (plain text or a #anchor) are left out of the schema.
+import glob as _gb, html as _hl
+for _f in _gb.glob(OUT+'/**/*.html',recursive=True):
+    _t=open(_f).read()
+    _m=_re2.search(r'<p class="crumb">(.*?)</p>',_t,_re2.S)
+    _cn=_re2.search(r'<link rel="canonical" href="([^"]+)"',_t)
+    if not _m or not _cn or 'BreadcrumbList' in _t: continue
+    _parts=[p.strip() for p in _m.group(1).split('›')]
+    _items=[]
+    for _i,_p in enumerate(_parts):
+        _a=_re2.match(r'<a href="([^"]*)">(.*?)</a>$',_p,_re2.S)
+        _nm=_hl.unescape(_re2.sub(r'<[^>]+>','',_p)).strip()
+        if _i==len(_parts)-1: _items.append((_nm,_cn.group(1)))
+        elif _a and '#' not in _a.group(1): _items.append((_nm,DOMAIN+_a.group(1) if _a.group(1).startswith('/') else _a.group(1)))
+    if len(_items)<2: continue
+    _ld=json.dumps({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":_k+1,"name":_n,"item":_u} for _k,(_n,_u) in enumerate(_items)]},ensure_ascii=False)
+    open(_f,'w').write(_t.replace('</head>','<script type="application/ld+json">'+_ld+'</script></head>',1))
