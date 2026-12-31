@@ -212,7 +212,10 @@ FAQ={
 "glazenwassen":[("Hoe vaak moeten ramen gewassen worden?","Voor kantoren en winkels is elke 4 tot 8 weken gebruikelijk; voor een etalage vaker. We stellen een vaste ronde voor."),],
 "opleveringsschoonmaak":[("Wat is een opleveringsschoonmaak?","Een grondige schoonmaak van een lege kantoor- of bedrijfsruimte, voor u die in gebruik neemt of teruggeeft aan de verhuurder: stof, vuil en vlekken weg, zodat de ruimte klaar is voor gebruik.")],
 "zonnepanelen-reinigen":[("Waarom zonnepanelen laten reinigen?","Vuil, stof en bladeren op de panelen houden zonlicht tegen, waardoor ze minder stroom opwekken. Vooral platte bedrijfsdaken en daken bij wegen of landbouw vervuilen snel."),("Hoe vaak reinigen?","Er is geen vaste termijn. Op een schuin dak is het vaak niet nodig, want regen spoelt het meeste vuil weg. Op een plat bedrijfsdak controleert u de panelen elk jaar en laat u ze reinigen als er vuil blijft liggen.")],
-"groenonderhoud":[("Bieden jullie een jaarcontract voor groenonderhoud?","Ja, met een vast schema voor maaien, snoeien en onkruid, zodat uw terrein het hele jaar verzorgd blijft.")],
+"groenonderhoud":[("Bieden jullie een jaarcontract voor groenonderhoud?","Ja, met een vast schema voor maaien, snoeien en onkruid, zodat uw terrein het hele jaar verzorgd blijft."),
+ ("Mag onkruid op onze parking nog chemisch bestreden worden?","In Nederland niet: professioneel gebruik van bestrijdingsmiddelen buiten de landbouw is verboden op verharding sinds 31 maart 2016 en op alle terreinen sinds 1 november 2017, op enkele uitzonderingen na. In Vlaanderen mag op verharde terreinen groter dan 200 m² en op publiek toegankelijke terreinen, zoals grote bedrijfsterreinen, pas in laatste instantie een minimum aan pesticiden gericht worden ingezet, en nooit binnen 6 meter van een waterloop. Wij vragen onkruidbeheer zonder chemische middelen."),
+ ("Kunnen hagen in het voorjaar gesnoeid worden?","Ja, na een controle op broedende vogels: nesten die in gebruik zijn, zijn beschermd. In Nederland geldt geen vaste broedperiode; het gaat erom of er een nest in gebruik is. Wordt er een gevonden, dan wacht dat stuk haag tot de jongen uitgevlogen zijn."),
+ ("Wat heeft u nodig voor een vaste prijs?","Het adres (voor een VME ook de naam van de VME), de m² gazon, de meters haag en de maximale hoogte, de m² plantvakken en de m² bestrating die onkruidvrij moet blijven, of er bomen gesnoeid moeten worden, of het herfstblad mee moet, de frequentie (jaarcontract met het aantal beurten of eenmalig), of het groenafval wordt afgevoerd en de toegangsuren. Een terreinplan of foto’s kunt u mailen naar info@arenafacility.nl.")],
 "klein-onderhoud":[("Wat valt onder klein onderhoud?","Bijvoorbeeld lampen vervangen, kleine herstellingen en montage van meubilair. Schilderwerk, verbouwingen en bouwwerken doen we niet.")],
 "verhuis-ontruiming":[("Doen jullie ook de eindschoonmaak na een verhuis?","Ja, verhuis of ontruiming, afvoer en eindschoonmaak kunnen in één planning en één prijs.")],
 }
@@ -1038,3 +1041,35 @@ for _f in _gb.glob(OUT+'/**/*.html',recursive=True):
     if len(_items)<2: continue
     _ld=json.dumps({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":_k+1,"name":_n,"item":_u} for _k,(_n,_u) in enumerate(_items)]},ensure_ascii=False)
     open(_f,'w').write(_t.replace('</head>','<script type="application/ld+json">'+_ld+'</script></head>',1))
+
+# Groenonderhoud page edit (Marketing brief "groenonderhoud", applied 31-12-2026): title, H1, meta, block for
+# bedrijfsterreinen and VME's, weeds without chemicals (sources: vlaanderen.be Pesticiden vermijden; Bgb ban NL
+# verharding 31-3-2016, all terrains 1-11-2017, restored by Hoge Raad 8-7-2022), intake list; link from the sector page.
+_gp=OUT+'/diensten/groenonderhoud.html'; _t=open(_gp).read()
+_gt='Groenonderhoud voor bedrijfsterreinen en VME’s | Arena Facility'
+_gd='Gras, hagen, onkruid op bestrating en bladeren rond uw bedrijfspand of gebouw, op een vast jaarschema. Antwoord per e-mail binnen één werkdag, één factuur.'
+_t=_re2.sub(r'<title>.*?</title>','<title>'+_gt+'</title>',_t,count=1,flags=_re2.S)
+_t=_re2.sub(r'(<meta property="og:title" content=")[^"]*',lambda m:m.group(1)+_gt,_t)
+_t=_re2.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*',lambda m:m.group(1)+_gd,_t)
+_t=_t.replace('<h1>Groenonderhoud voor bedrijven</h1>','<h1>Groenonderhoud voor bedrijven en VME’s</h1>',1)
+_gb=('<section class="light" id="terreinen"><div class="w" style="max-width:900px"><h2 style="font-size:clamp(24px,2.6vw,34px)">Groenonderhoud voor bedrijfsterreinen en VME’s</h2>'
+ '<p style="font-size:18px">Gras maaien en kanten, hagen scheren, onkruid op bestrating en in plantvakken, bladeren en zwerfvuil: op een vast jaarschema of als eenmalige beurt. '
+ 'Een vakbedrijf dat wij vooraf controleren op ondernemingsnummer en verzekering voert het werk uit. U krijgt binnen één werkdag antwoord per e-mail; de vaste prijs volgt zodra het vakbedrijf die bevestigt, met één factuur van <span translate="no">Arena Facility</span>. Voor een VME: één prijs per gebouw en één factuur per VME.</p>'
+ '<h3 style="margin:26px 0 8px">Onkruid zonder chemie</h3><p style="font-size:17px">Op parkings, paden en in plantvakken vragen we onkruidbeheer zonder bestrijdingsmiddelen, bijvoorbeeld door borstelen, heet water of branden. In Nederland mag een professional buiten de landbouw geen bestrijdingsmiddelen gebruiken, op enkele uitzonderingen na. In Vlaanderen mag dat op verharde terreinen boven 200 m² en op publiek toegankelijke terreinen alleen in laatste instantie, en nooit binnen 6 meter van een waterloop.</p>'
+ '<h3 style="margin:26px 0 8px">Wat we nodig hebben voor een vaste prijs</h3><ul class="chk" style="font-size:17px">'
+ '<li>Adres, en voor een VME de naam van de VME</li><li>m² gazon, meters haag en maximale hoogte</li><li>m² plantvakken en m² bestrating die onkruidvrij moet blijven (parking, paden)</li>'
+ '<li>Bomen snoeien ja/nee, en hoe hoog</li><li>Herfstblad ruimen ja/nee</li><li>Jaarcontract met het aantal beurten, of eenmalig</li><li>Groenafval afvoeren of ter plaatse laten, en de toegangsuren</li></ul>'
+ '<p style="font-size:17px;margin-top:14px">Een terreinplan of foto’s kunt u mailen naar <a href="mailto:'+EMAIL+'" style="color:#0a5fa8">'+EMAIL+'</a>. Op hetzelfde terrein kan ook <a href="/sectoren/schoonmaak-facility#parking" style="color:#0a5fa8">de parking of parkeergarage gereinigd</a> worden en de <a href="/sectoren/winterdienst" style="color:#0a5fa8">winterdienst</a> geregeld, met dezelfde factuur. Voor syndici: <a href="/kennisbank/keuringen-gemene-delen-appartementsgebouw" style="color:#0a5fa8">keuringen van de gemene delen</a>.</p>'
+ '<p style="font-size:15px;opacity:.8;margin-top:10px">Niet inbegrepen: tuinaanleg, bestrating en andere bouwwerken, het vellen van grote bomen en ongediertebestrijding.</p></div></section>\n')
+assert _t.count('<section id="offerte">')==1
+_t=_t.replace('<section id="offerte">',_gb+'<section id="offerte">',1)
+open(_gp,'w').write(_t)
+_sp=OUT+'/sectoren/groen-buitenruimte.html'; _t=open(_sp).read()
+_old='<li>Winterdienst: strooien bij gladheid (op afspraak)</li></ul>'
+if _old in _t and 'id="grlink"' not in _t:
+    _t=_t.replace(_old,_old+'<p id="grlink" style="font-size:17px;margin-top:14px">Maaien, hagen, onkruid zonder chemie en wat we nodig hebben voor een vaste prijs: <a href="/diensten/groenonderhoud" style="color:#0a5fa8">groenonderhoud voor bedrijven en VME’s</a>.</p>',1)
+    open(_sp,'w').write(_t)
+_t=open(OUT+'/sitemap.xml').read()
+for _u in ('/diensten/groenonderhoud','/sectoren/groen-buitenruimte'):
+    _t=_re2.sub(r'('+_u+r'</loc>\s*<lastmod>)[^<]*',lambda m:m.group(1)+'2026-12-31',_t)
+open(OUT+'/sitemap.xml','w').write(_t)
