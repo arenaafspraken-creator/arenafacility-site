@@ -93,3 +93,8 @@
 - [Zzp-uurtarief check 2027](https://arenafacility.nl/tools/zzp-uurtarief-check-2027): Reken een klusprijs, m²-prijs of dagprijs om naar uw echte uurtarief en zie of u boven de grens van € 39 zit. Gratis, zonder account.
 - [Dagprijs omrekenen naar uurtarief](https://arenafacility.nl/tools/dagprijs-omrekenen-naar-uurtarief): Reken een dagprijs om naar een uurtarief. Met tabel van € 250 tot € 400 per dag en de grens van € 39 per uur die vanaf 1 januari 2027 geldt.
 - [Zzp-tarieven controleren als opdrachtgever](https://arenafacility.nl/tools/zzp-tarieven-controleren-opdrachtgever): Controleer in één lijst welke zzp’ers in 2027 op of onder € 39 per uur uitkomen, ook bij een vaste prijs. Print de lijst of bewaar als pdf.
+
+## Downloads (PDF, 1 blad, zonder e-mailadres)
+- [Checklist contract winterdienst](https://arenafacility.nl/downloads/checklist-contract-winterdienst.pdf): Tien punten om vast te leggen voor u een strooidienst bestelt of verlengt.
+- [Checklist AREI-keuring voorbereiden](https://arenafacility.nl/downloads/checklist-arei-keuring.pdf): Termijnen, wat u klaarlegt en welke gegevens een vaste prijs mogelijk maken.
+- [Jaarkalender veiligheidskeuringen](https://arenafacility.nl/downloads/kalender-veiligheidskeuringen.pdf): Elektrische installatie, noodverlichting, brandblussers, stellingen en zonnepanelen in België en Nederland op één blad.
