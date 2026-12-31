@@ -249,9 +249,20 @@ LOCAL={
 "Lier":("Schoonmaak en onderhoud in Lier",
  "<p style=\"font-size:18px\">In Lier werken bedrijven in heel verschillende gebouwen: winkels, horeca en praktijken in de historische binnenstad rond de Grote Markt, kantoren en dienstverleners langs de Ring en rond het station, en bedrijven met loodsen en ateliers op de bedrijventerreinen aan de rand van de stad, zoals Duwijck. Elk type pand vraagt een andere aanpak, en dat nemen we mee in de offerte.</p>"
  "<p style=\"font-size:18px\">Veel panden in de Lierse binnenstad zijn oude huizen die tot winkel, kantoor of praktijk zijn omgebouwd: smalle trappen, verschillende verdiepingen en vaak veel glas aan de straatkant. Daar plannen we de schoonmaak vroeg in de ochtend of na sluitingstijd, en combineren we ze gerust met een vaste glazenwasronde voor etalage en ramen. Op bedrijventerreinen gaat het vaak om meer dan schoonmaak alleen: sanitair en refter, ramen, zonnepanelen op het loodsdak en het groen rond het gebouw. Dat kan bij ons in één planning, met één aanspreekpunt.</p>"
+ "<h3 style=\"margin-top:28px\">Bedrijven op Duwijck</h3><p style=\"font-size:18px\">Duwijck is het bekendste bedrijvenpark van Lier, met ruim dertig bedrijven. Ze werken al twintig jaar samen in vzw Duwijckpark, met de stad Lier en POM Antwerpen, en sinds mei 2026 delen een zestiental bedrijven en twee stadsgebouwen er zonnestroom in een energiegemeenschap. Wie op zo’n terrein een gebouw beheert, heeft meestal meer dan één leverancier nodig: schoonmaak van kantoor en sociale ruimtes, reiniging van zonnepanelen, strooien van parking en laadkades in de winter, keuringen van elektriciteit en brandblussers. Arena Facility bundelt die opdrachten: één aanvraag, antwoord per e-mail binnen één werkdag, een vaste prijs zodra het vakbedrijf die bevestigt, uitvoering door partners die wij vooraf controleren op ondernemingsnummer, verzekering en attesten, en één factuur.</p>"
  "<p style=\"font-size:18px\">We werken ook in de gemeenten rond Lier, zoals <a href=\"duffel.html\" style=\"color:#0a5fa8\">Duffel</a>, <a href=\"kontich.html\" style=\"color:#0a5fa8\">Kontich</a> en <a href=\"mechelen.html\" style=\"color:#0a5fa8\">Mechelen</a>.</p>",
  [("Kunnen jullie een winkel of praktijk in de Lierse binnenstad schoonmaken buiten de openingsuren?","Ja. We plannen vroeg in de ochtend of na sluitingstijd, zodat klanten en patiënten niet gestoord worden. Ramen en etalage kunnen in dezelfde planning."),
-  ("Werken jullie ook op bedrijventerreinen in Lier?","Ja. Naast kantoor- en sanitairschoonmaak kunnen we ook ramen, zonnepanelen op het dak en het groen rond uw gebouw verzorgen, met één aanspreekpunt.")]),
+  ("Werken jullie ook op bedrijventerreinen in Lier?","Ja. Naast kantoor- en sanitairschoonmaak kunnen we ook ramen, zonnepanelen op het dak en het groen rond uw gebouw verzorgen, met één aanspreekpunt."),
+  ("Kan ik schoonmaak, winterdienst en keuringen voor mijn pand op Duwijck in één aanvraag vragen?","Ja. U krijgt per dienst een vaste prijs in één e-mail en één factuur van Arena Facility. Elke dienst voert een partner uit die we vooraf controleren."),
+  ("Hoe krijg ik een prijs?","Stuur het adres, de dienst of diensten, de m² (vloer, parking of dak) of het aantal toestellen, en wanneer er gewerkt kan worden naar info@arenafacility.nl, met foto’s of een plattegrond als u die heeft. U krijgt binnen één werkdag antwoord. De vaste prijs volgt zodra het vakbedrijf die bevestigt.")]),
+"Duffel":("Bedrijven in Duffel",
+ "<p style=\"font-size:18px\">Bedrijven in Duffel zitten vaak in de kmo-zone Itterbeek, langs de Nijverheidsstraat en vlot bereikbaar vanaf de E19: kantoren met een magazijn of werkplaats. Daar zijn schoonmaak van kantoor en sanitair, keuringen van elektriciteit en brandblussers en een winterdienst voor parking en laadkade vaak samen nodig. Arena Facility regelt dat met één aanvraag, één vaste prijs per opdracht zodra het vakbedrijf die bevestigt, en één factuur.</p>"
+ "<p style=\"font-size:18px\">We werken ook in de gemeenten rond Duffel, zoals <a href=\"lier.html\" style=\"color:#0a5fa8\">Lier</a>, <a href=\"kontich.html\" style=\"color:#0a5fa8\">Kontich</a> en <a href=\"mechelen.html\" style=\"color:#0a5fa8\">Mechelen</a>.</p>",
+ [("Werken jullie in de kmo-zone Itterbeek?","Ja, op elk bedrijventerrein in Duffel. Stuur het adres en wat u wilt laten doen naar info@arenafacility.nl of via het formulier.")]),
+"Willebroek":("Logistiek in Willebroek",
+ "<p style=\"font-size:18px\">Willebroek is een logistieke gemeente aan het Zeekanaal Brussel–Schelde, met een containerterminal en Park De Hulst: een logistiek park van zo’n 40 hectare tussen de A12 en de E19. Voor magazijnen en distributiecentra laten we vloeren reinigen, laadkades en truckparkings strooien, stellingen en brandblussers keuren en zonnepanelen op grote daken reinigen, met één vaste prijs per opdracht zodra het vakbedrijf die bevestigt.</p>"
+ "<p style=\"font-size:18px\">Meer over de keuring van stellingen leest u in <a href=\"../kennisbank/keuringen-bedrijf-scope-8-10-12-stellingen.html\" style=\"color:#0a5fa8\">ons artikel over keuringen</a>. We werken ook in <a href=\"boom.html\" style=\"color:#0a5fa8\">Boom</a>, <a href=\"mechelen.html\" style=\"color:#0a5fa8\">Mechelen</a> en <a href=\"duffel.html\" style=\"color:#0a5fa8\">Duffel</a>.</p>",
+ [("Werken jullie voor magazijnen op De Hulst?","Ja. Stuur het adres, de m² vloer of dak en de openingsuren van het magazijn. U krijgt binnen één werkdag antwoord per e-mail.")]),
 }
 def localsec(c):
     if c not in LOCAL: return ''
@@ -266,7 +277,7 @@ for c in CITIES:
 <section class="light"><div class="w"><h2>Onze diensten in {c}</h2><div class="grid">{li}</div></div></section>{localsec(c)}
 <section id="offerte"><div class="w two"><div><h2>Offerte in {c}</h2><p class="lead">Beschrijf kort wat u nodig hebt. We antwoorden binnen één werkdag.</p></div>{form('../')}</div></section>'''
     page(f'regio/{slug}.html',f'Schoonmaak, techniek en projecten voor bedrijven in {c} – Arena Facility',f'Projecten voor bedrijven in {c}: industrie, zonnepanelen, techniek, schoonmaak, glazenwassen, groen en IT. Vaste prijs per mail, één factuur.',b,'../')
-    inject(f'regio/{slug}.html',[(f"Werkt Arena Facility in {c}?",f"Ja, we werken voor bedrijven in {c} en de omliggende gemeenten.")]+(LOCAL[c][2] if c in LOCAL else [])+[GEN[2]])
+    inject(f'regio/{slug}.html',[(f"Werkt Arena Facility in {c}?",f"Ja, we werken voor bedrijven in {c} en de omliggende gemeenten.")]+(LOCAL[c][2] if c in LOCAL else [])+([] if c=="Lier" else [GEN[2]]))
 # city links on homepage region block
 h=open(OUT+'/index.html').read()
 links=' · '.join(f'<a href="regio/{c.lower()}.html">{c}</a>' for c in CITIES)
@@ -286,10 +297,10 @@ for c in EXTRA:
     b=f'''<section class="hero"><div class="w"><p class="crumb"><a href="../index.html">Home</a> › Regio › {c}</p><h1>Projecten en facility voor bedrijven in {c}</h1>
 <p class="lead">Arena Facility neemt projecten aan voor bedrijven en overheden in {c} en omgeving: industrie, energie en zonnepanelen, techniek, schoonmaak, groen, events en IT. Uitgevoerd door gecontroleerde specialisten, met een vaste prijs per mail en één factuur.</p>
 <p style="margin-top:28px"><a class="btn" href="#offerte">Stuur uw project in {c}</a></p><div class="pills">{secpills}</div></div></section>
-<section class="light"><div class="w"><h2>Onze diensten in {c}</h2><div class="grid">{li}</div></div></section>
+<section class="light"><div class="w"><h2>Onze diensten in {c}</h2><div class="grid">{li}</div></div></section>{localsec(c)}
 <section id="offerte"><div class="w two"><div><h2>Offerte in {c}</h2><p class="lead">Beschrijf kort wat u nodig hebt. We antwoorden binnen één werkdag.</p></div>{form('../')}</div></section>'''
     page(f'regio/{slug}.html',f'Schoonmaak, techniek en projecten voor bedrijven in {c} – Arena Facility',f'Projecten voor bedrijven in {c}: industrie, zonnepanelen, techniek, schoonmaak, glazenwassen, groen en IT. Vaste prijs per mail, één factuur.',b,'../')
-    inject(f'regio/{slug}.html',[(f"Werkt Arena Facility in {c}?",f"Ja, we werken voor bedrijven in {c} en de omliggende gemeenten."),GEN[2]])
+    inject(f'regio/{slug}.html',[(f"Werkt Arena Facility in {c}?",f"Ja, we werken voor bedrijven in {c} en de omliggende gemeenten.")]+(LOCAL[c][2] if c in LOCAL else [])+[GEN[2]])
 CITIES2=CITIES+EXTRA
 os.makedirs(OUT+'/kennisbank',exist_ok=True)
 ART=[
