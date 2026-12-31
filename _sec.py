@@ -109,7 +109,9 @@ SEC=[
  ["Maandelijkse reiniging van een vloot bestelwagens","Interieurreiniging van leasewagens bij inlevering","Reiniging van heftrucks in een magazijn"],
  ["Actief ondernemingsnummer (KBO of KvK)","Verzekering burgerlijke aansprakelijkheid","Eigen mobiel materiaal en reinigingsmiddelen die voldoen aan de milieuregels","Afspraken over wateropvang waar nodig"],
  [("Kan de reiniging op ons eigen terrein?","Ja, met mobiele ploegen, zodat uw voertuigen niet naar een wasstraat moeten. We spreken vooraf af waar dat kan."),
-  ("Doen jullie ook leasewagens bij inlevering?","Ja, een grondige interieurreiniging vóór inlevering kan schade- of reinigingskosten bij de leasemaatschappij helpen vermijden.")],
+  ("Doen jullie ook leasewagens bij inlevering?","Ja, een grondige interieurreiniging vóór inlevering kan schade- of reinigingskosten bij de leasemaatschappij helpen vermijden."),
+  ("Mag er op ons parkeerterrein gewassen worden?","In Nederland gelden de regels van het omgevingsplan: zolang de gemeente geen eigen regels heeft, wordt er gewassen boven een vloeistofdichte bodemvoorziening of op een mobiele wasinstallatie waarbij geen vloeistof in de bodem komt (bruidsschat art. 22.193). In België bekijken we het per terrein met het vakbedrijf. Wij vragen vooraf altijd waar er gewassen kan worden en hoe het waswater wordt opgevangen."),
+  ("Wat kost reiniging per voertuig?","Dat hangt af van het aantal voertuigen, het type, binnen of buiten en hoe vaak. Zodra wij dat weten, krijgt u een vaste prijs per ronde. Daarom staat er geen prijs op deze pagina.")],
  '<path d="M4 30V18h22v12M26 22h10l6 6v2H26M10 34a3 3 0 1 0 0-.1M34 34a3 3 0 1 0 0-.1M4 30h40"/>'),
 ]
 NLC=["Breda","Roosendaal","Bergen op Zoom","Rotterdam","Dordrecht","Tilburg"]
