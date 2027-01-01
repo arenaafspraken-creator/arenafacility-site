@@ -1135,3 +1135,26 @@ _t=open(OUT+'/sitemap.xml').read()
 for _u in ('/diensten/groenonderhoud','/sectoren/groen-buitenruimte','/kennisbank/gladheid-bedrijfsterrein-aansprakelijkheid-nederland','/regio/roosendaal','/regio/bergen-op-zoom','/sectoren/winterdienst'):
     _t=_re2.sub(r'('+_u+r'</loc>\s*<lastmod>)[^<]*',lambda m:m.group(1)+'2026-12-31',_t)
 open(OUT+'/sitemap.xml','w').write(_t)
+
+# Service schema (1000-point plan 534, applied 01-01-2027): every sector and service page without its own Service
+# JSON-LD gets one, built from the page itself (H1 = name, meta description, canonical URL). Provider = Arena
+# Facility, areaServed = België and Nederland (what every page text says). No price, rating or address.
+import glob as _glsv, html as _hlsv
+_svc_done=[]
+for _f in sorted(_glsv.glob(OUT+'/sectoren/*.html')+_glsv.glob(OUT+'/diensten/*.html')):
+    if _f.endswith('/index.html'): continue
+    _t=open(_f).read()
+    if _re2.search(r'"@type":\s*"Service"',_t): continue
+    _h1=_re2.search(r'<h1>(.*?)</h1>',_t,_re2.S); _cn=_re2.search(r'<link rel="canonical" href="([^"]+)"',_t)
+    _ds=_re2.search(r'<meta name="description" content="([^"]*)"',_t)
+    if not (_h1 and _cn and _ds): continue
+    _nm=_hlsv.unescape(_re2.sub(r'<[^>]+>','',_h1.group(1))).strip()
+    _ld=json.dumps({"@context":"https://schema.org","@type":"Service","name":_nm,"serviceType":_nm,"description":_hlsv.unescape(_ds.group(1)),
+        "provider":{"@type":"Organization","name":"Arena Facility","url":DOMAIN,"email":EMAIL},
+        "areaServed":[{"@type":"Country","name":"België"},{"@type":"Country","name":"Nederland"}],
+        "audience":{"@type":"BusinessAudience","name":"Bedrijven en overheden"},"url":_cn.group(1)},ensure_ascii=False)
+    open(_f,'w').write(_t.replace('</head>','<script type="application/ld+json">'+_ld+'</script></head>',1))
+    _svc_done.append(_cn.group(1).replace(DOMAIN,''))
+_t=open(OUT+'/sitemap.xml').read()
+for _u in _svc_done: _t=_re2.sub(r'('+_re2.escape(_u)+r'</loc>\s*<lastmod>)[^<]*',lambda m:m.group(1)+'2027-01-01',_t)
+open(OUT+'/sitemap.xml','w').write(_t)
