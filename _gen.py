@@ -1063,6 +1063,7 @@ for n in ('sitemap.xml','llms.txt'):
         t=t.replace('<lastmod>2026-12-24<','<lastmod>2026-12-26<')
         for _s,_d in MOD.items(): t=_re2.sub(r'(/kennisbank/'+_s+r'</loc>\s*<lastmod>)[^<]*',lambda m:m.group(1)+_d,t)
         t=_re2.sub(r'(/sectoren/keuringen-inspecties</loc>\s*<lastmod>)[^<]*',lambda m:m.group(1)+'2026-12-31',t)
+        t=_re2.sub(r'(/tools/schoonmaakrooster-maken</loc>\s*<lastmod>)[^<]*',lambda m:m.group(1)+'2027-01-01',t)
         t=_re2.sub(r'(/regio/breda</loc>\s*<lastmod>)[^<]*',lambda m:m.group(1)+'2026-12-31',t)
         t=_re2.sub(r'(/diensten/zonnepanelen-reinigen</loc>\s*<lastmod>)[^<]*',lambda m:m.group(1)+'2026-12-31',t)
         t=_re2.sub(r'(/regio/antwerpen</loc>\s*<lastmod>)[^<]*',lambda m:m.group(1)+'2026-12-29',t)
