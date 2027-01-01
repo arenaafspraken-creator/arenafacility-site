@@ -1030,7 +1030,22 @@ _T={'index.html':'Facilitair onderhoud, techniek en schoonmaak | Arena Facility'
 'kennisbank/opleveringsschoonmaak-checklist.html':'Opleveringsschoonmaak: checklist per ruimte en per fase',
 'kennisbank/kantoorschoonmaak-hoe-vaak.html':'Hoe vaak moet een kantoor schoongemaakt worden? Schema per ruimte',
 'kennisbank/ramen-wassen-bedrijf-hoe-vaak.html':'Hoe vaak ramen wassen bij een bedrijf?',
-'kennisbank/zonnepanelen-reinigen-hoe-vaak.html':'Zonnepanelen schoonmaken: wel of niet, hoe vaak en wanneer?'}
+'kennisbank/zonnepanelen-reinigen-hoe-vaak.html':'Zonnepanelen schoonmaken: wel of niet, hoe vaak en wanneer?',
+'diensten/opleveringsschoonmaak.html':'Opleveringsschoonmaak kantoor en bedrijfsruimte Antwerpen'}
+# Meta descriptions max ~155 characters, no doubled 'partners die wij vooraf controleren' (01-01-2027).
+_D={'index.html':'Projecten in industrie, energie, techniek, schoonmaak, groen, events en IT voor bedrijven in België en Nederland. Eén aanspreekpunt, vaste prijs, één factuur.',
+'sectoren/index.html':'Twaalf sectoren, van industrie en zonnepanelen tot keuringen, winterdienst en IT. Voor bedrijven en overheden in België en Nederland, met één factuur.',
+'sectoren/energie-zonnepanelen.html':'Zonnepanelen reinigen en onderhouden, laadpalen en batterijen voor bedrijven in België en Nederland, door vooraf gecontroleerde vakbedrijven. Eén factuur.',
+'sectoren/events-beurzen.html':'Opbouw, schoonmaak en afbouw van evenementen en beursstands als één pakket, door vooraf gecontroleerde vakbedrijven. Vaste prijs per e-mail, één factuur.',
+'sectoren/groen-buitenruimte.html':'Groenonderhoud, parkings en buitenruimtes van bedrijven, VME’s en overheden in België en Nederland. Vaste prijs per e-mail, één factuur.',
+'sectoren/industrie-logistiek.html':'Industriële reiniging, onderhoud van productieruimtes en magazijnen en inventarisaties, als project of vast contract. Vaste prijs per e-mail, één factuur.',
+'sectoren/it-digitaal.html':'Websites, software, digitalisering van archieven, content en vertalingen, tegen een vaste prijs per opgeleverd resultaat. België en Nederland, één factuur.',
+'sectoren/keuringen-inspecties.html':'AREI-keuring, NEN 3140, Scope 8/10/12, noodverlichting, brandblussers en stellingen, door een erkend of gecertificeerd keuringsbedrijf. Eén factuur.',
+'sectoren/overheid-grote-opdrachten.html':'Raamcontracten, meerdere locaties en overheidsopdrachten: per opdracht de juiste gespecialiseerde vakbedrijven, één aanspreekpunt en één factuur.',
+'sectoren/schoonmaak-facility.html':'Schoonmaak van kantoren, praktijken, winkels, ramen en opleveringen: dagelijks, periodiek of eenmalig. Vaste prijs per e-mail, één factuur.',
+'sectoren/techniek-elektro.html':'Technisch en elektromechanisch onderhoud door vakbedrijven met de certificaten die uw installatie vereist. België en Nederland, vaste prijs, één factuur.',
+'sectoren/werken-op-hoogte.html':'Daken, torens, silo’s en moeilijk bereikbare plaatsen: reiniging, inspectie en onderhoud met touwtechniek of hoogwerker. Vaste prijs per e-mail.',
+'sectoren/gladheidsbestrijding-west-brabant.html':'Strooien en sneeuwruimen van parkeerterrein, looppaden en laadplaatsen in Breda, Roosendaal en Bergen op Zoom. Vaste prijs per beurt of per seizoen.'}
 _NLC={'breda','roosendaal','bergen-op-zoom','rotterdam','dordrecht','tilburg'}
 for f in _g3.glob(OUT+'/**/*.html',recursive=True):
     rel=_os.path.relpath(f,OUT).replace(_os.sep,'/'); d=_pp.dirname(rel); t=open(f).read()
@@ -1052,6 +1067,9 @@ for f in _g3.glob(OUT+'/**/*.html',recursive=True):
         if ti and len(ti)>62: ti=ti.replace(' | Arena Facility','')
         if rel=='regio/breda.html': ti='Zonnepanelen reinigen Breda, onderhoud en keuringen'
         if ti: ti=ti.replace('&','&amp;')
+    de=_D.get(rel)
+    if de:
+        t=_re2.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*',lambda m:m.group(1)+de,t)
     if ti:
         t=_re2.sub(r'<title>.*?</title>',lambda m:'<title>'+ti+'</title>',t,count=1,flags=_re2.S)
         t=_re2.sub(r'(<meta property="og:title" content=")[^"]*',lambda m:m.group(1)+ti,t)
